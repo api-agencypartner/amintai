@@ -172,29 +172,32 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .fh__ss{position:absolute;inset:0}
 .fh__s{position:absolute;inset:0;clip-path:inset(0 0 0 100%);transition:clip-path 1.5s cubic-bezier(.77,0,.18,1);z-index:0}
 .fh__s.on{clip-path:inset(0 0 0 0);z-index:2}.fh__s.out{clip-path:inset(0 0 0 0);z-index:1}
+.fh__w{position:absolute;inset:0;z-index:0}.fh__wf{z-index:2;pointer-events:none}
 .fh__k{position:absolute;inset:0;transform:scale(1.14);transition:transform 2.8s cubic-bezier(.16,1,.3,1)}
 .fh__s.on .fh__k{transform:scale(1.02)}
 .pre-on .fh__s.on .fh__k{transform:scale(1.14)}
 .fh__bg,.fh__fg{position:absolute;inset:0;background:var(--img) var(--pos,50% 50%)/cover no-repeat}
-.fh__fg{z-index:2;-webkit-mask:var(--m) var(--pos,50% 50%)/cover no-repeat;mask:var(--m) var(--pos,50% 50%)/cover no-repeat}
-.fh__t{position:absolute;left:var(--g);right:var(--g);top:clamp(96px,14vh,160px);z-index:1;font:300 var(--fs,12vw)/.84 Jost;letter-spacing:-.035em;text-transform:uppercase;color:#fff;pointer-events:none}
-.fh__t .m{display:block}.fh__t .m:nth-child(2){padding-left:var(--ti,.6em)}
+.fh__fg{-webkit-mask:var(--m) var(--pos,50% 50%)/cover no-repeat;mask:var(--m) var(--pos,50% 50%)/cover no-repeat}
+.fh__t{position:absolute;left:var(--g);top:var(--tt,44vh);z-index:1;font:500 var(--tf,7vw)/.9 Jost;letter-spacing:-.03em;text-transform:uppercase;color:#fff;white-space:nowrap;pointer-events:none;text-shadow:0 1px 1px #0f0d0a1f,0 12px 48px #0f0d0a59}
+.fh__sc{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(90% 75% at 0% 100%,#0f0d0aa6 0%,#0f0d0a66 38%,#0f0d0a00 72%),linear-gradient(0deg,#0f0d0a73 0%,#0f0d0a00 40%)}
+.fh__t .m{display:block}.fh__t .m:nth-child(2){padding-left:.42em}.fh__t .m>span{display:inline-block}
+@media(min-width:901px){.fh__s[data-split] .fh__t{left:0;right:0;height:calc(var(--tf) * 1.6)}.fh__s[data-split] .fh__t .m{position:absolute;top:0;left:var(--g)}.fh__s[data-split] .fh__t .m:nth-child(2){left:auto;right:var(--g);top:var(--l2,.62em);padding-left:0}}
 .fh__t .m>span{transform:translateY(105%);transition:transform 1.4s var(--ease)}
 .is-ready .fh__s.on .fh__t .m>span{transform:none;transition-delay:.45s}
 .is-ready .fh__s.on .fh__t .m:nth-child(2)>span{transition-delay:.55s}
 .fh__s.out .fh__t .m>span{transform:translateY(-105%);transition-duration:.9s}
-.fh__eb{position:absolute;left:var(--g);top:calc(clamp(96px,14vh,160px) - 34px);z-index:1;color:#f1dfb6;overflow:hidden}
+.fh__eb{position:absolute;left:var(--g);top:calc(var(--tt,17vh) - 36px);z-index:1;color:#f1dfb6;overflow:hidden}
 .fh__eb span{display:block;transform:translateY(110%);transition:transform 1s var(--ease)}
 .is-ready .fh__s.on .fh__eb span{transform:none;transition-delay:.35s}
 .fh__shade{position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(180deg,#0f0d0a80 0%,#0f0d0a00 20%),linear-gradient(0deg,#0f0d0ad9 0%,#0f0d0a59 22%,#0f0d0a00 44%)}
-.fh__in{position:absolute;left:var(--g);bottom:126px;z-index:4;max-width:440px;display:grid;gap:22px;justify-items:start}
-.fh__lead{font:300 clamp(17px,1.35vw,21px)/1.45 Jost;color:#ffffffe6}
+.fh__in{position:absolute;left:var(--g);bottom:126px;z-index:4;max-width:max(440px,30vw);display:grid;gap:22px;justify-items:start}
+.fh__lead{font:300 clamp(17px,1.2vw,26px)/1.45 Jost;color:#ffffffe6}
 .fh__cta{color:#fff;border-bottom:1px solid #ffffff80;padding-bottom:6px}.fh__cta i{display:inline-block;font-style:normal;margin-left:8px;transition:transform .5s var(--ease)}.fh__cta:hover i{transform:translateX(6px)}
 .fh__in .m>span{transform:translateY(110%);transition:transform 1.2s var(--ease) .7s}
 .is-ready .fh__in .m>span{transform:none}
 .fh__bar{position:absolute;left:var(--g);right:var(--g);bottom:0;z-index:4;display:grid;grid-template-columns:repeat(4,1fr);gap:22px;padding-bottom:30px;opacity:0;transition:opacity 1s var(--ease) .9s}
 .is-ready .fh__bar{opacity:1}
-.fh__tab{position:relative;text-align:left;color:#ffffff8c;padding-top:16px;font-size:11px;line-height:1.5;transition:color .5s var(--ease)}
+.fh__tab{position:relative;text-align:left;color:#ffffff8c;padding-top:16px;font-size:clamp(11px,.62vw,15px);line-height:1.5;transition:color .5s var(--ease)}
 .fh__tab b{display:block;font-weight:500;color:inherit}
 .fh__tab::before,.fh__tab i{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:#ffffff40}
 .fh__tab i{background:#fff;transform-origin:0 50%;transform:scaleX(0)}
@@ -202,23 +205,31 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .fh__cue{position:absolute;right:var(--g);bottom:126px;z-index:4;display:flex;align-items:center;gap:12px;color:#ffffffbf;writing-mode:vertical-rl;opacity:0;transition:opacity 1s var(--ease) 1.1s}
 .is-ready .fh__cue{opacity:1}
 .fh__cue i{position:relative;width:1px;height:64px;background:#ffffff40;overflow:hidden}.fh__cue b{position:absolute;inset:0;background:#fff;transform-origin:50% 0;transform:scaleY(0)}
-@media(max-width:900px){.fh{height:180vh}.fh__bg,.fh__fg{background-image:var(--sm)}.fh__t{top:120px;font-size:clamp(50px,14.5vw,96px);z-index:3}.fh__t .m:nth-child(2){padding-left:0}.fh__eb{top:88px;z-index:3}.fh__in{bottom:116px;right:var(--g)}.fh__bar{gap:10px;padding-bottom:22px}.fh__tab span{display:none}.fh__cue{display:none}}
+@media(max-width:900px){.fh{height:180vh}.fh__bg,.fh__fg{background-image:var(--sm)}.fh__t{top:124px;font-size:clamp(46px,13vw,92px);z-index:3}.fh__t .m:nth-child(2){padding-left:0}.fh__eb{top:88px;z-index:3}.fh__in{bottom:116px;right:var(--g)}.fh__bar{gap:10px;padding-bottom:22px}.fh__tab span{display:none}.fh__cue{display:none}}
 @media(prefers-reduced-motion:reduce){.fh__s,.fh__k{transition:none}}
 </style>
 <section class="fh scn" id="intro" aria-label="Amin Tai Builders &amp; Developers" aria-roledescription="carousel">
  <div class="stk">
   <div class="fh__ss" id="fhS">
-   <div class="fh__s on" role="group" aria-roledescription="slide" aria-label="1 of 4">
-    <div class="fh__k" style="--img:url(img/hero-1.jpg);--sm:url(img/hero-1-sm.jpg);--m:url(img/hero-1-m.png);--pos:50% 50%;--fs:9.6vw;--ti:.3em"><div class="fh__bg" role="img" aria-label="Roshan City Mall &amp; Residency at blue hour"></div><p class="fh__eb caps"><span>01 — Roshan City Mall &amp; Residency · Nazimabad No. 5</span></p><h1 class="fh__t"><span class="m"><span>Built for</span></span><span class="m"><span>Karachi</span></span></h1><div class="fh__fg" aria-hidden="true"></div></div>
+   <div class="fh__s on" role="group" aria-roledescription="slide" aria-label="1 of 4" data-e="1100" data-split="1" style="--img:url(img/hero-1.jpg);--sm:url(img/hero-1-sm.jpg);--m:url(img/hero-1-m.png);--pos:50% 50%">
+    <div class="fh__w"><div class="fh__k fh__bg" role="img" aria-label="Roshan City Mall &amp; Residency at blue hour"></div></div>
+    <div class="fh__sc"></div><h1 class="fh__t"><span class="m"><span>Built for</span></span><span class="m"><span>Karachi</span></span></h1>
+    <div class="fh__w fh__wf" aria-hidden="true"><div class="fh__k fh__fg"></div></div>
    </div>
-   <div class="fh__s" role="group" aria-roledescription="slide" aria-label="2 of 4">
-    <div class="fh__k" data-v="--img:url(img/hero-2.jpg);--sm:url(img/hero-2-sm.jpg);--m:url(img/hero-2-m.png);--pos:58% 50%;--fs:9.9vw;--ti:.45em"><div class="fh__bg" role="img" aria-label="Roshan Heights residential tower at golden hour"></div><p class="fh__eb caps"><span>02 — Roshan Heights · 4 &amp; 5 bedroom apartments</span></p><h2 class="fh__t"><span class="m"><span>Room to</span></span><span class="m"><span>breathe</span></span></h2><div class="fh__fg" aria-hidden="true"></div></div>
+   <div class="fh__s" role="group" aria-roledescription="slide" aria-label="2 of 4" data-e="1205" data-v="--img:url(img/hero-2.jpg);--sm:url(img/hero-2-sm.jpg);--m:url(img/hero-2-m.png);--pos:58% 50%">
+    <div class="fh__w"><div class="fh__k fh__bg" role="img" aria-label="Roshan Heights residential tower at golden hour"></div></div>
+    <div class="fh__sc"></div><h2 class="fh__t"><span class="m"><span>Room to</span></span><span class="m"><span>breathe</span></span></h2>
+    <div class="fh__w fh__wf" aria-hidden="true"><div class="fh__k fh__fg"></div></div>
    </div>
-   <div class="fh__s" role="group" aria-roledescription="slide" aria-label="3 of 4">
-    <div class="fh__k" data-v="--img:url(img/hero-3.jpg);--sm:url(img/hero-3-sm.jpg);--m:url(img/hero-3-m.png);--pos:70% 50%;--fs:10.4vw;--ti:.45em"><div class="fh__bg" role="img" aria-label="A residential tower by night, lit in warm gold"></div><p class="fh__eb caps"><span>03 — Amin Tai Builders &amp; Developers · Since 2003</span></p><h2 class="fh__t"><span class="m"><span>Landmarks</span></span><span class="m"><span>that last</span></span></h2><div class="fh__fg" aria-hidden="true"></div></div>
+   <div class="fh__s" role="group" aria-roledescription="slide" aria-label="3 of 4" data-e="1506" data-v="--img:url(img/hero-3.jpg);--sm:url(img/hero-3-sm.jpg);--m:url(img/hero-3-m.png);--pos:70% 50%">
+    <div class="fh__w"><div class="fh__k fh__bg" role="img" aria-label="A residential tower by night, lit in warm gold"></div></div>
+    <div class="fh__sc"></div><h2 class="fh__t"><span class="m"><span>Landmarks</span></span><span class="m"><span>that last</span></span></h2>
+    <div class="fh__w fh__wf" aria-hidden="true"><div class="fh__k fh__fg"></div></div>
    </div>
-   <div class="fh__s" role="group" aria-roledescription="slide" aria-label="4 of 4">
-    <div class="fh__k" data-v="--img:url(img/hero-4.jpg);--sm:url(img/hero-4-sm.jpg);--m:url(img/hero-4-m.png);--pos:72% 50%;--fs:11.4vw;--ti:.6em"><div class="fh__bg" role="img" aria-label="The landscaped rooftop garden at sunset over Karachi"></div><p class="fh__eb caps"><span>04 — Roshan City · Rooftop garden</span></p><h2 class="fh__t"><span class="m"><span>Life above</span></span><span class="m"><span>the city</span></span></h2><div class="fh__fg" aria-hidden="true"></div></div>
+   <div class="fh__s" role="group" aria-roledescription="slide" aria-label="4 of 4" data-e="1478" data-v="--img:url(img/hero-4.jpg);--sm:url(img/hero-4-sm.jpg);--m:url(img/hero-4-m.png);--pos:72% 50%">
+    <div class="fh__w"><div class="fh__k fh__bg" role="img" aria-label="The landscaped rooftop garden at sunset over Karachi"></div></div>
+    <div class="fh__sc"></div><h2 class="fh__t"><span class="m"><span>Life above</span></span><span class="m"><span>the city</span></span></h2>
+    <div class="fh__w fh__wf" aria-hidden="true"><div class="fh__k fh__fg"></div></div>
    </div>
   </div>
   <div class="fh__shade"></div>
@@ -353,9 +364,10 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .pj__sl::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#17150f73,#17150f00 55%),linear-gradient(0deg,#17150f59,#17150f00 40%)}
 .pj__cc{position:absolute;right:var(--g);bottom:92px;z-index:2;color:#fff;background:#17150f66;padding:8px 12px}
 .pj__top{position:absolute;left:var(--g);top:64px;right:var(--g);display:flex;justify-content:space-between;color:var(--white);z-index:2}
-.pj__panel{position:absolute;left:0;bottom:0;width:min(560px,42vw);padding:46px var(--g) 26px;z-index:3;--nh:34px;--nx:56%}
+.pj__panel{position:absolute;left:var(--g);bottom:clamp(20px,3.4vh,40px);width:min(600px,44vw);--pp:clamp(28px,2.6vw,44px);padding:calc(var(--nh) + var(--pp)) var(--pp) var(--pp);z-index:3;--nh:34px;--nx:56%}
 .pj__n .num{font-size:clamp(56px,5.6vw,88px)}.pj__n{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:18px}
-.pj__c{position:relative;min-height:350px}.pj__ci dt,.pj__ci dd{padding:8px 0!important}.pj__n{margin-bottom:10px!important}
+.pj__c{position:relative;height:var(--ch,350px)}
+.pj__ci{display:flex;flex-direction:column;align-items:flex-start}.pj__ci h3{font-size:clamp(28px,2.45vw,40px);line-height:1.04}.pj__ci dl{align-self:stretch}.pj__ci .btn{margin-top:auto}.pj__ci>*{flex-shrink:0}#pjStatus{justify-items:end;text-align:right}.pj__ci dt,.pj__ci dd{padding:8px 0!important}.pj__n{margin-bottom:10px!important}
 .pj__ci{position:absolute;inset:0;opacity:0;visibility:hidden;transform:translateY(28px);transition:opacity .45s var(--ease),transform .7s var(--ease),visibility 0s .7s}
 .pj__ci.up{transform:translateY(-28px)}
 .pj__ci.on{opacity:1;visibility:visible;transform:none;transition:opacity .8s var(--ease) .25s,transform 1s var(--ease) .2s,visibility 0s}
@@ -374,7 +386,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .pj__btn:hover{background:#ffffff1f}
 .pj__btn svg{width:14px;stroke:#fff;fill:none}
 .pj__name{position:absolute;right:var(--g);top:22vh;color:var(--white);text-align:right;z-index:2}
-@media(max-width:760px){.pj__panel{width:100%}.pj__c{min-height:300px}.pj__nav{bottom:auto;top:110px}.pj__name{display:none}}
+@media(max-width:760px){.pj__panel{left:0;right:0;bottom:0;width:auto}.pj__c{min-height:300px}.pj__nav{bottom:auto;top:110px}.pj__name{display:none}}
 </style>
 <section class="pj scn" id="projects">
  <div class="stk">
@@ -500,6 +512,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .cn__state1 .ln{display:block;overflow:hidden}.cn__state1 .ln>span{display:block}
 .cn__list{position:absolute;left:var(--g);bottom:6vh;width:min(560px,46vw);z-index:2;background:var(--white);padding:40px 24px 10px;--nh:28px;--nx:60%;transform:translateY(calc(100% + 10vh))}
 .cn__list li{display:grid;grid-template-columns:44px 1fr;gap:12px;padding:14px 0;border-top:1px solid var(--line);list-style:none}
+.cn__list li:first-child{border-top:0}
 .cn__list li b{color:var(--gold2);font-weight:500}
 .cn__list li p{color:var(--stone);font-size:14px;text-transform:none;letter-spacing:0;font-weight:400;margin-top:4px}
 @media(max-width:760px){.cn__list{width:auto;right:var(--g)}.cn__img .c2{left:var(--g);width:44%}.cn__img .c3{left:52%;width:44%;top:16vh;height:40vh}}
@@ -701,20 +714,42 @@ const goTo=t=>{if(lenis)lenis.scrollTo(t,{duration:1.6,easing:x=>x<.5?4*x*x*x:1-
 const scrub=(trigger,opts={})=>({trigger,start:'top top',end:'bottom bottom',scrub:true,...opts});
 
 // HERO — four key visuals, autoplay with progress tabs; scroll sinks the active headline behind its building
-{const lateBg=()=>document.querySelectorAll('.fh__k[data-v]').forEach(k=>{k.setAttribute('style',k.dataset.v);k.removeAttribute('data-v')});window.addEventListener('load',()=>setTimeout(lateBg,2500));setTimeout(lateBg,6000);
- const sl=[...document.querySelectorAll('.fh__s')],tabs=[...document.querySelectorAll('.fh__tab')],D=7000;let i=0,t0=performance.now(),paused=false,held=0;
+{const lateBg=()=>document.querySelectorAll('.fh__s[data-v]').forEach(k=>{k.setAttribute('style',k.dataset.v+';'+(k.getAttribute('style')||''));k.removeAttribute('data-v')});window.addEventListener('load',()=>setTimeout(lateBg,2500));setTimeout(lateBg,6000);
+ const sl=[...document.querySelectorAll('.fh__s')],tabs=[...document.querySelectorAll('.fh__tab')],D=7000;let i=0,t0=performance.now(),held=0;
  const go=n=>{if(n===i)return;sl[i].classList.remove('on');sl[i].classList.add('out');const o=sl[i];setTimeout(()=>o.classList.remove('out'),1500);i=(n+sl.length)%sl.length;sl[i].classList.add('on');tabs.forEach((b,k)=>{b.classList.toggle('on',k===i);b.setAttribute('aria-selected',k===i)});t0=performance.now();held=0};
  tabs.forEach((b,k)=>b.addEventListener('click',()=>go(k)));
- const st=document.getElementById('fhS');st.addEventListener('pointerenter',()=>paused=true);st.addEventListener('pointerleave',()=>{paused=false;t0=performance.now()-held});
+ const hero=document.getElementById('intro'),heroH=()=>hero.offsetHeight-innerHeight*.5;
+ // headline fit: the headline sits just above the description; its size comes from where the building stands in the image (read from the slide's mask), so the last letter tucks behind the tower at any screen shape
+ const MW=1376,MH=768,masks=new Map(),vars=s=>(s.getAttribute('style')||'')+';'+(s.dataset.v||'');
+ sl.forEach(s=>{const u=(vars(s).match(/--m:url\(([^)]+)\)/)||[])[1];if(!u)return;const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=MW;c.height=MH;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,MW,MH);masks.set(s,x.getImageData(0,0,MW,MH).data);fit()};im.src=u});
+ const edge=(md,sc,offX,offY,y0,y1,W)=>{let m=Infinity;const r0=Math.max(0,Math.floor((y0+offY)/sc/2)),r1=Math.min(MH-1,Math.ceil((y1+offY)/sc/2)),xs=Math.floor(MW*.2);
+  for(let r=r0;r<=r1;r+=2){const o=r*MW;for(let c=xs;c<Math.min(MW,m);c++)if(md[(o+c)*4+3]>140){m=c;break}}return m===Infinity?Infinity:m*2*sc-offX};
+ const edgeR=(md,sc,offX,offY,y0,y1,W)=>{let m=-1;const r0=Math.max(0,Math.floor((y0+offY)/sc/2)),r1=Math.min(MH-1,Math.ceil((y1+offY)/sc/2)),xe=Math.min(MW-1,Math.ceil((W+offX)/sc/2));
+  for(let r=r0;r<=r1;r+=2){const o=r*MW;for(let c=xe;c>Math.max(m,MW*.2);c--)if(md[(o+c)*4+3]>140){m=c;break}}return m<0?-1:m*2*sc-offX};
+ const fit=()=>{const W=innerWidth,H=innerHeight,inn=document.querySelector('.fh__in'),g=inn.getBoundingClientRect().left,base=inn.getBoundingClientRect().top-Math.max(26,H*.035);
+  sl.forEach(s=>{if(W<=900){s.style.removeProperty('--tf');s.style.removeProperty('--tt');return}
+   const px=parseFloat((vars(s).match(/--pos:\s*([\d.]+)%/)||[0,50])[1])/100,sc=Math.max(W/2752,H/1536),offX=(2752*sc-W)*px,offY=(1536*sc-H)*.5;
+   const h=s.querySelector('.fh__t'),sp=h.querySelectorAll('.m>span');h.style.fontSize='100px';const w=[sp[0].offsetWidth/100,(sp[1].offsetWidth+42)/100];h.style.fontSize='';
+   const md=masks.get(s);
+   if(s.dataset.split){const w0=sp[0].offsetWidth?w[0]:w[0],w1=w[1]-.42,mx=Math.min(H*.18,W*.115),T=Math.max(150,H*.19);let F=mx;
+    for(let it=0;it<4;it++){let a=mx,b=mx;if(md){const El=edge(md,sc,offX,offY,T+.12*F,T+.78*F,W),Er=edgeR(md,sc,offX,offY,T+.62*F+.12*F,T+.62*F+.78*F,W);
+      if(El<W)a=(El-g)/(w0-.28);if(Er>0)b=(W-g-Er)/(w1-.28)}F=Math.max(52,Math.min(a,b,mx))}
+    s.style.setProperty('--tf',F.toFixed(1)+'px');s.style.setProperty('--tt',T.toFixed(0)+'px');s.style.setProperty('--l2',(.62*F).toFixed(1)+'px');return}
+   const max=Math.min(H*.125,W*.092);let F=max;
+   for(let it=0;it<4;it++){const top=base-1.8*F;let best=max;
+    if(md)for(let k=0;k<2;k++){const E=edge(md,sc,offX,offY,top+k*.9*F+.12*F,top+k*.9*F+.78*F,W);if(E<W&&E>g+w[k]*40)best=Math.min(best,(E-g)/(w[k]-.3))}
+    F=Math.max(52,Math.min(best,max))}
+   s.style.setProperty('--tf',F.toFixed(1)+'px');s.style.setProperty('--tt',(base-1.8*F).toFixed(0)+'px')})};
+ (document.fonts?document.fonts.ready:Promise.resolve()).then(fit);addEventListener('resize',fit);
  (function tick(now){const ready=document.body.classList.contains('is-ready');let p=0;
-  if(ready&&!reduce){if(paused||scrollY>innerHeight*.15){held=held||now-t0;t0=now-held}else held=0;p=Math.min(1,(now-t0)/D);if(p>=1&&!paused&&scrollY<=innerHeight*.15)go(i+1)}else t0=now;
+  if(ready&&!reduce){const off=scrollY>heroH()||document.hidden;if(off){held=held||now-t0;t0=now-held}else held=0;p=Math.min(1,(now-t0)/D);if(p>=1&&!off)go(i+1)}else t0=now;
   tabs.forEach((b,k)=>b.querySelector('i').style.transform=`scaleX(${k===i?p:0})`);requestAnimationFrame(tick)})(performance.now());
  const cue=document.getElementById('fhCue');
  gsap.timeline({defaults:{ease:'none'},scrollTrigger:{...scrub('#intro'),onUpdate:s=>cue.style.transform=`scaleY(${s.progress})`}})
   .to('.fh__t',{yPercent:62,duration:1},0)
-  .to('.fh__ss',{scale:1.07,duration:1},0)
+  .to('.fh__w',{scale:1.07,duration:1},0)
   .to('.fh__in,.fh__cue',{y:-50,autoAlpha:0,duration:.3},.05)
-  .to('.fh__eb',{autoAlpha:0,duration:.3},.1);
+  ;
 }
 
 // HEADER — cream band; hairline once the page scrolls; active section underline
@@ -836,6 +871,8 @@ abTl.fromTo('#abCap',{autoAlpha:0},{autoAlpha:1,duration:.06},.42)
 
 // PROJECTS — slides wipe up; panel content, number, bar and counter follow
 const sl=[...document.querySelectorAll('.pj__sl')],ci=[...document.querySelectorAll('.pj__ci')];
+// cards: one height for all three (the tallest), so padding and the button line up on every project
+{const pc=document.querySelector('.pj__c');const eq=()=>{pc.style.setProperty('--ch','0px');const h=Math.max(...ci.map(c=>c.scrollHeight));pc.style.setProperty('--ch',h+'px')};(document.fonts?document.fonts.ready:Promise.resolve()).then(eq);addEventListener('resize',eq)}
 const pjInfo=[['01','Pre-launch','Roshan<br>City'],['02','Under construction','Roshan<br>Heights'],['03','Upcoming','Roshan<br>Icon']];
 let pjCur=0;const pjSw=[...document.querySelectorAll('#projects .sw')];
 const pjSet=i=>{if(i===pjCur)return;pjCur=i;

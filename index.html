@@ -332,9 +332,10 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .pj__sl::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#17150f73,#17150f00 55%),linear-gradient(0deg,#17150f59,#17150f00 40%)}
 .pj__cc{position:absolute;right:var(--g);bottom:92px;z-index:2;color:#fff;background:#17150f66;padding:8px 12px}
 .pj__top{position:absolute;left:var(--g);top:64px;right:var(--g);display:flex;justify-content:space-between;color:var(--white);z-index:2}
-.pj__panel{position:absolute;left:0;bottom:0;width:min(560px,42vw);padding:46px var(--g) 26px;z-index:3;--nh:34px;--nx:56%}
+.pj__panel{position:absolute;left:var(--g);bottom:clamp(20px,3.4vh,40px);width:min(600px,44vw);--pp:clamp(28px,2.6vw,44px);padding:calc(var(--nh) + var(--pp)) var(--pp) var(--pp);z-index:3;--nh:34px;--nx:56%}
 .pj__n .num{font-size:clamp(56px,5.6vw,88px)}.pj__n{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:18px}
-.pj__c{position:relative;min-height:350px}.pj__ci dt,.pj__ci dd{padding:8px 0!important}.pj__n{margin-bottom:10px!important}
+.pj__c{position:relative;height:var(--ch,350px)}
+.pj__ci{display:flex;flex-direction:column;align-items:flex-start}.pj__ci h3{font-size:clamp(28px,2.45vw,40px);line-height:1.04}.pj__ci dl{align-self:stretch}.pj__ci .btn{margin-top:auto}.pj__ci>*{flex-shrink:0}#pjStatus{justify-items:end;text-align:right}.pj__ci dt,.pj__ci dd{padding:8px 0!important}.pj__n{margin-bottom:10px!important}
 .pj__ci{position:absolute;inset:0;opacity:0;visibility:hidden;transform:translateY(28px);transition:opacity .45s var(--ease),transform .7s var(--ease),visibility 0s .7s}
 .pj__ci.up{transform:translateY(-28px)}
 .pj__ci.on{opacity:1;visibility:visible;transform:none;transition:opacity .8s var(--ease) .25s,transform 1s var(--ease) .2s,visibility 0s}
@@ -353,7 +354,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .pj__btn:hover{background:#ffffff1f}
 .pj__btn svg{width:14px;stroke:#fff;fill:none}
 .pj__name{position:absolute;right:var(--g);top:22vh;color:var(--white);text-align:right;z-index:2}
-@media(max-width:760px){.pj__panel{width:100%}.pj__c{min-height:300px}.pj__nav{bottom:auto;top:110px}.pj__name{display:none}}
+@media(max-width:760px){.pj__panel{left:0;right:0;bottom:0;width:auto}.pj__c{min-height:300px}.pj__nav{bottom:auto;top:110px}.pj__name{display:none}}
 </style>
 <section class="pj scn" id="projects">
  <div class="stk">
@@ -479,6 +480,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .cn__state1 .ln{display:block;overflow:hidden}.cn__state1 .ln>span{display:block}
 .cn__list{position:absolute;left:var(--g);bottom:6vh;width:min(560px,46vw);z-index:2;background:var(--white);padding:40px 24px 10px;--nh:28px;--nx:60%;transform:translateY(calc(100% + 10vh))}
 .cn__list li{display:grid;grid-template-columns:44px 1fr;gap:12px;padding:14px 0;border-top:1px solid var(--line);list-style:none}
+.cn__list li:first-child{border-top:0}
 .cn__list li b{color:var(--gold2);font-weight:500}
 .cn__list li p{color:var(--stone);font-size:14px;text-transform:none;letter-spacing:0;font-weight:400;margin-top:4px}
 @media(max-width:760px){.cn__list{width:auto;right:var(--g)}.cn__img .c2{left:var(--g);width:44%}.cn__img .c3{left:52%;width:44%;top:16vh;height:40vh}}
@@ -813,6 +815,8 @@ abTl.fromTo('#abCap',{autoAlpha:0},{autoAlpha:1,duration:.06},.42)
 
 // PROJECTS — slides wipe up; panel content, number, bar and counter follow
 const sl=[...document.querySelectorAll('.pj__sl')],ci=[...document.querySelectorAll('.pj__ci')];
+// cards: one height for all three (the tallest), so padding and the button line up on every project
+{const pc=document.querySelector('.pj__c');const eq=()=>{pc.style.setProperty('--ch','0px');const h=Math.max(...ci.map(c=>c.scrollHeight));pc.style.setProperty('--ch',h+'px')};(document.fonts?document.fonts.ready:Promise.resolve()).then(eq);addEventListener('resize',eq)}
 const pjInfo=[['01','Pre-launch','Roshan<br>City'],['02','Under construction','Roshan<br>Heights'],['03','Upcoming','Roshan<br>Icon']];
 let pjCur=0;const pjSw=[...document.querySelectorAll('#projects .sw')];
 const pjSet=i=>{if(i===pjCur)return;pjCur=i;
