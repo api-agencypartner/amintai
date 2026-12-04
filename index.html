@@ -275,8 +275,15 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .pj__panel{position:absolute;left:0;bottom:0;width:min(560px,42vw);padding:46px var(--g) 26px;z-index:3;--nh:34px;--nx:56%}
 .pj__n .num{font-size:clamp(56px,5.6vw,88px)}.pj__n{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:18px}
 .pj__c{position:relative;min-height:350px}.pj__ci dt,.pj__ci dd{padding:8px 0!important}.pj__n{margin-bottom:10px!important}
-.pj__ci{position:absolute;inset:0;opacity:0;visibility:hidden;transform:translateY(24px);transition:all .9s var(--ease)}
-.pj__ci.on{opacity:1;visibility:visible;transform:none}
+.pj__ci{position:absolute;inset:0;opacity:0;visibility:hidden;transform:translateY(28px);transition:opacity .45s var(--ease),transform .7s var(--ease),visibility 0s .7s}
+.pj__ci.up{transform:translateY(-28px)}
+.pj__ci.on{opacity:1;visibility:visible;transform:none;transition:opacity .8s var(--ease) .25s,transform 1s var(--ease) .2s,visibility 0s}
+.pj__ci.on>*{animation:none}
+.sw{display:inline-grid;overflow:hidden;vertical-align:bottom}
+.sw>span{grid-area:1/1;transform:translateY(105%);transition:transform 1s cubic-bezier(.7,0,.3,1)}
+.sw>span.up{transform:translateY(-105%)}
+.sw>span.on{transform:none}
+.pj__name.sw{display:grid;justify-items:end}
 .pj__ci dl{display:grid;grid-template-columns:auto 1fr;margin:18px 0 22px;border-top:1px solid var(--line)}
 .pj__ci dt,.pj__ci dd{padding:10px 0;border-bottom:1px solid var(--line)}.pj__ci dt{color:var(--stone);padding-right:20px}.pj__ci dd{text-align:right}
 .pj__nav{position:absolute;right:var(--g);bottom:26px;z-index:3;display:flex;align-items:center;gap:18px;color:var(--white)}
@@ -292,10 +299,10 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
   <div class="pj__sl"><img class="cover" src="img/roshan-wide.jpg" alt="Roshan City Mall &amp; Residency tower at golden hour" style="object-position:62% 50%"></div>
   <div class="pj__sl"><img class="cover" src="img/heights-wide.jpg" alt="Roshan Heights residential tower at golden hour" style="object-position:62% 50%"></div>
   <div class="pj__sl"><img class="cover" src="img/icon-concept.jpg" alt="Concept visual of Roshan Icon, a slender residential tower" style="object-position:58% 50%"><span class="pj__cc caps">Concept visual · design in progress</span></div>
-  <div class="pj__top caps"><span class="idx"><i>02</i>Projects</span><span id="pjCount">01 / 03</span></div>
-  <p class="pj__name h1" id="pjName">Roshan<br>City</p>
+  <div class="pj__top caps"><span class="idx"><i>02</i>Projects</span><span class="sw" id="pjCount"><span class="on">01 / 03</span><span>02 / 03</span><span>03 / 03</span></span></div>
+  <p class="pj__name h1 sw" id="pjName"><span class="on">Roshan<br>City</span><span>Roshan<br>Heights</span><span>Roshan<br>Icon</span></p>
   <div class="pj__panel notch">
-   <div class="pj__n"><span class="num" id="pjNum">01</span><span class="caps gold" id="pjStatus">Pre-launch</span></div>
+   <div class="pj__n"><span class="num sw" id="pjNum"><span class="on">01</span><span>02</span><span>03</span></span><span class="caps gold sw" id="pjStatus"><span class="on">Pre-launch</span><span>Under construction</span><span>Upcoming</span></span></div>
    <div class="pj__c">
     <div class="pj__ci on">
      <h3 class="h2">Roshan City Mall &amp; Residency</h3>
@@ -655,11 +662,11 @@ abTl.fromTo('#abCap',{autoAlpha:0},{autoAlpha:1,duration:.06},.42)
 // PROJECTS — slides wipe up; panel content, number, bar and counter follow
 const sl=[...document.querySelectorAll('.pj__sl')],ci=[...document.querySelectorAll('.pj__ci')];
 const pjInfo=[['01','Pre-launch','Roshan<br>City'],['02','Under construction','Roshan<br>Heights'],['03','Upcoming','Roshan<br>Icon']];
-let pjCur=0;const pjSet=i=>{if(i===pjCur)return;pjCur=i;ci.forEach((c,j)=>c.classList.toggle('on',j===i));
- document.getElementById('pjNum').textContent=pjInfo[i][0];document.getElementById('pjStatus').textContent=pjInfo[i][1];
- document.getElementById('pjCount').textContent=pjInfo[i][0]+' / 03';
- const nm=document.getElementById('pjName');gsap.fromTo(nm,{autoAlpha:0,y:30},{autoAlpha:1,y:0,duration:.9,ease:'power3.out',onStart:()=>nm.innerHTML=pjInfo[i][2]})};
-const pjTl=gsap.timeline({defaults:{ease:'none'},scrollTrigger:scrub('#projects',{onUpdate:s=>{pjSet(Math.min(2,Math.floor(s.progress*3.05)));document.getElementById('pjBar').style.transform=`scaleX(${s.progress})`}})});
+let pjCur=0;const pjSw=[...document.querySelectorAll('#projects .sw')];
+const pjSet=i=>{if(i===pjCur)return;pjCur=i;
+ ci.forEach((c,j)=>{c.classList.toggle('on',j===i);c.classList.toggle('up',j<i)});
+ pjSw.forEach(w=>[...w.children].forEach((s,j)=>{s.classList.toggle('on',j===i);s.classList.toggle('up',j<i)}))};
+const pjTl=gsap.timeline({defaults:{ease:'none'},scrollTrigger:scrub('#projects',{scrub:.6,onUpdate:s=>{pjSet((s.progress*3>=.925?1:0)+(s.progress*3>=1.925?1:0));document.getElementById('pjBar').style.transform=`scaleX(${s.progress})`}})});
 sl.forEach((s,i)=>{pjTl.to(s.querySelector('img'),{scale:1,duration:1},i);if(i)pjTl.to(s,{clipPath:'inset(0% 0 0 0)',duration:.45,ease:'power2.inOut'},i-.3)});
 document.querySelectorAll('[data-pj]').forEach(b=>b.addEventListener('click',()=>{const sec=document.getElementById('projects');const top=sec.offsetTop,len=sec.offsetHeight-innerHeight;
  const n=Math.max(0,Math.min(2,pjCur+ +b.dataset.pj));goTo(top+len*(n/3+.12))}));
