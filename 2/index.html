@@ -93,7 +93,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 <style>
 /* NAV — Vècna layout: links left, logo centred, phone + black Menu right; sits on the cream band above the hero card */
 .hd{position:fixed;inset:0 0 auto;z-index:60;height:84px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 var(--g);background:transparent;color:var(--ink);transition:transform .7s var(--ease),opacity .8s var(--ease),background-color .5s var(--ease)}
-.hd::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--paper);opacity:0;transition:opacity .5s var(--ease);clip-path:polygon(0 0,100% 0,100% 100%,calc(var(--g) + (100% - 2 * var(--g)) * 0.815) 100%,calc(var(--g) + (100% - 2 * var(--g)) * 0.815) calc(100% - 32px),calc(var(--g) + (100% - 2 * var(--g)) * 0.593) calc(100% - 32px),calc(var(--g) + (100% - 2 * var(--g)) * 0.593) 100%,calc(var(--g) + (100% - 2 * var(--g)) * 0.407) 100%,calc(var(--g) + (100% - 2 * var(--g)) * 0.407) calc(100% - 32px),calc(var(--g) + (100% - 2 * var(--g)) * 0.187) calc(100% - 32px),calc(var(--g) + (100% - 2 * var(--g)) * 0.187) 100%,0 100%)}
+.hd::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--paper);opacity:0;transition:opacity .5s var(--ease);box-shadow:0 1px 0 #17150f14}
 .hd.is-solid::before{opacity:1}
 @media(max-width:900px){.hd::before{clip-path:none}}
 .hd.is-hidden{transform:translateY(-110%)}
