@@ -172,13 +172,14 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .fh__ss{position:absolute;inset:0}
 .fh__s{position:absolute;inset:0;clip-path:inset(0 0 0 100%);transition:clip-path 1.5s cubic-bezier(.77,0,.18,1);z-index:0}
 .fh__s.on{clip-path:inset(0 0 0 0);z-index:2}.fh__s.out{clip-path:inset(0 0 0 0);z-index:1}
-.fh__w{position:absolute;inset:0;z-index:0}.fh__wf{z-index:2;pointer-events:none}
+.fh__s:not(.on):not(.out){visibility:hidden;transition:clip-path 0s 1.5s,visibility 0s 1.5s}
+.fh__w{position:absolute;inset:0;z-index:0;transform:translateZ(0)}.fh__wf{z-index:2;pointer-events:none}
 .fh__k{position:absolute;inset:0;transform:scale(1.14);transition:transform 2.8s cubic-bezier(.16,1,.3,1)}
 .fh__s.on .fh__k{transform:scale(1.02)}
 .pre-on .fh__s.on .fh__k{transform:scale(1.14)}
 .fh__bg,.fh__fg{position:absolute;inset:0;background:var(--img) var(--pos,50% 50%)/cover no-repeat}
 .fh__fg{-webkit-mask:var(--m) var(--pos,50% 50%)/cover no-repeat;mask:var(--m) var(--pos,50% 50%)/cover no-repeat}
-.fh__t{position:absolute;left:var(--g);top:var(--tt,44vh);z-index:1;font:500 var(--tf,7vw)/.9 Jost;letter-spacing:-.03em;text-transform:uppercase;color:#fff;white-space:nowrap;pointer-events:none;text-shadow:0 1px 1px #0f0d0a1f,0 12px 48px #0f0d0a59}
+.fh__t{position:absolute;left:var(--g);top:var(--tt,44vh);z-index:1;font:500 var(--tf,7vw)/.9 Jost;letter-spacing:-.03em;text-transform:uppercase;color:#fff;white-space:nowrap;pointer-events:none;text-shadow:0 1px 1px #0f0d0a26,0 6px 22px #0f0d0a4d;will-change:transform;backface-visibility:hidden}
 .fh__sc{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(90% 75% at 0% 100%,#0f0d0aa6 0%,#0f0d0a66 38%,#0f0d0a00 72%),linear-gradient(0deg,#0f0d0a73 0%,#0f0d0a00 40%)}
 .fh__t .m{display:block}.fh__t .m:nth-child(2){padding-left:.42em}.fh__t .m>span{display:inline-block}
 @media(min-width:901px){.fh__s[data-split] .fh__t{left:0;right:0;height:calc(var(--tf) * 1.6)}.fh__s[data-split] .fh__t .m{position:absolute;top:0;left:var(--g)}.fh__s[data-split] .fh__t .m:nth-child(2){left:auto;right:var(--g);top:var(--l2,.62em);padding-left:0}}
@@ -221,9 +222,9 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
     <div class="fh__sc"></div><h2 class="fh__t"><span class="m"><span>Room to</span></span><span class="m"><span>breathe</span></span></h2>
     <div class="fh__w fh__wf" aria-hidden="true"><div class="fh__k fh__fg"></div></div>
    </div>
-   <div class="fh__s" role="group" aria-roledescription="slide" aria-label="3 of 4" data-e="1506" data-v="--img:url(img/hero-3.jpg);--sm:url(img/hero-3-sm.jpg);--m:url(img/hero-3-m.png);--pos:70% 50%">
-    <div class="fh__w"><div class="fh__k fh__bg" role="img" aria-label="A residential tower by night, lit in warm gold"></div></div>
-    <div class="fh__sc"></div><h2 class="fh__t"><span class="m"><span>Landmarks</span></span><span class="m"><span>that last</span></span></h2>
+   <div class="fh__s" role="group" aria-roledescription="slide" aria-label="3 of 4" data-e="1506" data-v="--img:url(img/hero-3.jpg);--sm:url(img/hero-3-sm.jpg);--m:url(img/hero-3-m.png);--pos:52% 50%">
+    <div class="fh__w"><div class="fh__k fh__bg" role="img" aria-label="Roshan Icon by night, concept visual"></div></div>
+    <div class="fh__sc"></div><h2 class="fh__t"><span class="m"><span>The next</span></span><span class="m"><span>landmark</span></span></h2>
     <div class="fh__w fh__wf" aria-hidden="true"><div class="fh__k fh__fg"></div></div>
    </div>
    <div class="fh__s" role="group" aria-roledescription="slide" aria-label="4 of 4" data-e="1478" data-v="--img:url(img/hero-4.jpg);--sm:url(img/hero-4-sm.jpg);--m:url(img/hero-4-m.png);--pos:72% 50%">
@@ -237,7 +238,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
    <p class="fh__lead m"><span>Homes, malls and towers designed, engineered and delivered by our own team, across Karachi.</span></p>
    <a class="fh__cta caps m" href="#projects"><span>Explore projects <i>→</i></span></a>
   </div>
-  <div class="fh__bar caps" role="tablist" aria-label="Choose a slide"><button class="fh__tab on" role="tab" aria-selected="true" type="button"><i></i><b>01 Roshan City</b><span>Now booking</span></button><button class="fh__tab" role="tab" aria-selected="false" type="button"><i></i><b>02 Roshan Heights</b><span>4 &amp; 5 bedrooms</span></button><button class="fh__tab" role="tab" aria-selected="false" type="button"><i></i><b>03 Since 2003</b><span>Our landmarks</span></button><button class="fh__tab" role="tab" aria-selected="false" type="button"><i></i><b>04 Rooftop garden</b><span>Roshan City</span></button></div>
+  <div class="fh__bar caps" role="tablist" aria-label="Choose a slide"><button class="fh__tab on" role="tab" aria-selected="true" type="button"><i></i><b>01 Roshan City</b><span>Now booking</span></button><button class="fh__tab" role="tab" aria-selected="false" type="button"><i></i><b>02 Roshan Heights</b><span>4 &amp; 5 bedrooms</span></button><button class="fh__tab" role="tab" aria-selected="false" type="button"><i></i><b>03 Roshan Icon</b><span>Upcoming · concept</span></button><button class="fh__tab" role="tab" aria-selected="false" type="button"><i></i><b>04 Rooftop garden</b><span>Roshan City</span></button></div>
   <span class="fh__cue caps" aria-hidden="true">Scroll<i><b id="fhCue"></b></i></span>
  </div>
 </section>
@@ -715,10 +716,10 @@ const scrub=(trigger,opts={})=>({trigger,start:'top top',end:'bottom bottom',scr
 
 // HERO — four key visuals, autoplay with progress tabs; scroll sinks the active headline behind its building
 {const lateBg=()=>document.querySelectorAll('.fh__s[data-v]').forEach(k=>{k.setAttribute('style',k.dataset.v+';'+(k.getAttribute('style')||''));k.removeAttribute('data-v')});window.addEventListener('load',()=>setTimeout(lateBg,2500));setTimeout(lateBg,6000);
- const sl=[...document.querySelectorAll('.fh__s')],tabs=[...document.querySelectorAll('.fh__tab')],D=7000;let i=0,t0=performance.now(),held=0;
+ const sl=[...document.querySelectorAll('.fh__s')],tabs=[...document.querySelectorAll('.fh__tab')],bars=tabs.map(b=>b.querySelector('i')),D=7000;let i=0,t0=performance.now(),held=0;
  const go=n=>{if(n===i)return;sl[i].classList.remove('on');sl[i].classList.add('out');const o=sl[i];setTimeout(()=>o.classList.remove('out'),1500);i=(n+sl.length)%sl.length;sl[i].classList.add('on');tabs.forEach((b,k)=>{b.classList.toggle('on',k===i);b.setAttribute('aria-selected',k===i)});t0=performance.now();held=0};
  tabs.forEach((b,k)=>b.addEventListener('click',()=>go(k)));
- const hero=document.getElementById('intro'),heroH=()=>hero.offsetHeight-innerHeight*.5;
+ const hero=document.getElementById('intro');let hH=0;const mH=()=>hH=hero.offsetHeight-innerHeight*.5;mH();addEventListener('resize',mH);const heroH=()=>hH;
  // headline fit: the headline sits just above the description; its size comes from where the building stands in the image (read from the slide's mask), so the last letter tucks behind the tower at any screen shape
  const MW=1376,MH=768,masks=new Map(),vars=s=>(s.getAttribute('style')||'')+';'+(s.dataset.v||'');
  sl.forEach(s=>{const u=(vars(s).match(/--m:url\(([^)]+)\)/)||[])[1];if(!u)return;const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=MW;c.height=MH;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,MW,MH);masks.set(s,x.getImageData(0,0,MW,MH).data);fit()};im.src=u});
@@ -743,12 +744,11 @@ const scrub=(trigger,opts={})=>({trigger,start:'top top',end:'bottom bottom',scr
  (document.fonts?document.fonts.ready:Promise.resolve()).then(fit);addEventListener('resize',fit);
  (function tick(now){const ready=document.body.classList.contains('is-ready');let p=0;
   if(ready&&!reduce){const off=scrollY>heroH()||document.hidden;if(off){held=held||now-t0;t0=now-held}else held=0;p=Math.min(1,(now-t0)/D);if(p>=1&&!off)go(i+1)}else t0=now;
-  tabs.forEach((b,k)=>b.querySelector('i').style.transform=`scaleX(${k===i?p:0})`);requestAnimationFrame(tick)})(performance.now());
+  bars.forEach((b,k)=>{const v=k===i?p:0;if(b._v!==v){b._v=v;b.style.transform=`scaleX(${v})`}});requestAnimationFrame(tick)})(performance.now());
  const cue=document.getElementById('fhCue');
- gsap.timeline({defaults:{ease:'none'},scrollTrigger:{...scrub('#intro'),onUpdate:s=>cue.style.transform=`scaleY(${s.progress})`}})
+ gsap.timeline({defaults:{ease:'none'},scrollTrigger:{...scrub('#intro'),scrub:.4,onUpdate:s=>cue.style.transform=`scaleY(${s.progress.toFixed(3)})`}})
   .to('.fh__t',{yPercent:62,duration:1},0)
-  .to('.fh__w',{scale:1.07,duration:1},0)
-  .to('.fh__in,.fh__cue',{y:-50,autoAlpha:0,duration:.3},.05)
+   .to('.fh__in,.fh__cue',{y:-50,autoAlpha:0,duration:.3},.05)
   ;
 }
 
