@@ -388,40 +388,38 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
  </div>
 </section>
 
-<!-- ============ 06 CONSTRUCTION (full-bleed splits into two halves) ============ -->
+<!-- ============ 06 CONSTRUCTION (Likova technology) ============ -->
 <style>
 .cn{height:300vh}
-.cn .stk{background:var(--white)}
-.cn__img{position:absolute;inset:0;clip-path:inset(0 0 0 0);will-change:clip-path;z-index:1}
-.cn__img img{transform-origin:30% 50%}
-.cn__img::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#17150f8c,#17150f00 55%)}
-.cn__t{position:absolute;left:var(--g);bottom:8vh;width:min(880px,70vw);color:var(--white);z-index:2}
-.cn__t .ln{display:block;overflow:hidden}.cn__t .ln>span{display:block}
-.cn__r{position:absolute;left:50%;right:0;top:0;bottom:0;padding:96px var(--g) 6vh 40px;display:flex;flex-direction:column}
-.cn__r h2{font:400 clamp(34px,3.6vw,58px)/.95 Jost;text-transform:uppercase;letter-spacing:.04em;margin:18px 0 auto}
-.cn__r ol{list-style:none;counter-reset:c}
-.cn__r li{display:grid;grid-template-columns:52px 1fr auto;align-items:baseline;gap:14px;padding:18px 0;border-top:1px solid var(--line);opacity:0;transform:translateY(30px)}
-.cn__r li b{font:300 28px/1 Jost;color:var(--gold2)}
-.cn__r li h3{font:400 18px/1.2 Jost;text-transform:uppercase;letter-spacing:.04em}
-.cn__r li p{grid-column:2/4;color:var(--stone);font-size:14px;margin-top:4px}
-.cn__m{position:absolute;right:var(--g);top:96px;width:22%;aspect-ratio:4/5;overflow:hidden;clip-path:inset(100% 0 0 0)}
-@media(max-width:760px){.cn{height:auto}.cn .stk{position:relative;height:auto}.cn__img{position:relative;height:70vh;clip-path:none!important}.cn__r{position:relative;left:auto;padding:40px var(--g)}.cn__r li{opacity:1;transform:none}.cn__m{display:none}.cn__t{width:auto;right:var(--g)}}
+.cn .stk{background:var(--paper)}
+.cn__img{position:absolute;inset:0}
+.cn__img figure{position:absolute;overflow:hidden;will-change:clip-path}
+.cn__img .c1{left:0;top:0;width:100%;height:100%;clip-path:inset(0)}
+.cn__img .c1::after{content:"";position:absolute;inset:0;background:#17150f66}
+.cn__img .c2{left:21.25%;top:13vh;width:24.6%;height:56vh;clip-path:inset(100% 0 0 0)}
+.cn__img .c3{left:var(--col);top:38vh;width:calc(100% - var(--col) - var(--g));height:48vh;clip-path:inset(100% 0 0 0)}
+.cn__state1{position:absolute;left:var(--g);right:var(--g);top:16vh;color:var(--white);z-index:2}
+.cn__state1 .ln{display:block;overflow:hidden}.cn__state1 .ln>span{display:block}
+.cn__list{position:absolute;left:var(--g);bottom:6vh;width:min(560px,46vw);z-index:2;background:var(--white);padding:40px 24px 10px;--nh:28px;--nx:60%;transform:translateY(calc(100% + 10vh))}
+.cn__list li{display:grid;grid-template-columns:44px 1fr;gap:12px;padding:14px 0;border-top:1px solid var(--line);list-style:none}
+.cn__list li b{color:var(--gold2);font-weight:500}
+.cn__list li p{color:var(--stone);font-size:14px;text-transform:none;letter-spacing:0;font-weight:400;margin-top:4px}
+@media(max-width:760px){.cn__list{width:auto;right:var(--g)}.cn__img .c2{left:var(--g);width:44%}.cn__img .c3{left:52%;width:44%;top:16vh;height:40vh}}
 </style>
 <section class="cn scn" id="construction">
  <div class="stk">
-  <div class="cn__r">
-   <p class="idx caps"><i>06</i>Construction</p>
-   <h2>Structure<br>first</h2>
-   <div class="cn__m" id="cnM"><img class="cover" src="img/model-hd.jpg" alt="Model of Roshan City on construction drawings"></div>
-   <ol id="cnList">
-    <li><b>01</b><h3>Planning</h3><p>Layouts drawn around how Karachi families live and work.</p></li>
-    <li><b>02</b><h3>Materials</h3><p>Rigorous selection and advanced concrete standards.</p></li>
-    <li><b>03</b><h3>Supervision</h3><p>Direct developer supervision at every stage of the build.</p></li>
-    <li><b>04</b><h3>After booking</h3><p>Clear timelines and one team to call, before and after handover.</p></li>
-   </ol>
+  <div class="cn__img">
+   <figure class="c1"><img class="cover" src="img/engineer-hd.jpg" alt="Amin Tai site engineer facing towers under construction"></figure>
+   <figure class="c2"><img class="cover" src="img/model-hd.jpg" alt="Model of Roshan City on architectural drawings"></figure>
+   <figure class="c3"><img class="cover" src="img/workers-hd.jpg" alt="Amin Tai crew tying reinforcement on site"></figure>
   </div>
-  <div class="cn__img" id="cnImg"><img class="cover" src="img/engineer-hd.jpg" alt="Amin Tai site engineer facing towers under construction"></div>
-  <h2 class="cn__t lead" id="cnTxt">Our own engineers, on our own sites, every working day.</h2>
+  <div class="cn__state1"><p class="idx caps"><i>06</i>Construction</p><h2 class="lead" id="cnTxt" style="margin-top:22px;max-width:1100px">Our own engineers, on our own sites, every working day. Structure is never subcontracted to chance.</h2></div>
+  <ol class="cn__list notch caps" id="cnList">
+   <li><b>01</b><div>Planning<p>Layouts drawn around how Karachi families live and work.</p></div></li>
+   <li><b>02</b><div>Materials<p>Rigorous selection and advanced concrete standards.</p></div></li>
+   <li><b>03</b><div>Supervision<p>Direct developer supervision at every stage of the build.</p></div></li>
+   <li><b>04</b><div>After booking<p>Clear timelines and one team to call, before and after handover.</p></div></li>
+  </ol>
  </div>
 </section>
 
@@ -661,14 +659,14 @@ gsap.utils.toArray('.hm__it img').forEach(im=>gsap.to(im,{scale:1,ease:'none',sc
 gsap.utils.toArray('.am__grid figure').forEach((f,i)=>gsap.to(f,{clipPath:'inset(0% 0 0 0)',duration:1.4,ease:'expo.inOut',delay:(i%3)*.1,scrollTrigger:{trigger:f,start:'top 88%'}}));
 gsap.utils.toArray('.am__stats div').forEach((d,i)=>gsap.from(d,{autoAlpha:0,y:40,duration:1,ease:'power3.out',delay:i*.1,scrollTrigger:{trigger:'.am__stats',start:'top 85%'}}));
 
-// CONSTRUCTION — full-bleed photo splits to the left half; the right half reveals the method
-if(!mob()){const cnTl=gsap.timeline({defaults:{ease:'none'},scrollTrigger:scrub('#construction')});
- cnTl.fromTo('#cnImg img',{scale:1.15},{scale:1,duration:.5},0)
- .to('#cnTxt',{y:-30,autoAlpha:0,duration:.1},.18)
- .to('#cnImg',{clipPath:'inset(0 50% 0 0)',duration:.28,ease:'power3.inOut'},.22)
- .to('#cnM',{clipPath:'inset(0% 0 0 0)',duration:.18,ease:'power2.out'},.42);
- gsap.utils.toArray('#cnList li').forEach((li,i)=>cnTl.to(li,{autoAlpha:1,y:0,duration:.1,ease:'power2.out'},.48+i*.07));
- cnTl.to({},{duration:.15})}
+// CONSTRUCTION — full-bleed crew photo, framed details rise, numbered list arrives in its notch
+gsap.timeline({defaults:{ease:'none'},scrollTrigger:scrub('#construction')})
+ .to('.cn__img .c1 img',{scale:1.08,duration:1},0)
+ .to('.cn__img .c2',{clipPath:'inset(0% 0 0 0)',duration:.2,ease:'power2.inOut'},.24)
+ .to('.cn__img .c3',{clipPath:'inset(0% 0 0 0)',duration:.2,ease:'power2.inOut'},.32)
+ .to('.cn__state1',{y:-40,autoAlpha:0,duration:.12},.12)
+ .to('#cnList',{y:'0%',duration:.18,ease:'power2.out'},.56)
+ .to('.cn__img .c2',{y:'-12vh',duration:.5},.4).to('.cn__img .c3',{y:'-20vh',duration:.5},.4);
 
 // JOURNEY — gold lamellae draw up, one per year
 gsap.utils.toArray('.jr li').forEach((li,i)=>ScrollTrigger.create({trigger:li,start:'top 85%',onEnter:()=>setTimeout(()=>li.classList.add('in'),i*120)}));
