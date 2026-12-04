@@ -228,8 +228,8 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .bp__cap{position:absolute;left:0;top:6px;width:min(360px,46%);color:var(--stone);font-size:11px;line-height:1.6}
 .bp__cap p{position:absolute;left:0;top:0;width:max-content;max-width:100%;opacity:0;transform:translateY(10px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
 .bp__cap p.on{opacity:1;transform:none}.bp__cap p b{display:block;color:var(--gold2);font-weight:500;margin-bottom:6px}
-.bp__tb{position:absolute;right:0;bottom:0;display:grid;grid-template-columns:auto auto auto;border-top:1px solid var(--line);color:var(--stone);font-size:10px}
-.bp__tb span{padding:12px 18px;border-right:1px solid var(--line)}.bp__tb span:last-child{border-right:0;padding-right:0}.bp__tb b{color:var(--gold2);font-weight:500}
+.bp__tb{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;width:max-content;bottom:0;display:grid;grid-template-columns:auto auto auto;border-top:1px solid var(--line);color:var(--stone);font-size:10px}
+.bp__tb span{padding:12px 18px;border-right:1px solid var(--line)}.bp__tb span:last-child{border-right:0}.bp__tb b{color:var(--gold2);font-weight:500}
 .bp__tt{min-width:120px}
 .bd__l{position:absolute;left:var(--col);top:16vh;width:min(300px,28vw)}
 .bd__stages{list-style:none;margin-top:34px;border-top:1px solid var(--line)}
@@ -773,7 +773,7 @@ const stages=[...document.querySelectorAll('#stages li')],bdPc=document.getEleme
   const ps=it.paths.map(p=>{const e=document.createElementNS(NS,'path');e.setAttribute('d',p.d);e.setAttribute('pathLength','1');if(p.fill)e.setAttribute('class','f');g.appendChild(e);return e});
   const ts=it.texts.map(([x,y,txt])=>{const e=document.createElementNS(NS,'text');e.setAttribute('x',r1(x));e.setAttribute('y',r1(y));e.textContent=txt;g.appendChild(e);return e});
   svg.appendChild(g);return {it,g,ps,ts,o:i/items.length,v:-1}});
- const bb=svg.getBBox(),pad=14;svg.setAttribute('viewBox',`${r1(bb.x-pad)} ${r1(bb.y-pad)} ${r1(bb.width+pad*2)} ${r1(bb.height+pad*2)}`);svg.setAttribute('preserveAspectRatio','xMidYMax meet');
+ const bb=svg.getBBox(),pad=14,cx=P(6,6,0)[0],hw=Math.max(cx-bb.x,bb.x+bb.width-cx)+pad;svg.setAttribute('viewBox',`${r1(cx-hw)} ${r1(bb.y-pad)} ${r1(hw*2)} ${r1(bb.height+pad*2)}`);svg.setAttribute('preserveAspectRatio','xMidYMax meet');
  const names=['Planning','Foundation','Structure','Facade','Handover'],caps=['Site survey, column grid and the massing study, drawn before a single stake goes in.','Excavation, retaining walls, pile caps and the raft reinforcement below ground.','Columns, slabs and the core rise floor by floor around a tower crane.','The envelope goes on from the podium up: floor lines, fins and glazing.','Landscaping, the entrance canopy and the street, finished for the day keys change hands.'];
  const cap=document.getElementById('bpCap');cap.innerHTML=names.map((n,i)=>`<p><b>${String(i+1).padStart(2,'0')} — ${n}</b>${caps[i]}</p>`).join('');const cps=[...cap.children];
  const no=document.getElementById('bpNo'),tt=document.getElementById('bpTt');let shown=-1;
