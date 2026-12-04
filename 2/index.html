@@ -107,6 +107,8 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .hd__tel svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.5}
 .hd__menu{display:inline-flex;align-items:center;height:42px;padding:0 34px;background:var(--ink);color:var(--paper);font:400 16px/1 Jost;transition:background .5s var(--ease)}
 .hd__menu:hover{background:var(--gold2)}
+.hd__call{gap:10px;padding:0 26px;font-variant-numeric:tabular-nums}.hd__call svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.5}
+@media(max-width:600px){.hd__call{padding:0 14px;gap:8px;font-size:14px;height:38px}}
 .menu-open .hd{transform:none}
 .menu-open .hd__menu{background:var(--gold2)}
 @media(max-width:980px){.hd{grid-template-columns:auto 1fr auto}.hd__l{display:none}.hd__logo{grid-column:1}.hd__tel span{display:none}}
@@ -133,7 +135,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 <header class="hd" id="hd">
  <nav class="hd__l" aria-label="Primary"><a href="#projects">Projects</a><a href="#about">About</a><a href="#amenities">Amenities</a><a href="#visit">Visit</a></nav>
  <a class="hd__logo" href="#top" aria-label="Amin Tai Builder &amp; Developers, back to top"><img class="lg-d" src="img/logo-nav.png" alt="Amin Tai Builder &amp; Developers" width="110" height="60"><img class="lg-l" src="img/logo-nav-light.png" alt="" width="110" height="60"></a>
- <div class="hd__r"><a class="hd__tel" href="#location"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Location</span></a><a class="hd__menu hd__cta" href="#visit">Contact</a><button id="menuBtn" type="button" hidden aria-hidden="true"></button></div>
+ <div class="hd__r"><a class="hd__tel" href="#location"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Location</span></a><a class="hd__menu hd__call" href="tel:+923203482411" aria-label="Call 0320 3482411"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>0320 3482411</span></a><button id="menuBtn" type="button" hidden aria-hidden="true"></button></div>
 </header>
 <div class="mn" id="mn" aria-hidden="true">
  <nav class="mn__p" aria-label="Site">
