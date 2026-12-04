@@ -222,19 +222,19 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .ab{height:360vh}
 .ab .stk{background:var(--paper)}
 .ab__k{position:absolute;left:var(--g);top:84px;z-index:3}
-.ab__big{position:absolute;left:0;right:0;top:15vh;font:400 clamp(64px,11.2vw,190px)/.84 Jost;letter-spacing:.02em;text-transform:uppercase;white-space:nowrap;z-index:1}
+.ab{--bs:min(11.2vw,16vh)}.ab__big{position:absolute;left:0;right:0;top:14vh;font:400 var(--bs)/.84 Jost;letter-spacing:.02em;text-transform:uppercase;white-space:nowrap;z-index:3;pointer-events:none}
 .ab__big span{display:block;will-change:transform}
 .ab__big span:nth-child(2){padding-left:24vw;color:var(--gold2)}
 .ab__big span:nth-child(3){padding-left:8vw}
 .ab__pic{position:absolute;right:var(--g);bottom:7vh;width:58vw;aspect-ratio:2576/1438;display:grid;grid-template-columns:repeat(12,1fr);z-index:2}
 .ab__pic i{display:block;margin-right:-1px;background-image:url(img/towers-wide.jpg);background-size:1200% 100%;clip-path:inset(100% 0 0 0);will-change:clip-path}
 .ab__cap{position:absolute;right:var(--g);bottom:calc(7vh - 26px);z-index:2;color:var(--stone)}
-.ab__l{position:absolute;left:var(--g);bottom:7vh;width:calc(42vw - var(--g)*3);z-index:2}
-.ab__stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--gold);margin-bottom:28px}
-.ab__stats div{padding-top:16px}
-.ab__stats b{display:block;font:300 clamp(40px,4.2vw,70px)/.9 Jost;font-variant-numeric:tabular-nums;margin-bottom:10px}
-.ab__l p{color:#3a3529;font-size:16px;max-width:52ch}
-@media(max-width:760px){.ab__big{font-size:17vw;top:18vh}.ab__pic{left:var(--g);width:auto;bottom:auto;top:46vh}.ab__l{width:auto;right:var(--g);bottom:4vh}.ab__cap{display:none}}
+.ab__l{position:absolute;left:var(--g);top:calc(14vh + var(--bs)*2.52 + 6vh);bottom:6vh;width:calc(42vw - var(--g)*4);z-index:2;display:flex;flex-direction:column;justify-content:flex-end;gap:clamp(18px,3vh,34px)}
+.ab__stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.ab__stats div{border-left:1px solid var(--gold);padding:2px 0 2px 16px}
+.ab__stats b{display:block;font:300 clamp(34px,3.4vw,56px)/.9 Jost;font-variant-numeric:tabular-nums;margin-bottom:10px;color:var(--ink)}
+.ab__l p{color:#3a3529;font-size:15px;line-height:1.6;max-width:50ch}
+@media(max-width:760px){.ab{--bs:17vw}.ab__big{top:16vh}.ab__l{top:auto!important}.ab__pic{left:var(--g);width:auto;bottom:auto;top:calc(16vh + var(--bs)*2.52 + 3vh)}.ab__l{width:auto;right:var(--g);bottom:4vh}.ab__cap{display:none}}
 </style>
 <section class="ab scn" id="about">
  <div class="stk">
