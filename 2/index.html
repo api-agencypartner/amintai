@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Amin Tai Builders &amp; Developers, Karachi</title>
+<link rel="preload" href="fonts/jost-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/jost-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/logo-nav-light.png" as="image">
+<link rel="preload" href="img/hero-1.jpg" as="image" media="(min-width:901px)" fetchpriority="high">
+<link rel="preload" href="img/hero-1-sm.jpg" as="image" media="(max-width:900px)" fetchpriority="high">
+<link rel="preload" href="img/hero-1-m.png" as="image">
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+<link rel="modulepreload" href="lib/three.module.min.js">
+<link rel="modulepreload" href="lib/jsm/RoomEnvironment.js">
+<meta name="description" content="Amin Tai Builders & Developers has built residential and commercial projects in Karachi since 2003. Projects: Roshan City Mall & Residency, Roshan Heights, Roshan Icon.">
+<style>
+/* IDEA: Likova turned its building's one shape into the whole interface. Amin Tai's shape is its mark:
+   an open frame with towers rising through the gap. So every scene opens a frame, raises lamellae and
+   cuts a stepped notch. COLOUR: ivory paper, ink, logo gold. TYPE: Jost (stand-in for TT Norms Pro).
+   MOTION: one easing, cubic-bezier(.7,0,.3,1), 1s; scrubbed sticky scenes like Likova. */
+@font-face{font-family:Jost;src:url(fonts/jost-latin-300-normal.woff2) format("woff2");font-weight:300;font-display:swap}
+@font-face{font-family:Jost;src:url(fonts/jost-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Jost;src:url(fonts/jost-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+:root{--paper:#f7f3ec;--white:#fffdf9;--ink:#17150f;--stone:#6e6658;--line:#17150f1f;--gold:#c6a463;--gold2:#9c7a3c;--gold3:#e6d3a8;
+ --g:20px;--sp:40px;--ease:cubic-bezier(.7,0,.3,1);--col:67.2%;color-scheme:light}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+html{background:var(--paper)}
+body{background:var(--paper);color:var(--ink);font:400 15px/1.5 Jost,Helvetica,Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}img{display:block;max-width:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+.caps{font:500 11px/1.45 Jost,sans-serif;letter-spacing:.07em;text-transform:uppercase}
+.lead{font:400 clamp(26px,3.1vw,46px)/1.18 Jost,sans-serif;letter-spacing:-.005em;text-transform:uppercase}
+.h1{font:400 clamp(46px,7vw,112px)/.86 Jost,sans-serif;letter-spacing:.04em;text-transform:uppercase}
+.h2{font:400 clamp(30px,3.6vw,56px)/.95 Jost,sans-serif;letter-spacing:.05em;text-transform:uppercase}
+.num{font:300 clamp(70px,9vw,140px)/.8 Jost,sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.muted{color:var(--stone)}.gold{color:var(--gold2)}
+.idx{display:flex;gap:12px;align-items:baseline}.idx i{font-style:normal;color:var(--gold2)}
+/* motif 1: the stepped notch (Likova's bookmark, cut like the logo's frame gap) */
+.notch{background:var(--paper);clip-path:polygon(0 var(--nh,26px),var(--nx,58%) var(--nh,26px),var(--nx,58%) 0,100% 0,100% 100%,0 100%)}
+/* motif 2: the open frame — a 1px gold rectangle whose top edge breaks where the towers rise */
+.frame{border:1px solid var(--gold);border-top:0;background:linear-gradient(var(--gold),var(--gold)) left top/11% 1px no-repeat,linear-gradient(var(--gold),var(--gold)) right top/42% 1px no-repeat}
+/* motif 3: lamellae — the mark's vertical bars as a background rhythm */
+.lam{background-image:repeating-linear-gradient(90deg,#9c7a3c1a 0 1px,transparent 1px calc(100%/12))}
+.dot{width:14px;height:14px;border-radius:50%;background:var(--gold);display:grid;place-items:center;flex:none}
+.dot::after{content:"";width:4px;height:4px;border-right:1px solid var(--white);border-bottom:1px solid var(--white);transform:translateY(-1px) rotate(45deg)}
+.btn{display:inline-flex;align-items:center;gap:14px;height:48px;padding:0 22px;background:var(--ink);color:var(--white);font:500 11px Jost;letter-spacing:.08em;text-transform:uppercase;transition:background .6s var(--ease)}
+.btn:hover{background:var(--gold2)}.btn--line{background:none;color:var(--ink);border:1px solid var(--ink)}.btn--line:hover{background:var(--ink);color:var(--white)}
+.mask{display:block;overflow:hidden}.mask>span{display:block}
+.scn{position:relative}.stk{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="pre-on">
+
+<!-- ============ PRELOADER: the mark builds itself ============ -->
+<style>
+.pre{position:fixed;inset:0;z-index:100;pointer-events:none;--pt:1.15s;--pd:.35s}
+.pre__bg{position:absolute;inset:0;display:grid;grid-template-columns:repeat(12,1fr)}
+.pre__bg i{background:var(--paper);margin-right:-1px;transform:translateY(0);transition:transform 1.25s cubic-bezier(.76,0,.24,1);transition-delay:calc(var(--pd) + .55s + var(--d))}
+.pre__bg i::after{content:"";display:block;height:100%;width:1px;margin-left:auto;background:#9c7a3c26}
+.pre__cv{position:absolute;left:50%;top:46%;width:min(46vh,60vw);height:min(62vh,80vw);transform:translate(-50%,-50%);transform-origin:50% 62%;transition:opacity .6s var(--ease) .55s}
+.pre__block{position:absolute;left:50%;top:calc(100vh - 9vh - 92px);width:min(36vw,460px);height:92px;transform:translateX(-50%);
+ transition:opacity .5s var(--ease) .1s,transform .8s var(--ease) .1s}
+.pre__block i{position:absolute;inset:0;background:var(--paper);clip-path:polygon(0 26px,58% 26px,58% 0,100% 0,100% 100%,0 100%,0 100%,0 100%);transition:clip-path var(--pt) var(--ease) var(--pd)}
+.pre__logo{position:absolute;left:22px;bottom:20px;font:400 clamp(20px,2vw,30px)/1 Jost;letter-spacing:.24em;white-space:nowrap;transition:opacity .35s var(--ease)}
+.pre__pc{position:absolute;right:22px;bottom:22px;font:500 12px Jost;color:var(--gold2);font-variant-numeric:tabular-nums;transition:opacity .35s var(--ease)}
+.pre__st{position:absolute;right:22px;top:6px;color:var(--stone);transition:opacity .35s var(--ease)}
+.pre.is-out .pre__bg i{transform:translateY(-101%)}
+.pre.is-out .pre__cv{opacity:0}
+.pre.is-out .pre__block{opacity:0;transform:translate(-50%,-24px)}
+
+.pre.is-out .pre__logo,.pre.is-out .pre__pc,.pre.is-out .pre__st{opacity:0}
+.intro__word{clip-path:inset(0 0 105% 0);transition:clip-path 1.1s var(--ease)}
+.is-ready .intro__word{clip-path:inset(-10% -5% -10% 0)}
+.intro .dot,.intro__tag{opacity:0;transition:opacity .8s var(--ease) .3s}.is-ready .intro .dot,.is-ready .intro__tag{opacity:1}
+.pre.is-gone{display:none}@media(max-width:760px){.pre__block{width:86vw}}
+</style>
+<div class="pre" id="pre" aria-hidden="true">
+ <div class="pre__bg"><i style="--d:0.247s"></i><i style="--d:0.202s"></i><i style="--d:0.158s"></i><i style="--d:0.112s"></i><i style="--d:0.068s"></i><i style="--d:0.022s"></i><i style="--d:0.022s"></i><i style="--d:0.068s"></i><i style="--d:0.112s"></i><i style="--d:0.158s"></i><i style="--d:0.202s"></i><i style="--d:0.247s"></i></div>
+ <canvas class="pre__cv" id="preCv"></canvas>
+</div>
+
+<!-- ============ HEADER + MENU ============ -->
+<style>
+/* NAV — Vècna layout: links left, logo centred, phone + black Menu right; sits on the cream band above the hero card */
+.hd{position:fixed;inset:0 0 auto;z-index:60;height:84px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 var(--g);background:transparent;color:var(--ink);transition:transform .7s var(--ease),opacity .8s var(--ease),background-color .5s var(--ease)}
+.hd::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--paper);opacity:0;transition:opacity .5s var(--ease);clip-path:polygon(0 0,100% 0,100% 100%,calc(var(--g) + (100% - 2 * var(--g)) * 0.815) 100%,calc(var(--g) + (100% - 2 * var(--g)) * 0.815) calc(100% - 32px),calc(var(--g) + (100% - 2 * var(--g)) * 0.593) calc(100% - 32px),calc(var(--g) + (100% - 2 * var(--g)) * 0.593) 100%,calc(var(--g) + (100% - 2 * var(--g)) * 0.407) 100%,calc(var(--g) + (100% - 2 * var(--g)) * 0.407) calc(100% - 32px),calc(var(--g) + (100% - 2 * var(--g)) * 0.187) calc(100% - 32px),calc(var(--g) + (100% - 2 * var(--g)) * 0.187) 100%,0 100%)}
+.hd.is-solid::before{opacity:1}
+@media(max-width:900px){.hd::before{clip-path:none}}
+.hd.is-hidden{transform:translateY(-110%)}
+.pre-on .hd{opacity:0}
+.hd__l{display:flex;gap:clamp(16px,2vw,30px);font:400 16px/1 Jost;letter-spacing:-.005em}
+.hd__l a,.hd__tel{position:relative;padding:6px 0}
+.hd__l a::after,.hd__tel::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--gold2);transform:scaleX(0);transform-origin:right;transition:transform .6s var(--ease)}
+.hd__l a:hover::after,.hd__l a.on::after,.hd__tel:hover::after{transform:scaleX(1);transform-origin:left}
+.hd__logo img{display:block;height:60px;width:auto}
+.hd__logo{display:grid}.hd__logo img{grid-area:1/1;transition:opacity .5s var(--ease)}.hd__logo .lg-l{opacity:0}
+.hd{transition:transform .7s var(--ease),opacity .8s var(--ease),color .5s var(--ease)}
+.hd.on-hero{color:#fff}.hd.on-hero .lg-l{opacity:1}.hd.on-hero .lg-d{opacity:0}
+.hd.on-hero .hd__menu{background:#fff;color:var(--ink)}.hd.on-hero .hd__menu:hover{background:#c6a463;color:#fff}
+.hd.on-hero .hd__l a::after,.hd.on-hero .hd__tel::after{background:#fff}
+.menu-open .hd.on-hero{color:var(--ink)}.menu-open .hd.on-hero .lg-l{opacity:0}.menu-open .hd.on-hero .lg-d{opacity:1}.menu-open .hd.on-hero .hd__menu{background:var(--ink);color:var(--paper)}
+.hd__r{display:flex;justify-content:flex-end;align-items:center;gap:clamp(14px,2vw,26px);font:400 16px/1 Jost}
+.hd__tel{display:flex;align-items:center;gap:8px;font-variant-numeric:tabular-nums}
+.hd__tel svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.5}
+.hd__menu{height:42px;padding:0 34px;background:var(--ink);color:var(--paper);font:400 16px/1 Jost;transition:background .5s var(--ease)}
+.hd__menu:hover{background:var(--gold2)}
+.menu-open .hd{transform:none}
+.menu-open .hd__menu{background:var(--gold2)}
+@media(max-width:980px){.hd{grid-template-columns:auto 1fr auto}.hd__l{display:none}.hd__logo{grid-column:1}.hd__tel span{display:none}}
+@media(max-width:600px){.hd{height:64px}.hd__logo img{height:42px}.hd__menu{padding:0 18px;height:36px}}
+.mn{position:fixed;inset:0;z-index:55;pointer-events:none;display:grid;grid-template-columns:50.7% 1fr}
+.mn__p{position:relative;background:var(--white);clip-path:inset(0 100% 0 0);transition:clip-path 1.1s var(--ease);padding:120px var(--g) 26px;display:flex;flex-direction:column}
+.mn__v{position:relative;overflow:hidden;background:var(--ink);clip-path:inset(0 0 0 100%);transition:clip-path 1.1s var(--ease) .08s}
+.mn__v img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity .8s var(--ease),transform 1.6s var(--ease)}
+.mn__v img.on{opacity:1;transform:none}
+.mn__v span{position:absolute;left:0;bottom:0;background:var(--white);padding:30px var(--g) 18px;min-width:46%;--nh:12px;--nx:64%;z-index:2}
+.menu-open .mn{pointer-events:auto}.menu-open .mn__p{clip-path:inset(0 0 0 0)}.menu-open .mn__v{clip-path:inset(0 0 0 0)}
+.mn ol{list-style:none;margin-top:4vh}
+.mn li{overflow:hidden;border-bottom:1px solid var(--line)}
+.mn li a{display:flex;gap:18px;align-items:baseline;padding:10px 0 8px;font:400 clamp(24px,2.9vw,44px)/1.05 Jost;text-transform:uppercase;letter-spacing:.04em;transform:translateY(110%);transition:transform .9s var(--ease),color .4s,padding .6s var(--ease)}
+.mn li a small{font:500 11px Jost;color:var(--gold2);width:24px}
+.mn li a:hover,.mn li a:focus-visible{color:var(--gold2);padding-left:14px}
+.menu-open .mn li a{transform:none}
+.mn__f{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;padding-top:24px}
+.mn__f div{display:flex;gap:10px;flex-wrap:wrap}
+.mn__c{color:var(--stone);line-height:1.8}
+@media(max-width:760px){.mn{grid-template-columns:1fr}.mn__v{display:none}}
+@media(max-width:700px){.hd__hide{display:none}.hd__r{gap:16px}}
+</style>
+<header class="hd" id="hd">
+ <nav class="hd__l" aria-label="Primary"><a href="#projects">Projects</a><a href="#about">About</a><a href="#amenities">Amenities</a><a href="#visit">Visit</a></nav>
+ <a class="hd__logo" href="#top" aria-label="Amin Tai Builder &amp; Developers, back to top"><img class="lg-d" src="img/logo-nav.png" alt="Amin Tai Builder &amp; Developers" width="110" height="60"><img class="lg-l" src="img/logo-nav-light.png" alt="" width="110" height="60"></a>
+ <div class="hd__r"><a class="hd__tel" href="tel:+923203482411"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>0320 3482411</span></a><button class="hd__menu" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mn">Menu</button></div>
+</header>
+<div class="mn" id="mn" aria-hidden="true">
+ <nav class="mn__p" aria-label="Site">
+  <ol>
+   <li><a href="#about" data-img="01"><small>01</small>About us</a></li>
+   <li><a href="#projects" data-img="02"><small>02</small>Projects</a></li>
+   <li><a href="#expertise" data-img="03"><small>03</small>What we build</a></li>
+   <li><a href="#homes" data-img="04"><small>04</small>Homes</a></li>
+   <li><a href="#amenities" data-img="05"><small>05</small>Amenities</a></li>
+   <li><a href="#construction" data-img="06"><small>06</small>Construction</a></li>
+   <li><a href="#journey" data-img="07"><small>07</small>Journey</a></li>
+   <li><a href="#location" data-img="08"><small>08</small>Location</a></li>
+   <li><a href="#visit" data-img="09"><small>09</small>Book a visit</a></li>
+  </ol>
+  <div class="mn__f"><p class="mn__c caps">Tabish Dehlavi Road, Nazimabad No. 5<br><a class="ul" href="tel:+923203482411">0320 3482411</a> · <a class="ul" href="mailto:info@amintaidevelopers.com">info@amintaidevelopers.com</a></p><div><a class="btn" href="#visit">Book a model visit</a><a class="btn btn--line" href="https://wa.me/923203482411">WhatsApp</a></div></div>
+ </nav>
+ <div class="mn__v" data-close>
+  <img data-src="img/towers-wide.jpg" alt="" data-k="01" class="on" decoding="async">
+  <img data-src="img/roshan-wide.jpg" alt="" data-k="02" decoding="async">
+  <img data-src="img/ex-retail.jpg" alt="" data-k="03" decoding="async">
+  <img data-src="img/interior-2.jpg" alt="" data-k="04" decoding="async">
+  <img data-src="img/interior-4.jpg" alt="" data-k="05" decoding="async">
+  <img data-src="img/engineer-hd.jpg" alt="" data-k="06" decoding="async">
+  <img data-src="img/towers-wide.jpg" alt="" data-k="07" decoding="async">
+  <img data-src="img/map-apple.jpg" alt="" data-k="08" decoding="async">
+  <img data-src="img/heights-wide.jpg" alt="" data-k="09" decoding="async">
+  <span class="notch caps" id="mnCap">01 · About us</span>
+ </div>
+</div>
+
+<main id="top">
+<!-- ============ HERO (full bleed): four key visuals; each headline sits behind its building; scroll sinks the type behind the tower ============ -->
+<style>
+.fh{height:210vh;color:#fff}
+.fh .stk{background:#0f0d0a;overflow:hidden}
+.fh__ss{position:absolute;inset:0}
+.fh__s{position:absolute;inset:0;clip-path:inset(0 0 0 100%);transition:clip-path 1.5s cubic-bezier(.77,0,.18,1);z-index:0}
+.fh__s.on{clip-path:inset(0 0 0 0);z-index:2}.fh__s.out{clip-path:inset(0 0 0 0);z-index:1}
+.fh__s:not(.on):not(.out){visibility:hidden;transition:clip-path 0s 1.5s,visibility 0s 1.5s}
+.fh__w{position:absolute;inset:0;z-index:0;transform:translateZ(0)}.fh__wf{z-index:2;pointer-events:none}
+.fh__k{position:absolute;inset:0;transform:scale(1.14);transition:transform 2.8s cubic-bezier(.16,1,.3,1)}
+.fh__s.on .fh__k{transform:scale(1.02)}
+.pre-on .fh__s.on .fh__k{transform:scale(1.14)}
+.fh__bg,.fh__fg{position:absolute;inset:0;background:var(--img) var(--pos,50% 50%)/cover no-repeat}
+.fh__fg{-webkit-mask:var(--m) var(--pos,50% 50%)/cover no-repeat;mask:var(--m) var(--pos,50% 50%)/cover no-repeat}
+.fh__t{position:absolute;left:var(--g);top:var(--tt,44vh);z-index:1;font:500 var(--tf,7vw)/.9 Jost;letter-spacing:-.03em;text-transform:uppercase;color:#fff;white-space:nowrap;pointer-events:none;text-shadow:0 1px 1px #0f0d0a26,0 6px 22px #0f0d0a4d;will-change:transform;backface-visibility:hidden}
+.fh__sc{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(90% 75% at 0% 100%,#0f0d0aa6 0%,#0f0d0a66 38%,#0f0d0a00 72%),linear-gradient(0deg,#0f0d0a73 0%,#0f0d0a00 40%)}
+.fh__t .m{display:block}.fh__t .m:nth-child(2){padding-left:.42em}.fh__t .m>span{display:inline-block}
+@media(min-width:901px){.fh__s[data-split] .fh__t{left:0;right:0;height:calc(var(--tf) * 1.6)}.fh__s[data-split] .fh__t .m{position:absolute;top:0;left:var(--l1x,var(--g))}.fh__s[data-split] .fh__t .m:nth-child(2){left:auto;right:var(--g);top:var(--l2,.62em);padding-left:0}}
+.fh__t .m>span{transform:translateY(105%);transition:transform 1.4s var(--ease)}
+.is-ready .fh__s.on .fh__t .m>span{transform:none;transition-delay:.45s}
+.is-ready .fh__s.on .fh__t .m:nth-child(2)>span{transition-delay:.55s}
+.fh__s.out .fh__t .m>span{transform:translateY(-105%);transition-duration:.9s}
+.fh__eb{position:absolute;left:var(--g);top:calc(var(--tt,17vh) - 36px);z-index:1;color:#f1dfb6;overflow:hidden}
+.fh__eb span{display:block;transform:translateY(110%);transition:transform 1s var(--ease)}
+.is-ready .fh__s.on .fh__eb span{transform:none;transition-delay:.35s}
+.fh__shade{position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(180deg,#0f0d0a80 0%,#0f0d0a00 20%),linear-gradient(0deg,#0f0d0ad9 0%,#0f0d0a59 22%,#0f0d0a00 44%)}
+.fh__in{position:absolute;left:var(--g);bottom:126px;z-index:4;max-width:max(440px,30vw);display:grid;gap:22px;justify-items:start}
+.fh__lead{font:300 clamp(17px,1.2vw,26px)/1.45 Jost;color:#ffffffe6}
+.fh__cta{color:#fff;border-bottom:1px solid #ffffff80;padding-bottom:6px}.fh__cta i{display:inline-block;font-style:normal;margin-left:8px;transition:transform .5s var(--ease)}.fh__cta:hover i{transform:translateX(6px)}
+.fh__in .m>span{transform:translateY(110%);transition:transform 1.2s var(--ease) .7s}
+.is-ready .fh__in .m>span{transform:none}
+.fh__bar{position:absolute;left:var(--g);right:var(--g);bottom:0;z-index:4;display:grid;grid-template-columns:repeat(4,1fr);gap:22px;padding-bottom:30px;opacity:0;transition:opacity 1s var(--ease) .9s}
+.is-ready .fh__bar{opacity:1}
+.fh__tab{position:relative;text-align:left;color:#ffffff8c;padding-top:16px;font-size:clamp(11px,.62vw,15px);line-height:1.5;transition:color .5s var(--ease)}
+.fh__tab b{display:block;font-weight:500;color:inherit}
+.fh__tab::before,.fh__tab i{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:#ffffff40}
+.fh__tab i{background:#fff;transform-origin:0 50%;transform:scaleX(0)}
+.fh__tab.on{color:#fff}.fh__tab:hover{color:#fff}
+.fh__cue{position:absolute;right:var(--g);bottom:126px;z-index:4;display:flex;align-items:center;gap:12px;color:#ffffffbf;writing-mode:vertical-rl;opacity:0;transition:opacity 1s var(--ease) 1.1s}
+.is-ready .fh__cue{opacity:1}
+.fh__cue i{position:relative;width:1px;height:64px;background:#ffffff40;overflow:hidden}.fh__cue b{position:absolute;inset:0;background:#fff;transform-origin:50% 0;transform:scaleY(0)}
+@media(max-width:900px){.fh{height:180vh}.fh__bg,.fh__fg{background-image:var(--sm)}.fh__t{top:124px;font-size:clamp(46px,13vw,92px);z-index:3}.fh__t .m:nth-child(2){padding-left:0}.fh__eb{top:88px;z-index:3}.fh__in{bottom:116px;right:var(--g)}.fh__bar{gap:10px;padding-bottom:22px}.fh__tab span{display:none}.fh__cue{display:none}}
+@media(prefers-reduced-motion:reduce){.fh__s,.fh__k{transition:none}}
+</style>
+<section class="fh scn" id="intro" aria-label="Amin Tai Builders &amp; Developers" aria-roledescription="carousel">
+ <div class="stk">
+  <div class="fh__ss" id="fhS">
+   <div class="fh__s on" role="group" aria-roledescription="slide" aria-label="1 of 4" data-e="1100" data-split="1" data-top=".19" style="--img:url(img/hero-1.jpg);--sm:url(img/hero-1-sm.jpg);--m:url(img/hero-1-m.png);--pos:50% 50%">
+    <div class="fh__w"><div class="fh__k fh__bg" role="img" aria-label="Roshan City Mall &amp; Residency at blue hour"></div></div>
+    <div class="fh__sc"></div><h1 class="fh__t"><span class="m"><span>Built for</span></span><span class="m"><span>Karachi</span></span></h1>
+    <div class="fh__w fh__wf" aria-hidden="true"><div class="fh__k fh__fg"></div></div>
+   </div>
+   <div class="fh__s" role="group" aria-roledescription="slide" aria-label="2 of 4" data-e="1205" data-split="1" data-top=".15" data-v="--img:url(img/hero-2.jpg);--sm:url(img/hero-2-sm.jpg);--m:url(img/hero-2-m.png);--pos:58% 50%">
+    <div class="fh__w"><div class="fh__k fh__bg" role="img" aria-label="Roshan Heights residential tower at golden hour"></div></div>
+    <div class="fh__sc"></div><h2 class="fh__t"><span class="m"><span>Room to</span></span><span class="m"><span>breathe</span></span></h2>
+    <div class="fh__w fh__wf" aria-hidden="true"><div class="fh__k fh__fg"></div></div>
+   </div>
+   <div class="fh__s" role="group" aria-roledescription="slide" aria-label="3 of 4" data-e="1506" data-v="--img:url(img/hero-3.jpg);--sm:url(img/hero-3-sm.jpg);--m:url(img/hero-3-m.png);--pos:52% 50%">
+    <div class="fh__w"><div class="fh__k fh__bg" role="img" aria-label="Roshan Icon by night, concept visual"></div></div>
+    <div class="fh__sc"></div><h2 class="fh__t"><span class="m"><span>The next</span></span><span class="m"><span>landmark</span></span></h2>
+    <div class="fh__w fh__wf" aria-hidden="true"><div class="fh__k fh__fg"></div></div>
+   </div>
+   <div class="fh__s" role="group" aria-roledescription="slide" aria-label="4 of 4" data-e="1478" data-sky="1" data-v="--img:url(img/hero-4.jpg);--sm:url(img/hero-4-sm.jpg);--m:url(img/hero-4-m.png);--pos:72% 50%">
+    <div class="fh__w"><div class="fh__k fh__bg" role="img" aria-label="The landscaped rooftop garden at sunset over Karachi"></div></div>
+    <div class="fh__sc"></div><h2 class="fh__t"><span class="m"><span>Life above</span></span><span class="m"><span>the city</span></span></h2>
+    <div class="fh__w fh__wf" aria-hidden="true"><div class="fh__k fh__fg"></div></div>
+   </div>
+  </div>
+  <div class="fh__shade"></div>
+  <div class="fh__in">
+   <p class="fh__lead m"><span>Homes, malls and towers designed, engineered and delivered by our own team, across Karachi.</span></p>
+   <a class="fh__cta caps m" href="#projects"><span>Explore projects <i>→</i></span></a>
+  </div>
+  <div class="fh__bar caps" role="tablist" aria-label="Choose a slide"><button class="fh__tab on" role="tab" aria-selected="true" type="button"><i></i><b>01 Roshan City</b><span>Now booking</span></button><button class="fh__tab" role="tab" aria-selected="false" type="button"><i></i><b>02 Roshan Heights</b><span>4 &amp; 5 bedrooms</span></button><button class="fh__tab" role="tab" aria-selected="false" type="button"><i></i><b>03 Roshan Icon</b><span>Upcoming · concept</span></button><button class="fh__tab" role="tab" aria-selected="false" type="button"><i></i><b>04 Rooftop garden</b><span>Roshan City</span></button></div>
+  <span class="fh__cue caps" aria-hidden="true">Scroll<i><b id="fhCue"></b></i></span>
+ </div>
+</section>
+
+
+
+<!-- ============ STATEMENT + 3D MARK BUILD ============ -->
+<style>
+.st{padding:calc(var(--sp)*2.6) var(--g) calc(var(--sp)*1)}
+.st__k{margin-bottom:28px;color:var(--gold2)}.st__w{display:flex;align-items:flex-end;gap:22px;margin-bottom:56px}.st__wm{display:block;height:clamp(150px,17vw,260px);width:auto}.st__lm{border:1px solid var(--line);padding:10px 18px;font:400 15px/1 Jost;transition:background .5s var(--ease),color .5s var(--ease)}.st__lm:hover{background:var(--ink);color:var(--paper)}
+.st__txt .ln{display:block;overflow:hidden}.st__txt .ln>span{display:block;transform:translateY(105%)}
+.st__txt .ln:first-child>span{padding-left:50%}
+.bd{height:300vh}
+.bd .stk{background:var(--paper)}
+.bp{position:absolute;left:var(--g);top:8vh;width:calc(var(--col) - var(--g) - 8vw);height:86vh;overflow:hidden}
+.bp svg{position:absolute;left:3%;top:15%;width:94%;height:73%;overflow:visible}
+.bp path{fill:none;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:1 1}
+.bp .l path{stroke:#17150f;stroke-opacity:.72;stroke-width:1}
+.bp .t path{stroke:#17150f;stroke-opacity:.3;stroke-width:.75}
+.bp .g path{stroke:#17150f;stroke-opacity:.07;stroke-width:.75}
+.bp .gd path{stroke:#9c7a3c;stroke-opacity:.9;stroke-width:1}
+.bp .gh path{stroke:#9c7a3c;stroke-opacity:.5;stroke-width:.75}
+.bp .lit path{stroke:none;fill:#c6a463;fill-opacity:0}
+.bp path.f{fill:var(--paper)}
+.bp text{font:500 9px/1 Jost;fill:#9c7a3c;text-anchor:middle;dominant-baseline:central;letter-spacing:.06em}
+.bp__cap{position:absolute;left:0;top:6px;width:min(360px,46%);color:var(--stone);font-size:11px;line-height:1.6}
+.bp__cap p{position:absolute;left:0;top:0;width:max-content;max-width:100%;opacity:0;transform:translateY(10px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.bp__cap p.on{opacity:1;transform:none}.bp__cap p b{display:block;color:var(--gold2);font-weight:500;margin-bottom:6px}
+.bp__tb{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;width:max-content;bottom:0;display:grid;grid-template-columns:auto auto auto;border-top:1px solid var(--line);color:var(--stone);font-size:10px}
+.bp__tb span{padding:12px 18px;border-right:1px solid var(--line)}.bp__tb span:last-child{border-right:0}.bp__tb b{color:var(--gold2);font-weight:500}
+.bp__tt{min-width:120px}
+.bd__l{position:absolute;left:var(--col);top:16vh;width:min(300px,28vw)}
+.bd__stages{list-style:none;margin-top:34px;border-top:1px solid var(--line)}
+.bd__stages li{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line);color:#17150f55;transition:color .6s var(--ease)}
+.bd__stages li.on{color:var(--ink)}.bd__stages li.on b{color:var(--gold2)}
+.bd__stages b{font-weight:500}
+.bd__pc{position:absolute;left:var(--col);bottom:calc(6vh + 120px)}
+.bd__pc b{display:block;font:300 clamp(60px,7vw,110px)/.9 Jost;font-variant-numeric:tabular-nums}
+.bd__note{position:absolute;left:var(--col);bottom:6vh;width:min(300px,28vw)}
+@media(max-width:760px){.st__txt .ln:first-child>span{padding-left:0}.bp{left:var(--g);right:var(--g);width:auto;top:9vh;height:52vh}.bp__cap{width:80%}.bp__tb{font-size:9px}.bp__tb span{padding:9px 10px}.bp__tb span:first-child{display:none}.bd__l{left:var(--g);right:var(--g);width:auto;top:64vh}.bd__stages{margin-top:14px}.bd__stages li{padding:9px 0}.bd__note{display:none}.bd__pc{display:none}}
+</style>
+<section class="st" id="statement">
+ <div class="st__w"><img class="st__wm" src="img/logo-lockup.png" alt="Amin Tai Builder &amp; Developers" width="644" height="862" loading="lazy"></div>
+ <h2 class="st__txt lead" id="stTxt">Built to stand, planned to be lived in. Since 2003 Amin Tai has delivered residential and commercial buildings across Karachi with rigorous materials, disciplined structure and care that continues after booking.</h2>
+</section>
+<section class="bd scn" id="build" aria-label="How we build, from planning to handover">
+ <div class="stk lam">
+  <div class="bp" id="bp" aria-hidden="true">
+   <svg id="bpSvg" xmlns="http://www.w3.org/2000/svg"></svg>
+   <div class="bp__cap caps" id="bpCap"></div>
+   <div class="bp__tb caps"><span>Amin Tai Builders &amp; Developers</span><span>Sheet <b id="bpNo">01</b> / 05</span><span class="bp__tt"><b id="bpTt">Planning</b></span></div>
+  </div>
+  <div class="bd__l">
+   <p class="caps gold">How we build</p>
+   <ol class="bd__stages caps" id="stages">
+    <li><span>Planning</span><b>01</b></li>
+    <li><span>Foundation</span><b>02</b></li>
+    <li><span>Structure</span><b>03</b></li>
+    <li><span>Facade</span><b>04</b></li>
+    <li><span>Handover</span><b>05</b></li>
+   </ol>
+  </div>
+  <div class="bd__pc caps muted">Built<b id="bdPc">0%</b></div>
+  <p class="bd__note caps muted">Every Amin Tai building rises under the direct supervision of our own engineers, from the first drawing to the day the keys are handed over.</p>
+ </div>
+</section>
+
+<!-- ============ TWIN PANELS (Likova pair after the cubes) ============ -->
+<style>
+.tw{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 var(--g) 8px;height:100vh}
+.tw figure{position:relative;overflow:hidden;clip-path:inset(100% 0 0 0)}
+.tw img{height:116%;top:-8%}
+.tw figcaption{position:absolute;left:0;bottom:0;width:62%;padding:30px var(--g) 18px;--nh:12px;--nx:70%}
+@media(max-width:760px){.tw{grid-template-columns:1fr;height:auto}.tw figure{height:70vh}}
+</style>
+<section class="tw" aria-label="Details">
+ <figure><img loading="lazy" decoding="async" class="cover" data-par="14" src="img/landmark.jpg" alt="Roshan City Mall &amp; Residency lit at dusk"><figcaption class="notch caps">Roshan City · Nazimabad No. 5</figcaption></figure>
+ <figure><img loading="lazy" decoding="async" class="cover" data-par="14" src="img/interior-3.jpg" alt="Grand entrance lobby of Roshan City Mall &amp; Residency"><figcaption class="notch caps">Grand entrance · Roshan City</figcaption></figure>
+</section>
+
+<!-- ============ 01 ABOUT (oversized type drifts; image rises bar by bar like the mark) ============ -->
+<style>
+.ab{height:360vh}
+.ab .stk{background:var(--paper)}
+.ab__k{position:absolute;left:var(--g);top:84px;z-index:3}
+.ab{--bs:min(11.2vw,16vh)}.ab__big{position:absolute;left:0;right:0;top:14vh;font:400 var(--bs)/.84 Jost;letter-spacing:.02em;text-transform:uppercase;white-space:nowrap;z-index:3;pointer-events:none}
+.ab__big span{display:block;will-change:transform}
+.ab__big span:nth-child(2){padding-left:24vw;color:var(--gold2)}
+.ab__big span:nth-child(3){padding-left:8vw}
+.ab__pic{position:absolute;right:var(--g);bottom:7vh;width:58vw;aspect-ratio:2576/1438;display:grid;grid-template-columns:repeat(12,1fr);z-index:2}
+.ab__pic i{display:block;margin-right:-1px;background-image:url(img/towers-wide.jpg);background-size:1200% 100%;clip-path:inset(100% 0 0 0);will-change:clip-path}
+.ab__cap{position:absolute;right:var(--g);bottom:calc(7vh - 26px);z-index:2;color:var(--stone)}
+.ab__l{position:absolute;left:var(--g);top:calc(14vh + var(--bs)*2.52 + 6vh);bottom:6vh;width:calc(42vw - var(--g)*4);z-index:2;display:flex;flex-direction:column;justify-content:flex-end;gap:clamp(18px,3vh,34px)}
+.ab__stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.ab__stats div{border-left:1px solid var(--gold);padding:2px 0 2px 16px}
+.ab__stats b{display:block;font:300 clamp(34px,3.4vw,56px)/.9 Jost;font-variant-numeric:tabular-nums;margin-bottom:10px;color:var(--ink)}
+.ab__l p{color:#3a3529;font-size:15px;line-height:1.6;max-width:50ch}
+@media(max-width:760px){.ab{--bs:17vw}.ab__big{top:16vh}.ab__l{top:auto!important}.ab__pic{left:var(--g);width:auto;bottom:auto;top:calc(16vh + var(--bs)*2.52 + 3vh)}.ab__l{width:auto;right:var(--g);bottom:4vh}.ab__cap{display:none}}
+</style>
+<section class="ab scn" id="about">
+ <div class="stk">
+  <p class="ab__k idx caps"><i>01</i>About us</p>
+  <h2 class="ab__big" id="abBig" aria-label="Building Karachi since 2003"><span>Building</span><span>Karachi</span><span>since 2003</span></h2>
+  <div class="ab__pic" id="abPic" role="img" aria-label="Roshan City and Roshan Heights towers at golden hour"><i style="background-position:0.000% 50%"></i><i style="background-position:9.091% 50%"></i><i style="background-position:18.182% 50%"></i><i style="background-position:27.273% 50%"></i><i style="background-position:36.364% 50%"></i><i style="background-position:45.455% 50%"></i><i style="background-position:54.545% 50%"></i><i style="background-position:63.636% 50%"></i><i style="background-position:72.727% 50%"></i><i style="background-position:81.818% 50%"></i><i style="background-position:90.909% 50%"></i><i style="background-position:100.000% 50%"></i></div>
+  <p class="ab__cap caps" id="abCap">Roshan City &amp; Roshan Heights</p>
+  <div class="ab__l" id="abL">
+   <div class="ab__stats caps muted">
+    <div><b data-n="2003">2003</b>Established</div>
+    <div><b data-n="20" data-s="+">20+</b>Years building</div>
+    <div><b data-n="3" data-p="0">03</b>Roshan projects</div>
+   </div>
+   <p>As Karachi has grown, we have kept our focus on three things: structural discipline, efficient spatial design and dependable construction management. From our first residential buildings to integrated vertical communities like Roshan City, every project is built with permanence in mind and supported long after booking.</p>
+  </div>
+ </div>
+</section>
+
+<!-- ============ 02 PROJECTS (Likova "select floor" scene) ============ -->
+<style>
+.pj{height:460vh}
+.pj .stk{background:var(--ink)}
+.pj__sl{position:absolute;inset:0;clip-path:inset(100% 0 0 0);will-change:clip-path}
+.pj__sl:first-child{clip-path:inset(0)}
+.pj__sl img{transform:scale(1.12)}
+.pj__sl::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#17150f73,#17150f00 55%),linear-gradient(0deg,#17150f59,#17150f00 40%)}
+.pj__cc{position:absolute;right:var(--g);bottom:92px;z-index:2;color:#fff;background:#17150f66;padding:8px 12px}
+.pj__top{position:absolute;left:var(--g);top:64px;right:var(--g);display:flex;justify-content:space-between;color:var(--white);z-index:2}
+.pj__panel{position:absolute;left:var(--g);bottom:clamp(20px,3.4vh,40px);width:min(600px,44vw);--pp:clamp(28px,2.6vw,44px);padding:calc(var(--nh) + var(--pp)) var(--pp) var(--pp);z-index:3;--nh:34px;--nx:56%}
+.pj__n .num{font-size:clamp(56px,5.6vw,88px)}.pj__n{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:18px}
+.pj__c{position:relative;height:var(--ch,350px)}
+.pj__ci{display:flex;flex-direction:column;align-items:flex-start}.pj__ci h3{font-size:clamp(28px,2.45vw,40px);line-height:1.04}.pj__ci dl{align-self:stretch}.pj__ci .btn{margin-top:auto}.pj__ci>*{flex-shrink:0}#pjStatus{justify-items:end;text-align:right}.pj__ci dt,.pj__ci dd{padding:8px 0!important}.pj__n{margin-bottom:10px!important}
+.pj__ci{position:absolute;inset:0;opacity:0;visibility:hidden;transform:translateY(28px);transition:opacity .45s var(--ease),transform .7s var(--ease),visibility 0s .7s}
+.pj__ci.up{transform:translateY(-28px)}
+.pj__ci.on{opacity:1;visibility:visible;transform:none;transition:opacity .8s var(--ease) .25s,transform 1s var(--ease) .2s,visibility 0s}
+.pj__ci.on>*{animation:none}
+.sw{display:inline-grid;overflow:hidden;vertical-align:bottom}
+.sw>span{grid-area:1/1;transform:translateY(105%);transition:transform 1s cubic-bezier(.7,0,.3,1)}
+.sw>span.up{transform:translateY(-105%)}
+.sw>span.on{transform:none}
+.pj__name.sw{display:grid;justify-items:end}
+.nw{white-space:nowrap}
+.pj__ci dl{display:grid;grid-template-columns:auto 1fr;margin:18px 0 22px;border-top:1px solid var(--line)}
+.pj__ci dt,.pj__ci dd{padding:10px 0;border-bottom:1px solid var(--line)}.pj__ci dt{color:var(--stone);padding-right:20px}.pj__ci dd{text-align:right}
+.pj__nav{position:absolute;right:var(--g);bottom:26px;z-index:3;display:flex;align-items:center;gap:18px;color:var(--white)}
+.pj__bar{width:160px;height:1px;background:#ffffff40;position:relative}.pj__bar i{position:absolute;inset:0;background:var(--gold);transform-origin:left;transform:scaleX(0)}
+.pj__btn{width:44px;height:44px;border:1px solid #ffffff59;display:grid;place-items:center;transition:background .5s var(--ease)}
+.pj__btn:hover{background:#ffffff1f}
+.pj__btn svg{width:14px;stroke:#fff;fill:none}
+.pj__name{position:absolute;right:var(--g);top:22vh;color:var(--white);text-align:right;z-index:2}
+@media(max-width:760px){.pj__panel{left:0;right:0;bottom:0;width:auto}.pj__c{min-height:300px}.pj__nav{bottom:auto;top:110px}.pj__name{display:none}}
+</style>
+<section class="pj scn" id="projects">
+ <div class="stk">
+  <div class="pj__sl"><img loading="lazy" decoding="async" class="cover" src="img/roshan-wide.jpg" alt="Roshan City Mall &amp; Residency tower at golden hour" style="object-position:62% 50%"></div>
+  <div class="pj__sl"><img loading="lazy" decoding="async" class="cover" src="img/heights-wide.jpg" alt="Roshan Heights residential tower at golden hour" style="object-position:62% 50%"></div>
+  <div class="pj__sl"><img loading="lazy" decoding="async" class="cover" src="img/icon-concept.jpg" alt="Concept visual of Roshan Icon, a slender residential tower" style="object-position:58% 50%"><span class="pj__cc caps">Concept visual · design in progress</span></div>
+  <div class="pj__top caps"><span class="idx"><i>02</i>Projects</span><span class="sw" id="pjCount"><span class="on">01 / 03</span><span>02 / 03</span><span>03 / 03</span></span></div>
+  <p class="pj__name h1 sw" id="pjName"><span class="on">Roshan<br>City</span><span>Roshan<br>Heights</span><span>Roshan<br>Icon</span></p>
+  <div class="pj__panel notch">
+   <div class="pj__n"><span class="num sw" id="pjNum"><span class="on">01</span><span>02</span><span>03</span></span><span class="caps gold sw" id="pjStatus"><span class="on">Pre-launch</span><span>Under construction</span><span>Upcoming</span></span></div>
+   <div class="pj__c">
+    <div class="pj__ci on">
+     <h3 class="h2"><span class="nw">Roshan City</span> <span class="nw">Mall &amp;&nbsp;Residency</span></h3>
+     <dl class="caps"><dt>Location</dt><dd>Nazimabad No. 5</dd><dt>Homes</dt><dd>3, 4 &amp; 5 room smart apartments</dd><dt>Commercial</dt><dd>Retail shops on the podium</dd><dt>Payment</dt><dd>From 10% · up to 5 years</dd></dl>
+     <a class="btn" href="#visit">Book a model visit</a>
+    </div>
+    <div class="pj__ci">
+     <h3 class="h2">Roshan Heights</h3>
+     <dl class="caps"><dt>Status</dt><dd>Under construction</dd><dt>Homes</dt><dd>4 &amp; 5 bedroom apartments</dd><dt>Payment</dt><dd>4-year flexible plan</dd><dt>Supervision</dt><dd>Direct, by Amin Tai</dd></dl>
+     <a class="btn" href="https://wa.me/923203482411">Ask about progress</a>
+    </div>
+    <div class="pj__ci">
+     <h3 class="h2">Roshan Icon</h3>
+     <dl class="caps"><dt>Status</dt><dd>Upcoming · in planning</dd><dt>Type</dt><dd>Details to be announced</dd><dt>Updates</dt><dd>Register early interest</dd></dl>
+     <a class="btn" href="#visit">Register interest</a>
+    </div>
+   </div>
+  </div>
+  <div class="pj__nav caps"><button class="pj__btn" data-pj="-1" aria-label="Previous project"><svg viewBox="0 0 14 14"><path d="M9 2 4 7l5 5"/></svg></button><span class="pj__bar"><i id="pjBar"></i></span><button class="pj__btn" data-pj="1" aria-label="Next project"><svg viewBox="0 0 14 14"><path d="m5 2 5 5-5 5"/></svg></button></div>
+ </div>
+</section>
+
+<!-- ============ 03 WHAT WE BUILD (stepped panels re-arrange) ============ -->
+<style>
+.ex{height:280vh}
+.ex .stk{background:var(--paper)}
+.ex__h{position:absolute;left:var(--g);top:13vh;width:33%}.ex__h .h1{font-size:clamp(38px,4.6vw,76px)}
+.ex__h p{margin-top:26px;max-width:36ch}
+.ex__cols{position:absolute;left:40%;right:var(--g);top:0;bottom:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ex__c{position:relative;height:74vh;will-change:transform}
+.ex__c figure{position:absolute;inset:0;overflow:hidden}
+.ex__c img{transform:scale(1.15)}
+.ex__c figcaption{position:absolute;left:0;right:12%;bottom:0;padding:28px 16px 16px;--nh:12px;--nx:66%}
+.ex__c figcaption b{display:block;font:400 clamp(16px,1.35vw,21px)/1.1 Jost;text-transform:uppercase;letter-spacing:.04em;margin:6px 0 6px}
+.ex__c figcaption span{font-size:13px;color:var(--stone)}
+@media(max-width:760px){.ex{height:auto}.ex .stk{position:relative;height:auto;padding:90px 0 40px}.ex__h{position:relative;left:auto;top:auto;width:auto;padding:0 var(--g) 30px}.ex__cols{position:relative;left:auto;right:auto;grid-template-columns:1fr;padding:0 var(--g)}.ex__c{height:70vh;transform:none!important}}
+</style>
+<section class="ex scn" id="expertise">
+ <div class="stk lam">
+  <div class="ex__h"><p class="idx caps"><i>03</i>What we build</p><h2 class="h1" style="margin-top:22px">Three<br>disciplines</h2><p class="caps muted">Homes, retail and the engineering underneath them, delivered by one team under one standard.</p></div>
+  <div class="ex__cols">
+   <div class="ex__c"><figure><img loading="lazy" decoding="async" class="cover" src="img/ex-res.jpg" alt="Residential tower with lit balconies"><figcaption class="notch"><span class="caps gold">01</span><b>Residential communities</b><span>Smart, spacious apartments for multi-generational families.</span></figcaption></figure></div>
+   <div class="ex__c"><figure><img loading="lazy" decoding="async" class="cover" src="img/ex-retail.jpg" alt="Glazed retail podium at street level"><figcaption class="notch"><span class="caps gold">02</span><b>Commercial retail hubs</b><span>Arcades planned for circulation, visibility and long-term business.</span></figcaption></figure></div>
+   <div class="ex__c"><figure><img loading="lazy" decoding="async" class="cover" src="img/ex-eng.jpg" alt="Amin Tai engineer on a construction site"><figcaption class="notch"><span class="caps gold">03</span><b>Structural engineering</b><span>Advanced concrete standards, standby infrastructure, building safety.</span></figcaption></figure></div>
+  </div>
+ </div>
+</section>
+
+<!-- ============ 04 HOMES (pinned horizontal carousel) ============ -->
+<style>
+.hm{height:420vh}
+.hm .stk{background:var(--paper);display:flex;flex-direction:column}
+.hm__top{display:flex;justify-content:space-between;align-items:flex-end;padding:88px var(--g) 26px;gap:20px}
+.hm__track{display:flex;gap:8px;padding:0 var(--g);flex:1;min-height:0;will-change:transform}
+.hm__it{position:relative;flex:none;width:58vw;height:100%;overflow:hidden}
+.hm__it:first-child{width:38vw}
+.hm__it img{transform:scale(1.15)}
+.hm__it figcaption{position:absolute;left:0;bottom:0;width:min(380px,70%);padding:30px var(--g) 16px;display:flex;justify-content:space-between;--nh:12px;--nx:62%}
+.hm__foot{display:flex;justify-content:space-between;align-items:center;padding:18px var(--g) 22px}
+.hm__bar{flex:1;max-width:320px;height:1px;background:var(--line);margin:0 20px;position:relative}.hm__bar i{position:absolute;inset:0;background:var(--gold2);transform-origin:left;transform:scaleX(0)}
+@media(max-width:760px){.hm__it,.hm__it:first-child{width:84vw}}
+</style>
+<section class="hm scn" id="homes">
+ <div class="stk">
+  <div class="hm__top"><div><p class="idx caps"><i>04</i>Homes</p><h2 class="h1" style="margin-top:20px">Home, at every hour</h2></div><p class="caps muted" style="max-width:300px">Natural light, efficient layouts and shared spaces planned for families who live together.</p></div>
+  <div class="hm__track" id="hmTrack"></div>
+  <div class="hm__foot caps"><span id="hmCount">01 / 05</span><span class="hm__bar"><i id="hmBar"></i></span><span class="muted">Scroll</span></div>
+ </div>
+</section>
+
+<!-- ============ 05 AMENITIES (Likova lobby collage) ============ -->
+<style>
+.am{padding:150px var(--g) 120px;background:var(--white)}
+.am__top{display:grid;grid-template-columns:1fr minmax(0,var(--colw,32%));gap:40px;align-items:end}
+.am__stats{display:grid;grid-template-columns:repeat(3,1fr);margin:80px 0 60px;border-top:1px solid var(--line)}
+.am__stats div{padding:22px 20px 0 0}
+.am__stats b{display:block;font:300 clamp(54px,6vw,96px)/.9 Jost;margin-bottom:12px;font-variant-numeric:tabular-nums}
+.am__grid{display:grid;grid-template-columns:repeat(12,1fr);gap:8px;align-items:start}
+.am__grid figure{position:relative;overflow:hidden;clip-path:inset(100% 0 0 0)}
+.am__grid img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.am__grid figcaption{position:absolute;left:0;bottom:0;padding:26px 16px 14px;width:min(70%,300px);--nh:10px;--nx:64%;background:var(--white)}
+.am__grid figure{aspect-ratio:16/9}.a1{grid-column:1/8}.a2{grid-column:8/13;margin-top:16vh}.a3{grid-column:2/7;margin-top:6vh}.a4{grid-column:7/13;margin-top:8vh}.a5{grid-column:1/6;margin-top:6vh}.a6{grid-column:6/12;margin-top:6vh}
+@media(max-width:760px){.am__top{grid-template-columns:1fr}.am__stats{grid-template-columns:1fr}.am__grid figure{grid-column:1/-1!important;margin-top:0!important;aspect-ratio:4/5}}
+</style>
+<section class="am" id="amenities">
+ <div class="am__top"><div><p class="idx caps"><i>05</i>Amenities</p><h2 class="h1" style="margin-top:20px">Everything the<br>day needs</h2></div><p class="caps muted">Inside Roshan City: a gym, a café, a prayer hall and a rooftop garden, with high-speed lifts, standby power and round-the-clock security throughout.</p></div>
+ <div class="am__stats">
+  <div><b>24/7</b><span class="caps muted">Security and access control</span></div>
+  <div><b>3·4·5</b><span class="caps muted">Room smart apartments</span></div>
+  <div><b>100%</b><span class="caps muted">Standby power coverage</span></div>
+ </div>
+ <div class="am__grid">
+  <figure class="a1"><img loading="lazy" decoding="async" src="img/am-gym.jpg" alt="Gym at Roshan City"><figcaption class="notch caps">Gym</figcaption></figure>
+  <figure class="a2"><img loading="lazy" decoding="async" src="img/am-cafe.jpg" alt="Café at Roshan City"><figcaption class="notch caps">Café</figcaption></figure>
+  <figure class="a3"><img loading="lazy" decoding="async" src="img/am-prayer.jpg" alt="Prayer hall at Roshan City"><figcaption class="notch caps">Prayer hall</figcaption></figure>
+  <figure class="a4"><img loading="lazy" decoding="async" src="img/am-kitchen.jpg" alt="Fitted kitchen in a Roshan City apartment"><figcaption class="notch caps">Kitchens</figcaption></figure>
+  <figure class="a5"><img loading="lazy" decoding="async" src="img/interior-4.jpg" alt="Rooftop garden at dusk"><figcaption class="notch caps">Rooftop garden</figcaption></figure>
+  <figure class="a6"><img loading="lazy" decoding="async" src="img/interior-3.jpg" alt="Reception lobby"><figcaption class="notch caps">Lobby &amp; lifts</figcaption></figure>
+ </div>
+</section>
+
+<!-- ============ 06 CONSTRUCTION (Likova technology) ============ -->
+<style>
+.cn{height:300vh}
+.cn .stk{background:var(--paper)}
+.cn__img{position:absolute;inset:0}
+.cn__img figure{position:absolute;overflow:hidden;will-change:clip-path}
+.cn__img .c1{left:0;top:0;width:100%;height:100%;clip-path:inset(0)}
+.cn__img .c1::after{content:"";position:absolute;inset:0;background:#17150f66}
+.cn__img .c2{left:21.25%;top:13vh;width:24.6%;height:56vh;clip-path:inset(100% 0 0 0)}
+.cn__img .c3{left:var(--col);top:38vh;width:calc(100% - var(--col) - var(--g));height:48vh;clip-path:inset(100% 0 0 0)}
+.cn__state1{position:absolute;left:var(--g);right:var(--g);top:16vh;color:var(--white);z-index:2}
+.cn__state1 .ln{display:block;overflow:hidden}.cn__state1 .ln>span{display:block}
+.cn__list{position:absolute;left:var(--g);bottom:6vh;width:min(560px,46vw);z-index:2;background:var(--white);padding:40px 24px 10px;--nh:28px;--nx:60%;transform:translateY(calc(100% + 10vh))}
+.cn__list li{display:grid;grid-template-columns:44px 1fr;gap:12px;padding:14px 0;border-top:1px solid var(--line);list-style:none}
+.cn__list li:first-child{border-top:0}
+.cn__list li b{color:var(--gold2);font-weight:500}
+.cn__list li p{color:var(--stone);font-size:14px;text-transform:none;letter-spacing:0;font-weight:400;margin-top:4px}
+@media(max-width:760px){.cn__list{width:auto;right:var(--g)}.cn__img .c2{left:var(--g);width:44%}.cn__img .c3{left:52%;width:44%;top:16vh;height:40vh}}
+</style>
+<section class="cn scn" id="construction">
+ <div class="stk">
+  <div class="cn__img">
+   <figure class="c1"><img loading="lazy" decoding="async" class="cover" src="img/engineer-hd.jpg" alt="Amin Tai site engineer facing towers under construction"></figure>
+   <figure class="c2"><img loading="lazy" decoding="async" class="cover" src="img/model-hd.jpg" alt="Model of Roshan City on architectural drawings"></figure>
+   <figure class="c3"><img loading="lazy" decoding="async" class="cover" src="img/workers-hd.jpg" alt="Amin Tai crew tying reinforcement on site"></figure>
+  </div>
+  <div class="cn__state1"><p class="idx caps"><i>06</i>Construction</p><h2 class="lead" id="cnTxt" style="margin-top:22px;max-width:1100px">Our own engineers, on our own sites, every working day. Structure is never subcontracted to chance.</h2></div>
+  <ol class="cn__list notch caps" id="cnList">
+   <li><b>01</b><div>Planning<p>Layouts drawn around how Karachi families live and work.</p></div></li>
+   <li><b>02</b><div>Materials<p>Rigorous selection and advanced concrete standards.</p></div></li>
+   <li><b>03</b><div>Supervision<p>Direct developer supervision at every stage of the build.</p></div></li>
+   <li><b>04</b><div>After booking<p>Clear timelines and one team to call, before and after handover.</p></div></li>
+  </ol>
+ </div>
+</section>
+
+<!-- ============ 07 JOURNEY (Likova team row) ============ -->
+<style>
+.jr{height:300vh;background:var(--paper)}
+.jr__stk{padding:96px var(--g) 0;display:flex;flex-direction:column;justify-content:center}
+.jr ol{position:relative;padding-top:34px}.jr ol::before,.jr ol::after{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--line)}.jr ol::after{background:var(--gold2);transform-origin:left;transform:scaleX(var(--rp,0))}
+.jr li{opacity:.22;transition:opacity .8s var(--ease)}.jr li.on{opacity:1}
+.jr li b{display:block;transform:translateY(30px);transition:transform 1s var(--ease)}.jr li.on b{transform:none}
+.jr__top{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:60px}
+.jr ol{list-style:none;display:grid;grid-template-columns:repeat(5,1fr)}
+.jr li{position:relative;padding:0 20px 0 18px;min-height:min(360px,40vh);display:flex;flex-direction:column}
+.jr li::before{content:"";position:absolute;left:0;top:0;bottom:0;width:1px;background:var(--gold);transform-origin:bottom;transform:scaleY(var(--s,0));transition:transform 1.4s var(--ease)}
+.jr li.on::before{--s:1}
+.jr li b{font:300 clamp(36px,3.6vw,58px)/1 Jost;margin-bottom:auto}
+.jr li h3{font:400 18px/1.2 Jost;text-transform:uppercase;letter-spacing:.04em;margin:0 0 10px}
+.jr li p{color:var(--stone);font-size:14px;min-height:4.6em}
+@media(max-width:760px){.jr{height:auto}.jr .stk{position:relative;height:auto;padding-bottom:60px}.jr li{opacity:1}.jr li b{transform:none}.jr ol::after{transform:none}.jr__top{flex-direction:column;align-items:flex-start}.jr ol{grid-template-columns:1fr}.jr li{min-height:200px;margin-bottom:24px}}
+</style>
+<section class="jr scn" id="journey">
+ <div class="stk jr__stk">
+ <div class="jr__top"><div><p class="idx caps"><i>07</i>Journey</p><h2 class="h1" style="margin-top:20px">Over two decades<br>of building</h2></div><p class="caps muted" style="max-width:300px">Established in 2003. Three Roshan projects now in delivery, sale and planning.</p></div>
+ <ol>
+  <li><b>2003</b><h3>Established in Karachi</h3><p>Amin Tai Builders &amp; Developers is founded to build residential and commercial property for the city.</p></li>
+  <li><b>20+</b><h3>Years of development</h3><p>More than two decades of residential and commercial building across Karachi.</p></li>
+  <li><b><span class="caps gold" style="font-size:12px;display:block;margin-bottom:10px">Status</span>Ongoing</b><h3>Roshan Heights</h3><p>4 &amp; 5 bedroom premium apartments. Sales from the Scheme 33 sales centre, Maymar Avenue.</p></li>
+  <li><b><span class="caps gold" style="font-size:12px;display:block;margin-bottom:10px">Status</span>Pre-launch</b><h3>Roshan City</h3><p>Mall &amp; Residency on Tabish Dehlavi Road, Nazimabad No. 5. 3, 4 &amp; 5 room smart apartments.</p></li>
+  <li><b><span class="caps gold" style="font-size:12px;display:block;margin-bottom:10px">Status</span>Upcoming</b><h3>Roshan Icon</h3><p>In development planning. Register early interest for launch updates.</p></li>
+ </ol>
+ </div>
+</section>
+
+<!-- ============ 08 LOCATION ============ -->
+<style>
+.lc{height:240vh;background:var(--white)}.lc .stk{background:var(--white)}.lc__side>*{will-change:transform}
+.lc__map{position:absolute;left:0;top:0;bottom:0;width:calc(var(--col) - 20px);background:#efe8dc}.lc__map.frame{border:0;background:#efe8dc}
+.lc__map iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.lc__map{overflow:hidden}.lc__img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:54.3% 54.7%;transform:scale(1.18);transform-origin:54.3% 54.7%}
+.lc__ring{position:absolute;left:54.3%;top:54.7%;width:120px;height:120px;margin:-60px 0 0 -60px;border:1px solid var(--gold2);border-radius:50%;animation:ring 2.8s var(--ease) infinite;pointer-events:none}@keyframes ring{0%{transform:scale(.3);opacity:1}100%{transform:scale(1.6);opacity:0}}
+.lc__side{position:absolute;left:var(--col);right:var(--g);top:84px;bottom:var(--g);display:flex;flex-direction:column}
+.lc__side .h1{font-size:clamp(38px,4.4vw,72px)}.lc__side dl{margin-top:36px;border-top:1px solid var(--line)}
+.lc__side dt{padding-top:14px}.lc__side dd{padding:4px 0 14px;border-bottom:1px solid var(--line);font-size:17px}
+
+@media(max-width:760px){.lc{height:auto}.lc .stk{position:relative;height:auto}.lc__map{position:relative;left:auto;top:auto;width:auto;height:64vh;margin:0}.lc__side{position:relative;left:auto;right:auto;top:auto;padding:30px var(--g) 40px}}
+</style>
+<section class="lc scn" id="location">
+ <div class="stk">
+ <div class="lc__map frame" id="map">
+  <img loading="lazy" decoding="async" class="lc__img" id="mapImg" src="img/map-apple.jpg" alt="Map of Nazimabad No. 5, Karachi, with Roshan City Mall &amp; Residency on Tabish Dehlavi Road">
+  <span class="lc__ring" aria-hidden="true"></span>
+ </div>
+ <div class="lc__side">
+  <p class="idx caps"><i>08</i>Location</p>
+  <h2 class="h1" style="margin-top:20px">Nazimabad<br>No. 5</h2>
+  <dl class="caps">
+   <dt class="muted">Roshan City &amp; corporate office</dt><dd>Tabish Dehlavi Road, Nazimabad No. 5, Karachi</dd>
+   <dt class="muted">Phone</dt><dd><a class="ul" href="tel:+923203482411">0320 3482411</a> · <a class="ul" href="tel:+923203482412">0320 3482412</a></dd>
+   <dt class="muted">Email</dt><dd><a class="ul" href="mailto:info@amintaidevelopers.com">info@amintaidevelopers.com</a></dd>
+   <dt class="muted">Model apartment</dt><dd>Monday to Saturday, by appointment</dd>
+  </dl>
+  <div class="lc__cta" style="margin-top:auto;display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="https://maps.apple.com/place?place-id=IE5F7F0725ECF3BCE&amp;address=Tabish+Dehlavi+Road%2C+Karachi%2C+Pakistan&amp;coordinate=24.921813%2C67.024813&amp;name=ROSHAN+CITY+MALL+%26+RESIDENCY">Open in Apple Maps</a><a class="btn btn--line" href="https://www.google.com/maps?q=24.921813,67.024813">Google Maps</a></div>
+ </div>
+ </div>
+</section>
+
+<!-- ============ VISIT (stepped panel over the hero) ============ -->
+<style>
+.vs{height:240vh}.vs .stk{background:var(--paper)}.vs__img{position:absolute;inset:0;overflow:hidden;will-change:clip-path}
+.vs__img img{object-position:50% 70%}
+.vs__f{position:absolute;right:0;bottom:0;width:min(620px,100%);background:var(--white);padding:56px var(--g) 30px;--nh:40px;--nx:46%}
+.vs__f label{display:block;margin-top:18px}
+.vs__f input,.vs__f select{width:100%;height:46px;border:0;border-bottom:1px solid #17150f33;background:none;font:400 16px Jost;color:var(--ink);border-radius:0;outline:none;transition:border-color .4s}
+.vs__f input:focus,.vs__f select:focus{border-color:var(--gold2)}
+.vs__ok{display:none;margin-top:16px;color:var(--gold2)}
+.vs__t{position:absolute;left:var(--g);top:90px;color:var(--ink)}
+</style>
+<section class="vs scn" id="visit">
+ <div class="stk">
+ <div class="vs__img" id="vsImg"><img loading="lazy" decoding="async" class="cover" src="img/heights-wide.jpg" alt=""></div>
+ <div class="vs__t"><p class="idx caps"><i>09</i>Visit</p><h2 class="h1" style="margin-top:20px">See it<br>in person</h2></div>
+ <form class="vs__f notch" id="vf" novalidate>
+  <p class="caps muted">Book a model apartment visit or a call back from our sales team.</p>
+  <label class="caps">Name<input name="n" autocomplete="name" required></label>
+  <label class="caps">Phone<input name="p" type="tel" inputmode="tel" autocomplete="tel" required></label>
+  <label class="caps">Project<select name="j"><option>Roshan City</option><option>Roshan Heights</option><option>Roshan Icon</option></select></label>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:28px"><button class="btn" type="submit">Request a visit</button><a class="btn btn--line" href="https://wa.me/923203482411">WhatsApp us</a></div>
+  <p class="vs__ok caps" id="ok" role="status">Thank you. Our team will call you to confirm a time.</p>
+ </form>
+ </div>
+</section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<style>
+.ft{position:relative;overflow:hidden;background:var(--ink);color:var(--white);padding:clamp(70px,9vw,140px) var(--g) 26px;isolation:isolate}
+.ft::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#17150f 0%,#17150fd9 40%,#17150ff2 100%),var(--ftx,none) center 30%/cover;opacity:.9}
+.ft.in{--ftx:url(img/texture-gold.jpg)}
+.ft__lw{width:min(880px,82vw);margin:0 auto;filter:drop-shadow(0 1px 0 #0000008c) drop-shadow(0 -1px 0 #ffffff14) drop-shadow(0 24px 40px #00000073)}
+.ft__lg{position:relative;width:100%;aspect-ratio:1585/862;-webkit-mask:url(img/logo-full.png) center/contain no-repeat;mask:url(img/logo-full.png) center/contain no-repeat;background:url(img/foil-gold.jpg) var(--bx,50%) 50%/135% auto;transition:background-position 1.2s cubic-bezier(.16,1,.3,1)}
+.ft__sh{position:absolute;inset:0;background:linear-gradient(104deg,#fff0 38%,#fff8e6d9 49%,#fff0 60%) var(--sx,130%) 0/260% 100% no-repeat;mix-blend-mode:overlay;transition:background-position 1.2s cubic-bezier(.16,1,.3,1)}
+.ft__g{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:clamp(60px,7vw,110px);padding-top:22px;border-top:1px solid #ffffff22}
+.ft__g p{color:#ffffffa6}
+.ft__b{display:flex;justify-content:space-between;margin-top:60px;color:#ffffff73;gap:20px;flex-wrap:wrap}
+@media(max-width:760px){.ft__g{grid-template-columns:1fr 1fr}}
+</style>
+<footer class="ft">
+ <div class="ft__lw" aria-hidden="false"><div class="ft__lg" id="ftLg" role="img" aria-label="Amin Tai Builder &amp; Developers"><i class="ft__sh"></i></div></div>
+ <div class="ft__g caps">
+  <div><p>Builders &amp; developers</p>Karachi, since 2003</div>
+  <div><p>Sales</p><a class="ul" href="tel:+923203482411">0320 3482411</a><br><a class="ul" href="tel:+923203482412">0320 3482412</a></div>
+  <div><p>Projects</p>Roshan City<br>Roshan Heights<br>Roshan Icon</div>
+  <div><p>Follow</p><a class="ul" href="https://www.facebook.com/amintaibuildersdevelopers">Facebook</a><br><a class="ul" href="https://amintaidevelopers.com/">amintaidevelopers.com</a></div>
+ </div>
+ <div class="ft__b caps"><span>© 2026 Amin Tai Builders &amp; Developers</span><span>Renders are artist's impressions. Plans and payment terms subject to final approval.</span></div>
+</footer>
+
+<script src="lib/gsap.min.js"></script>
+<script src="lib/ScrollTrigger.min.js"></script>
+<script src="lib/lenis.min.js"></script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from './lib/jsm/RoomEnvironment.js';
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const R=document.documentElement;
+if('scrollRestoration' in history)history.scrollRestoration='manual';scrollTo(0,0);addEventListener('beforeunload',()=>scrollTo(0,0));if(location.hash)history.replaceState(null,'',location.pathname+location.search);const mob=()=>innerWidth<760;
+const setVars=()=>{const w=innerWidth,h=innerHeight;R.style.setProperty('--tabW',(w<760?w:Math.round(w*.507))+'px');R.style.setProperty('--tabH',Math.round(Math.max(64,h*.112))+'px');R.style.setProperty('--headH',Math.round(h*.39)+'px')};
+setVars();addEventListener('resize',setVars);
+
+/* ---------- homes data ---------- */
+const homes=[['interior-1','Dining','01'],['interior-2','Bedroom','02'],['balcony','Balcony','03'],['am-kitchen','Kitchen','04'],['interior-4','Rooftop garden','05']];
+document.getElementById('hmTrack').innerHTML=homes.map(([f,c,n])=>`<figure class="hm__it"><img class="cover" src="img/${f}.jpg" alt="${c}" loading="lazy"><figcaption class="notch caps"><span>${c}</span><span class="gold">${n}</span></figcaption></figure>`).join('');
+
+/* ---------- 3D mark: traced from the Amin Tai logo, one gold bar per stroke ---------- */
+const RECTS=[[81,1,2,289],[80,2,1,288],[91,2,1,23],[79,3,1,287],[78,4,1,286],[92,4,1,22],[77,5,1,8],[93,5,1,22],[76,6,1,8],[75,7,1,8],[98,7,1,23],[74,8,1,8],[99,8,1,23],[73,9,1,8],[100,9,1,22],[72,10,1,280],[71,11,1,279],[101,11,1,21],[70,12,1,278],[106,12,1,23],[69,13,1,277],[107,13,1,23],[68,14,1,157],[108,14,1,22],[67,15,1,7],[66,16,1,7],[65,17,1,7],[64,18,1,7],[114,18,1,22],[63,19,1,271],[115,19,1,22],[62,20,1,270],[116,20,1,21],[61,21,1,269],[59,22,2,268],[58,23,1,8],[57,24,1,8],[56,25,1,8],[55,26,1,264],[54,27,1,263],[53,28,1,262],[52,29,1,261],[51,30,1,260],[50,31,1,8],[49,32,1,8],[91,32,1,22],[48,33,1,8],[92,33,1,22],[47,34,1,8],[93,34,1,22],[46,35,1,255],[45,36,1,254],[44,37,1,253],[98,37,2,22],[43,38,1,252],[100,38,1,23],[42,39,1,251],[101,40,1,21],[106,41,1,23],[107,42,1,23],[108,44,1,22],[8,47,24,6],[114,47,1,22],[129,47,85,6],[115,48,1,22],[116,49,1,22],[8,53,5,237],[209,53,5,237],[99,59,1,1],[91,61,1,23],[92,62,1,22],[93,63,1,22],[47,65,1,1],[98,66,2,22],[100,68,1,22],[101,69,1,21],[106,71,1,22],[107,72,1,22],[108,73,1,22],[114,76,1,23],[115,77,1,22],[116,78,1,22],[99,88,1,1],[91,99,2,6],[93,100,1,6],[94,101,2,6],[96,102,2,6],[98,103,1,6],[99,104,2,5],[92,105,1,1],[101,105,2,26],[103,106,1,26],[104,107,2,6],[106,108,2,6],[100,109,1,22],[108,109,2,6],[73,110,1,180],[110,110,1,6],[111,111,2,6],[47,112,1,1],[109,115,1,1],[112,117,1,1],[136,128,1,162],[137,129,1,161],[138,130,1,160],[102,131,1,1],[139,131,1,159],[140,133,1,157],[141,134,1,7],[47,135,1,1],[142,135,1,7],[143,136,1,8],[144,137,1,8],[145,138,1,152],[146,139,1,151],[147,140,1,150],[148,141,1,149],[149,142,1,148],[150,143,1,7],[151,144,2,7],[153,145,1,7],[154,146,1,7],[155,147,1,143],[156,148,1,142],[157,149,2,141],[159,150,1,140],[152,151,1,1],[160,151,1,8],[161,152,1,8],[162,153,1,8],[163,154,1,8],[164,155,1,135],[102,156,1,12],[165,156,1,134],[101,157,1,12],[166,157,1,133],[47,158,1,1],[103,158,1,12],[167,158,1,132],[100,159,1,11],[168,159,2,9],[99,160,1,12],[104,160,1,12],[170,160,1,8],[171,161,1,8],[98,162,1,12],[172,162,1,8],[97,163,1,13],[105,163,1,11],[173,163,1,127],[174,164,1,126],[96,165,1,13],[106,165,1,11],[175,165,1,125],[176,166,1,124],[95,167,1,10],[107,167,1,12],[177,167,1,123],[94,168,1,9],[168,168,1,122],[178,168,1,122],[108,169,1,12],[93,170,1,6],[92,172,1,3],[109,172,1,11],[91,173,1,2],[110,174,1,11],[111,176,1,9],[169,176,1,1],[112,178,1,7],[113,181,1,4],[169,199,1,1],[100,209,2,25],[102,210,2,24],[169,222,1,1],[103,234,1,1],[169,246,1,1],[47,252,1,1],[169,269,1,1],[47,275,1,1],[13,284,29,6],[47,284,4,6],[56,284,3,6],[64,284,5,6],[74,284,4,6],[83,284,53,6],[141,284,4,6],[150,284,5,6],[160,284,4,6],[169,284,4,6],[179,284,30,6]];const LW=220,LH=295;
+function mark(canvas,{z=11,auto=false}={}){
+ const r=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio,2));r.toneMapping=THREE.ACESFilmicToneMapping;r.outputColorSpace=THREE.SRGBColorSpace;
+ const sc=new THREE.Scene();const pm=new THREE.PMREMGenerator(r);sc.environment=pm.fromScene(new RoomEnvironment(),.03).texture;
+ const cam=new THREE.PerspectiveCamera(28,1,.1,100);cam.position.set(0,0,z);
+ const s=1/36,D=.22;
+ const geo=new THREE.BoxGeometry(1,1,1);geo.translate(0,.5,0);
+ const mat=new THREE.MeshPhysicalMaterial({color:0xe8c47c,metalness:.82,roughness:.3,emissive:0x5a4220,emissiveIntensity:.35,clearcoat:.6,clearcoatRoughness:.2,envMapIntensity:1.25});
+ const mesh=new THREE.InstancedMesh(geo,mat,RECTS.length);
+ const grp=new THREE.Group();grp.add(mesh);sc.add(grp);
+ const items=RECTS.map(([x,y,w,h])=>{const bottom=LH-(y+h);const cx=(x+w/2-LW/2)*s,by=(bottom-LH/2)*s;
+  // build order: ground first, then upward; left to right a little
+  const d=Math.min(.78,(bottom/LH)*.62+(x/LW)*.16);return {cx,by,w:w*s,h:h*s,d}});
+ const m4=new THREE.Matrix4(),q=new THREE.Quaternion(),v=new THREE.Vector3(),sc3=new THREE.Vector3();
+ const k=new THREE.DirectionalLight(0xfff3dc,2.4);k.position.set(3,5,7);sc.add(k);sc.add(new THREE.AmbientLight(0xfff6e6,1.1));const k2=new THREE.DirectionalLight(0xffe2b0,1.2);k2.position.set(-5,2,4);sc.add(k2);
+ const st={p:auto?0:0,rot:0,mx:0,my:0,t:0,fly:0};let baseZ=z;
+ function set(p){items.forEach((it,i)=>{const g=Math.min(1,Math.max(0,(p-it.d)/.22));const e=1-Math.pow(1-g,3);
+  v.set(it.cx,it.by,0);sc3.set(it.w,Math.max(1e-4,it.h*e),D*(g>0?1:0.0001));m4.compose(v,q,sc3);mesh.setMatrixAt(i,m4)});mesh.instanceMatrix.needsUpdate=true}
+ function size(){const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;r.setSize(w,h,false);cam.aspect=w/h;
+  const fit=(LH*s*1.08)/(2*Math.tan(THREE.MathUtils.degToRad(cam.fov/2)));const fitW=(LW*s*1.25)/(2*Math.tan(THREE.MathUtils.degToRad(cam.fov/2)))/cam.aspect;baseZ=Math.max(fit,fitW);cam.position.z=baseZ;cam.updateProjectionMatrix()}
+ new ResizeObserver(size).observe(canvas);size();
+ let vis=true;new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(canvas);
+ let last=-1;
+ (function loop(){requestAnimationFrame(loop);if(!vis)return;st.t+=reduce?0:.01;
+  if(st.p!==last){set(st.p);last=st.p}
+  grp.rotation.y=-.42+st.rot*.84+st.mx*.18+Math.sin(st.t*.5)*.04-st.fly*.42;const f=st.fly*st.fly*(3-2*st.fly);cam.position.z=baseZ*(1-.9*f);cam.position.y=-f*.9;grp.rotation.x=.06+st.my*.08;
+  r.render(sc,cam)})();
+ return st}
+const mPre=mark(document.getElementById('preCv'));
+addEventListener('pointermove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;mPre.mx=x;mPre.my=y});
+
+/* ---------- preloader: the mark builds as assets load ---------- */
+// after the hero is showing, fetch the rest of the page's images one by one, top to bottom, so later folds are ready before you reach them
+function warm(){const q=[...document.querySelectorAll('img[loading="lazy"]')];const next=()=>{const i=q.shift();if(!i){window.mnLoad?.();return}if(i.complete){next();return}i.loading='eager';i.addEventListener('load',next,{once:true});i.addEventListener('error',next,{once:true})};(window.requestIdleCallback||setTimeout)(next,{timeout:1500})}
+const pre=document.getElementById('pre'),pc=document.getElementById('pc'),preSt=document.getElementById('preSt');
+const stageNames=['Planning','Foundation','Structure','Facade','Handover'];
+const imgs=[...document.images].filter(i=>i.loading!=='lazy');let done=0,shown=0;
+imgs.forEach(i=>i.complete?done++:(i.addEventListener('load',()=>done++),i.addEventListener('error',()=>done++)));
+const t0=performance.now();
+(function prog(){const real=(performance.now()-t0>6000)?1:imgs.length?done/imgs.length:1;const timeCap=Math.min(1,(performance.now()-t0)/(reduce?1:1900));
+ shown+=(Math.min(real,timeCap)-shown)*.11;if(Math.min(real,timeCap)>=1&&shown>.995)shown=1;
+ mPre.p=shown*1.05;mPre.rot=shown;
+ if(shown<1)requestAnimationFrame(prog);else{gsap.to(mPre,{fly:1,duration:1.3,ease:'power2.in'});pre.classList.add('is-out');setTimeout(()=>{document.body.classList.add('is-leaving');window.__vid?.()},reduce?0:650);setTimeout(()=>{document.body.classList.add('is-ready');document.body.classList.remove('pre-on')},reduce?0:1500);setTimeout(()=>{pre.classList.add('is-gone');lenis?.start();warm()},reduce?0:2600)}})();
+
+/* ---------- scroll engine ---------- */
+gsap.registerPlugin(ScrollTrigger);
+let lenis;try{if(!reduce){lenis=new Lenis({lerp:.075,wheelMultiplier:.9});lenis.on('scroll',ScrollTrigger.update);lenis.stop();lenis.scrollTo(0,{immediate:true});gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}}catch(e){}
+const goTo=t=>{if(lenis)lenis.scrollTo(t,{duration:1.6,easing:x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2});else (typeof t==='number'?scrollTo(0,t):t.scrollIntoView())};
+const scrub=(trigger,opts={})=>({trigger,start:'top top',end:'bottom bottom',scrub:true,...opts});
+
+// HERO — four key visuals, autoplay with progress tabs; scroll sinks the active headline behind its building
+{const lateBg=()=>document.querySelectorAll('.fh__s[data-v]').forEach(k=>{k.setAttribute('style',k.dataset.v+';'+(k.getAttribute('style')||''));k.removeAttribute('data-v')});window.addEventListener('load',()=>setTimeout(lateBg,2500));setTimeout(lateBg,6000);
+ const sl=[...document.querySelectorAll('.fh__s')],tabs=[...document.querySelectorAll('.fh__tab')],bars=tabs.map(b=>b.querySelector('i')),D=7000;let i=0,t0=performance.now(),held=0;
+ const go=n=>{if(n===i)return;sl[i].classList.remove('on');sl[i].classList.add('out');const o=sl[i];setTimeout(()=>o.classList.remove('out'),1500);i=(n+sl.length)%sl.length;sl[i].classList.add('on');tabs.forEach((b,k)=>{b.classList.toggle('on',k===i);b.setAttribute('aria-selected',k===i)});t0=performance.now();held=0};
+ tabs.forEach((b,k)=>b.addEventListener('click',()=>go(k)));
+ const hero=document.getElementById('intro');let hH=0;const mH=()=>hH=hero.offsetHeight-innerHeight*.5;mH();addEventListener('resize',mH);const heroH=()=>hH;
+ // headline fit: the headline sits just above the description; its size comes from where the building stands in the image (read from the slide's mask), so the last letter tucks behind the tower at any screen shape
+ const MW=1376,MH=768,masks=new Map(),vars=s=>(s.getAttribute('style')||'')+';'+(s.dataset.v||'');
+ sl.forEach(s=>{const u=(vars(s).match(/--m:url\(([^)]+)\)/)||[])[1];if(!u)return;const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=MW;c.height=MH;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,MW,MH);masks.set(s,x.getImageData(0,0,MW,MH).data);fit()};im.src=u});
+ const edge=(md,sc,offX,offY,y0,y1,W)=>{let m=Infinity;const r0=Math.max(0,Math.floor((y0+offY)/sc/2)),r1=Math.min(MH-1,Math.ceil((y1+offY)/sc/2)),xs=Math.floor(MW*.2);
+  for(let r=r0;r<=r1;r+=2){const o=r*MW;for(let c=xs;c<Math.min(MW,m);c++)if(md[(o+c)*4+3]>140){m=c;break}}return m===Infinity?Infinity:m*2*sc-offX};
+ const edgeR=(md,sc,offX,offY,y0,y1,W)=>{let m=-1;const r0=Math.max(0,Math.floor((y0+offY)/sc/2)),r1=Math.min(MH-1,Math.ceil((y1+offY)/sc/2)),xe=Math.min(MW-1,Math.ceil((W+offX)/sc/2));
+  for(let r=r0;r<=r1;r+=2){const o=r*MW;for(let c=xe;c>Math.max(m,MW*.2);c--)if(md[(o+c)*4+3]>140){m=c;break}}return m<0?-1:m*2*sc-offX};
+ const fit=()=>{const W=innerWidth,H=innerHeight,inn=document.querySelector('.fh__in'),g=inn.getBoundingClientRect().left,base=inn.getBoundingClientRect().top-Math.max(26,H*.035);
+  sl.forEach(s=>{if(W<=900){s.style.removeProperty('--tf');s.style.removeProperty('--tt');return}
+   const px=parseFloat((vars(s).match(/--pos:\s*([\d.]+)%/)||[0,50])[1])/100,sc=Math.max(W/2752,H/1536),offX=(2752*sc-W)*px,offY=(1536*sc-H)*.5;
+   const h=s.querySelector('.fh__t'),sp=h.querySelectorAll('.m>span');h.style.fontSize='100px';const w=[sp[0].offsetWidth/100,(sp[1].offsetWidth+42)/100];h.style.fontSize='';
+   const md=masks.get(s);
+   if(s.dataset.split){const w0=w[0],w1=w[1]-.42,tk=.42,mx=Math.min(H*.2,W*.13),T=Math.max(140,H*(+s.dataset.top||.19));let F=mx,El=W,Er=-1;
+    for(let it=0;it<4;it++){let b=mx;if(md){El=edge(md,sc,offX,offY,T+.12*F,T+.78*F,W);Er=edgeR(md,sc,offX,offY,T+.62*F+.12*F,T+.62*F+.78*F,W);
+      if(Er>0)b=(W-g-Er)/(w1-tk);if(El<W)b=Math.min(b,(El+tk*F-g)/w0)}F=Math.max(52,Math.min(b,mx))}
+    const l1=El<W?Math.max(g,El+tk*F-w0*F):g;
+    s.style.setProperty('--tf',F.toFixed(1)+'px');s.style.setProperty('--tt',T.toFixed(0)+'px');s.style.setProperty('--l2',(.62*F).toFixed(1)+'px');s.style.setProperty('--l1x',l1.toFixed(0)+'px');return}
+   if(s.dataset.sky){const F=Math.max(60,Math.min(H*.17,W*.125)),tw=Math.max(w[0],w[1])*F,ys=[];
+    if(md){const r0=Math.max(0,Math.floor((offY+H*.2)/sc/2));for(let x=g;x<g+tw;x+=10){const c=Math.round((x+offX)/sc/2);if(c<0||c>=MW)continue;for(let r=r0;r<MH;r++)if(md[(r*MW+c)*4+3]>140){ys.push(r*2*sc-offY);break}}}
+    ys.sort((a,b)=>a-b);const S=ys.length?ys[Math.floor(ys.length*.5)]:H*.55,top=Math.max(130,S-1.8*F+.14*F);
+    s.style.setProperty('--tf',F.toFixed(1)+'px');s.style.setProperty('--tt',top.toFixed(0)+'px');return}
+   const max=Math.min(H*.125,W*.092);let F=max;
+   for(let it=0;it<4;it++){const top=base-1.8*F;let best=max;
+    if(md)for(let k=0;k<2;k++){const E=edge(md,sc,offX,offY,top+k*.9*F+.12*F,top+k*.9*F+.78*F,W);if(E<W&&E>g+w[k]*40)best=Math.min(best,(E-g)/(w[k]-.3))}
+    F=Math.max(52,Math.min(best,max))}
+   s.style.setProperty('--tf',F.toFixed(1)+'px');s.style.setProperty('--tt',(base-1.8*F).toFixed(0)+'px')})};
+ (document.fonts?document.fonts.ready:Promise.resolve()).then(fit);addEventListener('resize',fit);
+ (function tick(now){const ready=document.body.classList.contains('is-ready');let p=0;
+  if(ready&&!reduce){const off=scrollY>heroH()||document.hidden;if(off){held=held||now-t0;t0=now-held}else held=0;p=Math.min(1,(now-t0)/D);if(p>=1&&!off)go(i+1)}else t0=now;
+  bars.forEach((b,k)=>{const v=k===i?p:0;if(b._v!==v){b._v=v;b.style.transform=`scaleX(${v})`}});requestAnimationFrame(tick)})(performance.now());
+ const cue=document.getElementById('fhCue');
+ gsap.timeline({defaults:{ease:'none'},scrollTrigger:{...scrub('#intro'),scrub:.4,onUpdate:s=>cue.style.transform=`scaleY(${s.progress.toFixed(3)})`}})
+  .to('.fh__t',{yPercent:62,duration:1},0)
+   .to('.fh__in,.fh__cue',{y:-40,autoAlpha:0,duration:.14},0)
+  ;
+}
+
+// FOOTER — the full logo as brushed-gold foil; a highlight follows the pointer (or sweeps with scroll on touch)
+{const ft=document.querySelector('.ft'),lg=document.getElementById('ftLg');
+ new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){ft.classList.add('in');o.disconnect()}},{rootMargin:'600px'}).observe(ft);
+ const set=f=>{lg.style.setProperty('--sx',(130-f*160).toFixed(1)+'%');lg.style.setProperty('--bx',(30+f*40).toFixed(1)+'%')};
+ ft.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){const r=lg.getBoundingClientRect();set(Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)))}});
+ ft.addEventListener('pointerleave',()=>set(0));
+ if(!reduce)ScrollTrigger.create({trigger:ft,start:'top bottom',end:'bottom bottom',onUpdate:s=>{if(!matchMedia('(hover:hover)').matches)set(s.progress)}});}
+
+// HEADER — cream band; hairline once the page scrolls; active section underline
+const hd=document.getElementById('hd');
+const heroEl=document.getElementById('intro');let lastY=0;const onScroll=y=>{const hEnd=heroEl.offsetTop+heroEl.offsetHeight-84;hd.classList.toggle('on-hero',y<hEnd);hd.classList.toggle('is-solid',y>=hEnd);if(document.body.classList.contains('menu-open')){lastY=y;return}if(y>120&&y>lastY+3)hd.classList.add('is-hidden');else if(y<lastY-3||y<=120)hd.classList.remove('is-hidden');lastY=y};
+onScroll(scrollY);
+if(lenis)lenis.on('scroll',e=>onScroll(e.scroll));else addEventListener('scroll',()=>onScroll(scrollY),{passive:true});
+const navLinks=[...document.querySelectorAll('.hd__l a')];
+navLinks.forEach(a=>{const s=document.querySelector(a.getAttribute('href'));if(s)ScrollTrigger.create({trigger:s,start:'top 50%',end:'bottom 50%',onToggle:e=>a.classList.toggle('on',e.isActive)})});
+
+// STATEMENT — line mask reveal, first line indented 50% (Likova)
+function splitLines(el){const words=el.textContent.trim().split(/\s+/);el.innerHTML=words.map(w=>`<span class="w" style="display:inline-block">${w}&nbsp;</span>`).join('');
+ el.style.textIndent=mob()?'0':'50%';const ws=[...el.querySelectorAll('.w')];const lines=[];let top=null;
+ ws.forEach(w=>{const t=w.offsetTop;if(t!==top){lines.push([]);top=t}lines[lines.length-1].push(w.textContent)});
+ el.style.textIndent='';el.innerHTML=lines.map(l=>`<span class="ln"><span>${l.join('')}</span></span>`).join('')}
+document.fonts.ready.then(()=>{const st=document.getElementById('stTxt');splitLines(st);
+ gsap.to('#stTxt .ln>span',{y:'0%',duration:1.1,ease:'power3.out',stagger:.08,scrollTrigger:{trigger:'#stTxt',start:'top 80%'}});ScrollTrigger.refresh()});
+
+// BUILD — five blueprint drawings, planning to handover; scroll redraws one into the next
+const stages=[...document.querySelectorAll('#stages li')],bdPc=document.getElementById('bdPc');
+{const svg=document.getElementById('bpSvg'),NS='http://www.w3.org/2000/svg';
+ const C=.8660254,U=20,P=(x,y,z)=>[(x-y)*C*U,((x+y)*.5-z)*U],r1=n=>Math.round(n*10)/10;
+ const M=q=>{const[a,b]=P(...q);return r1(a)+' '+r1(b)};
+ const poly=a=>'M'+a.map(M).join('L')+'Z',ln=(...a)=>'M'+a.map(M).join('L');
+ const items=[];let cur=null;
+ const item=(st,cls)=>{cur={st:new Set(st),cls,paths:[],texts:[],clip:null};items.push(cur);return cur};
+ const path=(d,fill)=>{cur.paths.push({d,fill:!!fill})};
+ const face=(...a)=>path(poly(a),1);
+ const box=(x,y,z,w,d,h)=>{face([x+w,y,z],[x+w,y+d,z],[x+w,y+d,z+h],[x+w,y,z+h]);face([x,y+d,z],[x+w,y+d,z],[x+w,y+d,z+h],[x,y+d,z+h]);face([x,y,z+h],[x+w,y,z+h],[x+w,y+d,z+h],[x,y+d,z+h])};
+ const wire=(x,y,z,w,d,h)=>{let s='';const X=[x,x+w],Y=[y,y+d],Z=[z,z+h];
+  for(const a of Y)for(const b of Z)s+=ln([x,a,b],[x+w,a,b]);for(const a of X)for(const b of Z)s+=ln([a,y,b],[a,y+d,b]);for(const a of X)for(const b of Y)s+=ln([a,b,z],[a,b,z+h]);path(s)};
+ const scr=(cx,cy,r)=>`M${r1(cx-r)} ${r1(cy)}A${r} ${r} 0 1 0 ${r1(cx+r)} ${r1(cy)}A${r} ${r} 0 1 0 ${r1(cx-r)} ${r1(cy)}Z`;
+ const bubble=(q,txt)=>{const[a,b]=P(...q);path(scr(a,b,9),1);cur.texts.push([a,b,txt])};
+ const tree=(x,y,h,R)=>{const[a,b]=P(x,y,0),[c,d]=P(x,y,h+R*.8);path(`M${r1(a-R*U*.9)} ${r1(b)}A${r1(R*U*.9)} ${r1(R*U*.5)} 0 1 0 ${r1(a+R*U*.9)} ${r1(b)}A${r1(R*U*.9)} ${r1(R*U*.5)} 0 1 0 ${r1(a-R*U*.9)} ${r1(b)}Z`);
+  path(`M${r1(a)} ${r1(b)}L${r1(a)} ${r1(d)}`);path(scr(c,d,r1(R*U)),1);path(`M${r1(c-R*U*.55)} ${r1(d+R*U*.2)}A${r1(R*U*.6)} ${r1(R*U*.6)} 0 0 0 ${r1(c+R*U*.35)} ${r1(d+R*U*.5)}`)};
+ const person=(x,y)=>{const[a,b]=P(x,y,0),[,d]=P(x,y,.55);path(`M${r1(a-2)} ${r1(b)}L${r1(a)} ${r1(d+3)}L${r1(a+2)} ${r1(b)}M${r1(a)} ${r1(d+3)}L${r1(a)} ${r1(d-1)}`+scr(a,d-3.5,2.2))};
+ const G=[3,6,9],grid=[];for(const a of G)for(const b of G)grid.push([a,b]);grid.sort((p,q)=>p[0]+p[1]-q[0]-q[1]);
+ let s;
+ // — always: ground grid —
+ item([0,1,2,3,4],'g');s='';for(let i=-2;i<=16;i+=2)s+=ln([i,-2,0],[i,16,0])+ln([-2,i,0],[16,i,0]);path(s);
+ // 01 PLANNING — survey stakes, column grid with bubbles, dimension strings, ghost massing
+ item([0,1],'gd');path(poly([[0,0,0],[12,0,0],[12,12,0],[0,12,0]]));
+ item([0],'gd');s='';for(const a of G)s+=ln([a,-1.4,0],[a,12.6,0])+ln([-1.4,a,0],[12.6,a,0]);path(s);
+ item([0],'gd');G.forEach((a,i)=>{bubble([a,-2.3,0],'ABC'[i]);bubble([-2.3,a,0],String(i+1))});
+ item([0],'t');s=ln([0,13.6,0],[12,13.6,0])+ln([13.6,0,0],[13.6,12,0]);for(const a of [0,3,6,9,12])s+=ln([a,13.2,0],[a,14,0])+ln([13.2,a,0],[14,a,0]);path(s);
+ item([0],'gh');wire(1,1,0,10,10,3);wire(3,3,3,6,6,10);wire(3.6,3.6,13,4.8,4.8,1.2);
+ item([0],'gd');s='';for(const[x,y]of[[0,0],[12,0],[0,12],[12,12]])s+=ln([x,y,0],[x,y,1.1])+ln([x,y,1.1],[x+.5,y-.5,.95],[x,y,.8]);path(s);
+ item([0],'gd');{const[a,b]=P(15.5,-1.5,0);path(scr(a,b,13)+`M${r1(a)} ${r1(b+9)}L${r1(a)} ${r1(b-9)}M${r1(a-4)} ${r1(b-3)}L${r1(a)} ${r1(b-9)}L${r1(a+4)} ${r1(b-3)}`);cur.texts.push([a,b-22,'N'])}
+ // 02 FOUNDATION — excavation, strata, raft mesh, pile caps with starter bars
+ const D=-2.6,hole=poly([[1,1,0],[11,1,0],[11,11,0],[1,11,0]]);
+ item([1],'l');cur.clip=hole;face([1,1,0],[1,11,0],[1,11,D],[1,1,D]);face([1,1,0],[11,1,0],[11,1,D],[1,1,D]);face([1,1,D],[11,1,D],[11,11,D],[1,11,D]);
+ item([1],'t');cur.clip=hole;s='';for(const z of [-.7,-1.4,-2])s+=ln([1,1,z],[1,11,z])+ln([1,1,z],[11,1,z]);for(let i=1.8;i<=10.3;i+=.85)s+=ln([i,1.6,D],[i,10.4,D])+ln([1.6,i,D],[10.4,i,D]);path(s);
+ grid.forEach(([a,b])=>{item([1],'l');cur.clip=hole;box(a-.6,b-.6,D,1.2,1.2,.6);s='';for(const[u,v]of[[-.35,-.35],[.35,-.35],[-.35,.35],[.35,.35]])s+=ln([a+u,b+v,D+.6],[a+u,b+v,D+1.6]);path(s)});
+ item([1],'l');path(ln([11,1,0],[11,11,0],[1,11,0]));
+ // 03 STRUCTURE — raft, columns and slabs floor by floor, core above the top slab
+ item([2,3,4],'l');box(.6,.6,-.45,10.8,10.8,.45);
+ const FL=1.1;for(let k=1;k<=9;k++){const z0=(k-1)*FL,z1=k*FL;
+  item([2],'l');grid.forEach(([a,b])=>box(a-.16,b-.16,z0,.32,.32,FL-.16));
+  item([2],'l');box(2.5,2.5,z1-.16,7,7,.16)}
+ item([2],'l');s='';grid.forEach(([a,b])=>{s+=ln([a,b,9*FL],[a,b,9*FL+.7])});path(s);box(5.2,5.2,9*FL,1.6,1.6,1.4);
+ // 04 FACADE — podium, tower, floor lines and fins (upper fins arrive at handover), gondola
+ item([3,4],'l');box(1,1,0,10,10,3);
+ item([3,4],'t');s='';for(let i=1.5;i<11;i+=1)s+=ln([11,i,0],[11,i,2.3])+ln([i,11,0],[i,11,2.3]);s+=ln([11,1,2.3],[11,11,2.3])+ln([1,11,2.3],[11,11,2.3]);path(s);
+ item([3,4],'l');box(3,3,3,6,6,10);
+ item([4],'lit');{let k=7;const rnd=()=>(k=(k*9301+49297)%233280)/233280;for(let z=4;z<12.5;z+=1)for(let i=3;i<9;i+=.75){if(rnd()<.28)face([9,i+.08,z+.12],[9,i+.67,z+.12],[9,i+.67,z+.86],[9,i+.08,z+.86]);if(rnd()<.22)face([i+.08,9,z+.12],[i+.67,9,z+.12],[i+.67,9,z+.86],[i+.08,9,z+.86])}}
+ item([3,4],'t');s='';for(let z=4;z<13;z+=1)s+=ln([9,3,z],[9,9,z])+ln([3,9,z],[9,9,z]);path(s);
+ item([3,4],'t');s='';for(let i=3.75;i<9;i+=.75)s+=ln([9,i,3],[9,i,9])+ln([i,9,3],[i,9,9]);path(s);
+ item([4],'t');s='';for(let i=3.75;i<9;i+=.75)s+=ln([9,i,9],[9,i,13])+ln([i,9,9],[i,9,13]);path(s);
+ item([3,4],'l');box(3.6,3.6,13,4.8,4.8,1.2);path(ln([3.2,3.2,13.5],[8.8,3.2,13.5],[8.8,8.8,13.5],[3.2,8.8,13.5]));
+ item([3],'l');path(ln([5.2,9.3,13],[5.2,9.3,9.6])+ln([6.8,9.3,13],[6.8,9.3,9.6])+ln([5.2,8.4,13],[5.2,9.3,13.6],[6.8,9.3,13.6],[6.8,8.4,13]));box(4.9,9.05,9,2.2,.45,.6);
+ // 05 HANDOVER — road, canopy, people, trees
+ item([4],'t');s=ln([-2,14,0],[16,14,0])+ln([-2,16.6,0],[16,16.6,0])+ln([14,-2,0],[14,14,0]);for(let i=-1.5;i<15;i+=1.6)s+=ln([i,15.3,0],[i+.8,15.3,0]);path(s);
+ item([4],'l');box(4.4,11,2,3.2,1.5,.18);path(ln([4.6,12.3,0],[4.6,12.3,2])+ln([7.4,12.3,0],[7.4,12.3,2]));
+ item([4],'l');person(5.2,12.9);person(5.7,13.2);person(8.6,12.8);person(12.6,9.4);
+ const tr=[];for(const a of [1,3.5,8.6,11])tr.push([a,12.4]);for(const a of [1,3.5,6,8.5,11])tr.push([12.4,a]);tr.sort((p,q)=>p[0]+p[1]-q[0]-q[1]);
+ tr.forEach(([x,y],i)=>{item([4],'l');tree(x,y,.9+(i%3)*.25,.55+(i%2)*.12)});
+ // TOWER CRANE — rises with the foundation, leaves before the facade
+ {const mx=-1.6,my=10.6,H=16.2,w=.8;item([1,2],'l');box(mx-.7,my-.7,0,1.4+w,1.4+w,.35);
+  s='';for(const[u,v]of[[w,0],[w,w],[0,w]])s+=ln([mx+u,my+v,.35],[mx+u,my+v,H]);for(let z=.35,f=0;z<H-.8;z+=.8,f^=1)s+=ln([mx+w,my+(f?w:0),z],[mx+w,my+(f?0:w),z+.8])+ln([mx+(f?0:w),my+w,z],[mx+(f?w:0),my+w,z+.8]);path(s);
+  item([1,2],'l');box(mx-.1,my-.1,H,1,1,.8);s=ln([mx+.4,my+.4,H+.8],[mx+.4,my+.4,H+3])+ln([mx+.4,my+.4,H+3],[mx+11,my+.4,H+1.3])+ln([mx+.4,my+.4,H+3],[mx-4,my+.4,H+1.3]);
+  s+=ln([mx-4.5,my+.4,H+1.3],[mx+13.5,my+.4,H+1.3])+ln([mx-4.5,my+.4,H+.8],[mx+13.5,my+.4,H+.8]);for(let x=mx-4.5,f=0;x<mx+13.3;x+=.75,f^=1)s+=ln([x,my+.4,H+(f?1.3:.8)],[x+.75,my+.4,H+(f?.8:1.3)]);path(s);
+  box(mx-4.4,my-.1,H-.1,1.3,1,1);path(ln([mx+9.6,my+.4,H+.8],[mx+9.6,my+.4,11.6]));box(mx+9.1,my-.1,10.9,1,1,.7)}
+ // render
+ const els=items.map((it,i)=>{const g=document.createElementNS(NS,'g');g.setAttribute('class',it.cls);
+  if(it.clip){const cp=document.createElementNS(NS,'clipPath');cp.id='bpc'+i;const cpp=document.createElementNS(NS,'path');cpp.setAttribute('d',it.clip);cp.appendChild(cpp);svg.appendChild(cp);g.setAttribute('clip-path',`url(#bpc${i})`)}
+  const ps=it.paths.map(p=>{const e=document.createElementNS(NS,'path');e.setAttribute('d',p.d);e.setAttribute('pathLength','1');if(p.fill)e.setAttribute('class','f');g.appendChild(e);return e});
+  const ts=it.texts.map(([x,y,txt])=>{const e=document.createElementNS(NS,'text');e.setAttribute('x',r1(x));e.setAttribute('y',r1(y));e.textContent=txt;g.appendChild(e);return e});
+  svg.appendChild(g);return {it,g,ps,ts,o:i/items.length,v:-1}});
+ const bb=svg.getBBox(),pad=14,cx=P(6,6,0)[0],hw=Math.max(cx-bb.x,bb.x+bb.width-cx)+pad;svg.setAttribute('viewBox',`${r1(cx-hw)} ${r1(bb.y-pad)} ${r1(hw*2)} ${r1(bb.height+pad*2)}`);svg.setAttribute('preserveAspectRatio','xMidYMax meet');
+ const names=['Planning','Foundation','Structure','Facade','Handover'],caps=['Site survey, column grid and the massing study, drawn before a single stake goes in.','Excavation, retaining walls, pile caps and the raft reinforcement below ground.','Columns, slabs and the core rise floor by floor around a tower crane.','The envelope goes on from the podium up: floor lines, fins and glazing.','Landscaping, the entrance canopy and the street, finished for the day keys change hands.'];
+ const cap=document.getElementById('bpCap');cap.innerHTML=names.map((n,i)=>`<p><b>${String(i+1).padStart(2,'0')} — ${n}</b>${caps[i]}</p>`).join('');const cps=[...cap.children];
+ const no=document.getElementById('bpNo'),tt=document.getElementById('bpTt');let shown=-1;
+ const cl=x=>x<0?0:x>1?1:x,ss=x=>x*x*(3-2*x);
+ function draw(f){ // f from -1 (empty) to 4 (handover)
+  const a=Math.floor(f),t=f-a,b=a+1;const tt0=a<0?ss(cl(t)):ss(cl((t-.3)/.45));
+  els.forEach(e=>{const A=a>=0&&e.it.st.has(a)?1:0,B=b<=4&&e.it.st.has(b)?1:0;let v;
+   if(A===B)v=A;else if(B)v=cl((tt0-e.o*.55)/.45);else v=1-cl((tt0-(1-e.o)*.55)/.45);
+   if(Math.abs(v-e.v)<.002)return;e.v=v;const off=String(1-v);e.ps.forEach(p=>{p.style.strokeDashoffset=off;if(p.classList.contains('f'))p.style.fillOpacity=v*v});
+   if(e.it.cls==='lit')e.ps.forEach(p=>p.style.fillOpacity=v*.38);e.ts.forEach(x=>x.style.opacity=v);e.g.style.visibility=v>0?'visible':'hidden'});
+  const k=Math.max(0,Math.min(4,Math.round(f)));if(k!==shown){shown=k;cps.forEach((p,i)=>p.classList.toggle('on',i===k));no.textContent=String(k+1).padStart(2,'0');tt.textContent=names[k];stages.forEach((li,i)=>li.classList.toggle('on',i<=k))}}
+ draw(-1);
+ ScrollTrigger.create({...scrub('#build'),onUpdate:s=>{const p=s.progress;draw(Math.min(4,-1+p/.9*5));bdPc.textContent=Math.round(Math.min(1,p/.9)*100)+'%'}});
+}
+
+// TWIN PANELS — rise from below like the stepped volumes
+gsap.utils.toArray('.tw figure').forEach((f,i)=>gsap.to(f,{clipPath:'inset(0% 0 0 0)',duration:1.4,ease:'expo.inOut',delay:i*.12,scrollTrigger:{trigger:'.tw',start:'top 75%'}}));
+
+// ABOUT — type drifts apart, image rises in 12 bars (the mark's lamellae), numbers count
+const abS=[...document.querySelectorAll('#abBig span')],abI=[...document.querySelectorAll('#abPic i')],abN=[...document.querySelectorAll('#abL b')];
+const abTl=gsap.timeline({defaults:{ease:'none'},scrollTrigger:scrub('#about',{onUpdate:s=>{const p=gsap.utils.clamp(0,1,(s.progress-.5)/.22);
+ abN.forEach(b=>{const n=+b.dataset.n,from=n>1000?1990:0;b.textContent=String(Math.round(from+(n-from)*p)).padStart(b.dataset.p==='0'?2:1,'0')+(p>=1&&b.dataset.s?b.dataset.s:'')})}})});
+abTl.fromTo(abS[0],{x:'2vw'},{x:'-16vw',duration:1},0).fromTo(abS[1],{x:'6vw'},{x:'-2vw',duration:1},0).fromTo(abS[2],{x:'0vw'},{x:'-12vw',duration:1},0)
+ .fromTo('#abBig',{autoAlpha:0},{autoAlpha:1,duration:.08},0);
+abI.forEach((el,i)=>{const d=Math.abs(i-5.5);abTl.to(el,{clipPath:'inset(0% 0 0 0)',duration:.22,ease:'power3.out'},.12+(5.5-d)*.0+i*.025)});
+abTl.fromTo('#abCap',{autoAlpha:0},{autoAlpha:1,duration:.06},.42)
+ .fromTo('#abL',{autoAlpha:0,y:50},{autoAlpha:1,y:0,duration:.14,ease:'power2.out'},.46)
+ .fromTo('#abPic',{scale:1.06},{scale:1,duration:.6},.12)
+ .to({},{duration:.2});
+
+// PROJECTS — slides wipe up; panel content, number, bar and counter follow
+const sl=[...document.querySelectorAll('.pj__sl')],ci=[...document.querySelectorAll('.pj__ci')];
+// cards: one height for all three (the tallest), so padding and the button line up on every project
+{const pc=document.querySelector('.pj__c');const eq=()=>{pc.style.setProperty('--ch','0px');const h=Math.max(...ci.map(c=>c.scrollHeight));pc.style.setProperty('--ch',h+'px')};(document.fonts?document.fonts.ready:Promise.resolve()).then(eq);addEventListener('resize',eq)}
+const pjInfo=[['01','Pre-launch','Roshan<br>City'],['02','Under construction','Roshan<br>Heights'],['03','Upcoming','Roshan<br>Icon']];
+let pjCur=0;const pjSw=[...document.querySelectorAll('#projects .sw')];
+const pjSet=i=>{if(i===pjCur)return;pjCur=i;
+ ci.forEach((c,j)=>{c.classList.toggle('on',j===i);c.classList.toggle('up',j<i)});
+ pjSw.forEach(w=>[...w.children].forEach((s,j)=>{s.classList.toggle('on',j===i);s.classList.toggle('up',j<i)}))};
+const pjTl=gsap.timeline({defaults:{ease:'none'},scrollTrigger:scrub('#projects',{scrub:.6,onUpdate:s=>{pjSet((s.progress*3>=.925?1:0)+(s.progress*3>=1.925?1:0));document.getElementById('pjBar').style.transform=`scaleX(${s.progress})`}})});
+sl.forEach((s,i)=>{pjTl.to(s.querySelector('img'),{scale:1,duration:1},i);if(i)pjTl.to(s,{clipPath:'inset(0% 0 0 0)',duration:.45,ease:'power2.inOut'},i-.3)});
+document.querySelectorAll('[data-pj]').forEach(b=>b.addEventListener('click',()=>{const sec=document.getElementById('projects');const top=sec.offsetTop,len=sec.offsetHeight-innerHeight;
+ const n=Math.max(0,Math.min(2,pjCur+ +b.dataset.pj));goTo(top+len*(n/3+.12))}));
+
+// WHAT WE BUILD — stepped columns rearrange (Likova's signature)
+if(!mob()){const cols=gsap.utils.toArray('.ex__c');const a=[32,14,-2],b=[-2,30,12];
+ cols.forEach((c,i)=>{gsap.fromTo(c,{y:a[i]+'vh'},{y:b[i]+'vh',ease:'none',scrollTrigger:scrub('#expertise')});gsap.fromTo(c.querySelector('img'),{scale:1.15},{scale:1,ease:'none',scrollTrigger:scrub('#expertise')})});
+ gsap.from('.ex__h',{autoAlpha:0,y:40,duration:1.1,ease:'power3.out',scrollTrigger:{trigger:'#expertise',start:'top 60%'}})}
+else gsap.utils.toArray('.ex__c').forEach(c=>gsap.from(c,{clipPath:'inset(100% 0 0 0)',duration:1.3,ease:'expo.inOut',scrollTrigger:{trigger:c,start:'top 85%'}}));
+
+// HOMES — horizontal track, counter, progress
+const track=document.getElementById('hmTrack'),hmC=document.getElementById('hmCount'),hmB=document.getElementById('hmBar');
+gsap.to(track,{x:()=>-(track.scrollWidth-innerWidth),ease:'none',scrollTrigger:scrub('#homes',{invalidateOnRefresh:true,onUpdate:s=>{hmB.style.transform=`scaleX(${s.progress})`;hmC.textContent=String(Math.min(5,1+Math.floor(s.progress*5))).padStart(2,'0')+' / 05'}})});
+gsap.utils.toArray('.hm__it img').forEach(im=>gsap.to(im,{scale:1,ease:'none',scrollTrigger:scrub('#homes')}));
+
+// AMENITIES — collage pieces rise, each a step later
+gsap.utils.toArray('.am__grid figure').forEach((f,i)=>gsap.to(f,{clipPath:'inset(0% 0 0 0)',duration:1.4,ease:'expo.inOut',delay:(i%3)*.1,scrollTrigger:{trigger:f,start:'top 88%'}}));
+gsap.utils.toArray('.am__stats div').forEach((d,i)=>gsap.from(d,{autoAlpha:0,y:40,duration:1,ease:'power3.out',delay:i*.1,scrollTrigger:{trigger:'.am__stats',start:'top 85%'}}));
+
+// CONSTRUCTION — full-bleed crew photo, framed details rise, numbered list arrives in its notch
+gsap.timeline({defaults:{ease:'none'},scrollTrigger:scrub('#construction')})
+ .to('.cn__img .c1 img',{scale:1.08,duration:1},0)
+ .to('.cn__img .c2',{clipPath:'inset(0% 0 0 0)',duration:.2,ease:'power2.inOut'},.24)
+ .to('.cn__img .c3',{clipPath:'inset(0% 0 0 0)',duration:.2,ease:'power2.inOut'},.32)
+ .to('.cn__state1',{y:-40,autoAlpha:0,duration:.12},.12)
+ .to('#cnList',{y:'0%',duration:.18,ease:'power2.out'},.56)
+ .to('.cn__img .c2',{y:'-12vh',duration:.5},.4).to('.cn__img .c3',{y:'-20vh',duration:.5},.4);
+
+// headings and notches across light sections
+gsap.utils.toArray('.am__top .h1,.hm__top .h1').forEach(h=>gsap.from(h,{yPercent:30,autoAlpha:0,duration:1.1,ease:'power3.out',scrollTrigger:{trigger:h,start:'top 88%'}}));
+if(!mob()){
+ // JOURNEY scene: rail fills, years switch on in order, heading drifts
+ const jrLis=[...document.querySelectorAll('.jr li')],jrOl=document.querySelector('.jr ol');
+ gsap.timeline({defaults:{ease:'none'},scrollTrigger:scrub('#journey',{onUpdate:s=>{const p=gsap.utils.clamp(0,1,(s.progress-.08)/.8);jrOl.style.setProperty('--rp',p);jrLis.forEach((li,i)=>li.classList.toggle('on',p>=i/5+.02))}})})
+  .fromTo('.jr__top .h1',{x:'4vw'},{x:'-3vw',duration:1},0).fromTo('.jr__top p',{y:40,autoAlpha:0},{y:0,autoAlpha:1,duration:.2},0);
+ // LOCATION scene: framed window opens to edge-to-edge while the map pulls back from the pin
+ const lcTl=gsap.timeline({defaults:{ease:'none'},scrollTrigger:scrub('#location')});
+ lcTl.fromTo('#map',{clipPath:'inset(22% 34% 22% 22%)'},{clipPath:'inset(0% 0% 0% 0%)',duration:.45,ease:'power2.inOut'},0)
+  .fromTo('#mapImg',{scale:1.9},{scale:1.08,duration:.8},0)
+  .fromTo('.lc__side>*',{y:60,autoAlpha:0},{y:0,autoAlpha:1,duration:.14,stagger:.07,ease:'power2.out'},.3)
+  .to({},{duration:.2});
+ // VISIT scene: image opens from a centred window, title rises, form lifts in its stepped panel
+ const vsTl=gsap.timeline({defaults:{ease:'none'},scrollTrigger:scrub('#visit')});
+ vsTl.fromTo('#vsImg',{clipPath:'inset(18% 26% 18% 26%)'},{clipPath:'inset(0% 0% 0% 0%)',duration:.4,ease:'power2.inOut'},0)
+  .fromTo('#vsImg img',{scale:1.3},{scale:1,duration:.7},0)
+  .fromTo('.vs__t',{y:80,autoAlpha:0},{y:0,autoAlpha:1,duration:.18,ease:'power2.out'},.25)
+  .fromTo('#vf',{yPercent:100},{yPercent:0,duration:.25,ease:'power3.out'},.42)
+  .to({},{duration:.15});
+}
+// parallax
+document.querySelectorAll('[data-par]').forEach(im=>gsap.fromTo(im,{yPercent:-+im.dataset.par/2},{yPercent:+im.dataset.par/2,ease:'none',scrollTrigger:{trigger:im.parentElement,start:'top bottom',end:'bottom top',scrub:true}}));
+
+// MENU
+const menuBtn=document.getElementById('menuBtn'),mn=document.getElementById('mn');
+window.mnLoad=()=>mn.querySelectorAll('img[data-src]').forEach(i=>{i.src=i.dataset.src;i.removeAttribute('data-src')});
+menuBtn.addEventListener('pointerenter',mnLoad,{once:true});
+const menu=o=>{if(o)mnLoad();document.body.classList.toggle('menu-open',o);menuBtn.setAttribute('aria-expanded',o);mn.setAttribute('aria-hidden',!o);mn.querySelectorAll('li a').forEach((a,i)=>a.style.transitionDelay=o?(.25+i*.05)+'s':'0s');o?lenis?.stop():lenis?.start()};
+menuBtn.addEventListener('click',()=>menu(!document.body.classList.contains('menu-open')));
+mn.querySelector('[data-close]').addEventListener('click',()=>menu(false));
+const mnImgs=[...mn.querySelectorAll('.mn__v img')],mnCap=document.getElementById('mnCap');
+mn.querySelectorAll('li a').forEach(a=>{const f=()=>{mnImgs.forEach(i=>i.classList.toggle('on',i.dataset.k===a.dataset.img));mnCap.textContent=a.dataset.img+' · '+a.textContent.replace(a.dataset.img,'').trim()};a.addEventListener('mouseenter',f);a.addEventListener('focus',f)});
+addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(!t)return;e.preventDefault();if(document.body.classList.contains('menu-open')){menu(false);setTimeout(()=>goTo(t),500)}else goTo(t)}));
+
+// FORM (prototype: no backend)
+document.getElementById('vf').addEventListener('submit',e=>{e.preventDefault();const f=e.target;if(!f.n.value||!f.p.value){(f.n.value?f.p:f.n).focus();return}document.getElementById('ok').style.display='block'});
+</script>
+</body>
+</html>
