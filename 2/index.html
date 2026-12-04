@@ -105,7 +105,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .hd__r{display:flex;justify-content:flex-end;align-items:center;gap:clamp(14px,2vw,26px);font:400 16px/1 Jost}
 .hd__tel{display:flex;align-items:center;gap:8px;font-variant-numeric:tabular-nums}
 .hd__tel svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.5}
-.hd__menu{height:42px;padding:0 34px;background:var(--ink);color:var(--paper);font:400 16px/1 Jost;transition:background .5s var(--ease)}
+.hd__menu{display:inline-flex;align-items:center;height:42px;padding:0 34px;background:var(--ink);color:var(--paper);font:400 16px/1 Jost;transition:background .5s var(--ease)}
 .hd__menu:hover{background:var(--gold2)}
 .menu-open .hd{transform:none}
 .menu-open .hd__menu{background:var(--gold2)}
@@ -133,7 +133,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 <header class="hd" id="hd">
  <nav class="hd__l" aria-label="Primary"><a href="#projects">Projects</a><a href="#about">About</a><a href="#amenities">Amenities</a><a href="#visit">Visit</a></nav>
  <a class="hd__logo" href="#top" aria-label="Amin Tai Builder &amp; Developers, back to top"><img class="lg-d" src="img/logo-nav.png" alt="Amin Tai Builder &amp; Developers" width="110" height="60"><img class="lg-l" src="img/logo-nav-light.png" alt="" width="110" height="60"></a>
- <div class="hd__r"><a class="hd__tel" href="tel:+923203482411"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>0320 3482411</span></a><button class="hd__menu" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mn">Menu</button></div>
+ <div class="hd__r"><a class="hd__tel" href="#location"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Location</span></a><a class="hd__menu hd__cta" href="#visit">Contact</a><button id="menuBtn" type="button" hidden aria-hidden="true"></button></div>
 </header>
 <div class="mn" id="mn" aria-hidden="true">
  <nav class="mn__p" aria-label="Site">
@@ -173,16 +173,16 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .fh__s{position:absolute;inset:0;clip-path:inset(0 0 0 100%);transition:clip-path 1.5s cubic-bezier(.77,0,.18,1);z-index:0}
 .fh__s.on{clip-path:inset(0 0 0 0);z-index:2}.fh__s.out{clip-path:inset(0 0 0 0);z-index:1}
 .fh__s:not(.on):not(.out){visibility:hidden;transition:clip-path 0s 1.5s,visibility 0s 1.5s}
-.fh__w{position:absolute;inset:0;z-index:0;transform:translateZ(0)}.fh__wf{z-index:2;pointer-events:none}
+.fh__w{position:absolute;inset:0;z-index:0;transform:translate3d(var(--wd,0px),0,0) scale(var(--ws,1))}.fh__wf{z-index:2;pointer-events:none}
 .fh__k{position:absolute;inset:0;transform:scale(1.14);transition:transform 2.8s cubic-bezier(.16,1,.3,1)}
 .fh__s.on .fh__k{transform:scale(1.02)}
 .pre-on .fh__s.on .fh__k{transform:scale(1.14)}
-.fh__bg,.fh__fg{position:absolute;inset:0;background:var(--img) var(--pos,50% 50%)/cover no-repeat}
-.fh__fg{-webkit-mask:var(--m) var(--pos,50% 50%)/cover no-repeat;mask:var(--m) var(--pos,50% 50%)/cover no-repeat}
+.fh__bg,.fh__fg{position:absolute;inset:0;background:var(--img) var(--bp,var(--pos,50% 50%))/cover no-repeat}
+.fh__fg{-webkit-mask:var(--m) var(--bp,var(--pos,50% 50%))/cover no-repeat;mask:var(--m) var(--bp,var(--pos,50% 50%))/cover no-repeat}
 .fh__t{position:absolute;left:var(--g);top:var(--tt,44vh);z-index:1;font:500 var(--tf,7vw)/.9 Jost;letter-spacing:-.03em;text-transform:uppercase;color:#fff;white-space:nowrap;pointer-events:none;text-shadow:0 1px 1px #0f0d0a26,0 6px 22px #0f0d0a4d;will-change:transform;backface-visibility:hidden}
 .fh__sc{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(90% 75% at 0% 100%,#0f0d0aa6 0%,#0f0d0a66 38%,#0f0d0a00 72%),linear-gradient(0deg,#0f0d0a73 0%,#0f0d0a00 40%)}
 .fh__t .m{display:block}.fh__t .m:nth-child(2){padding-left:.42em}.fh__t .m>span{display:inline-block}
-@media(min-width:901px){.fh__s[data-split] .fh__t{left:0;right:0;height:calc(var(--tf) * 1.6)}.fh__s[data-split] .fh__t .m{position:absolute;top:0;left:var(--l1x,var(--g))}.fh__s[data-split] .fh__t .m:nth-child(2){left:auto;right:var(--g);top:var(--l2,.62em);padding-left:0}}
+@media(min-width:901px){.fh__s[data-split] .fh__t{left:0;right:0;height:calc(var(--tf) * 1.6)}.fh__s[data-split] .fh__t .m{position:absolute;top:0;left:var(--l1x,var(--g))}.fh__s[data-split] .fh__t .m:nth-child(2){left:var(--l2x,auto);right:auto;top:var(--l2,.62em);padding-left:0}}
 .fh__t .m>span{transform:translateY(105%);transition:transform 1.4s var(--ease)}
 .is-ready .fh__s.on .fh__t .m>span{transform:none;transition-delay:.45s}
 .is-ready .fh__s.on .fh__t .m:nth-child(2)>span{transition-delay:.55s}
@@ -212,17 +212,17 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 <section class="fh scn" id="intro" aria-label="Amin Tai Builders &amp; Developers" aria-roledescription="carousel">
  <div class="stk">
   <div class="fh__ss" id="fhS">
-   <div class="fh__s on" role="group" aria-roledescription="slide" aria-label="1 of 4" data-e="1100" data-split="1" data-top=".19" style="--img:url(img/hero-1.jpg);--sm:url(img/hero-1-sm.jpg);--m:url(img/hero-1-m.png);--pos:50% 50%">
+   <div class="fh__s on" role="group" aria-roledescription="slide" aria-label="1 of 4" data-e="1100" data-split="1" data-top=".19" data-center=".5" style="--img:url(img/hero-1.jpg);--sm:url(img/hero-1-sm.jpg);--m:url(img/hero-1-m.png);--pos:50% 50%">
     <div class="fh__w"><div class="fh__k fh__bg" role="img" aria-label="Roshan City Mall &amp; Residency at blue hour"></div></div>
     <div class="fh__sc"></div><h1 class="fh__t"><span class="m"><span>Built for</span></span><span class="m"><span>Karachi</span></span></h1>
     <div class="fh__w fh__wf" aria-hidden="true"><div class="fh__k fh__fg"></div></div>
    </div>
-   <div class="fh__s" role="group" aria-roledescription="slide" aria-label="2 of 4" data-e="1205" data-split="1" data-top=".15" data-v="--img:url(img/hero-2.jpg);--sm:url(img/hero-2-sm.jpg);--m:url(img/hero-2-m.png);--pos:58% 50%">
+   <div class="fh__s" role="group" aria-roledescription="slide" aria-label="2 of 4" data-e="1205" data-split="1" data-top=".2" data-center=".595" data-v="--img:url(img/hero-2.jpg);--sm:url(img/hero-2-sm.jpg);--m:url(img/hero-2-m.png);--pos:58% 50%">
     <div class="fh__w"><div class="fh__k fh__bg" role="img" aria-label="Roshan Heights residential tower at golden hour"></div></div>
     <div class="fh__sc"></div><h2 class="fh__t"><span class="m"><span>Room to</span></span><span class="m"><span>breathe</span></span></h2>
     <div class="fh__w fh__wf" aria-hidden="true"><div class="fh__k fh__fg"></div></div>
    </div>
-   <div class="fh__s" role="group" aria-roledescription="slide" aria-label="3 of 4" data-e="1506" data-v="--img:url(img/hero-3.jpg);--sm:url(img/hero-3-sm.jpg);--m:url(img/hero-3-m.png);--pos:52% 50%">
+   <div class="fh__s" role="group" aria-roledescription="slide" aria-label="3 of 4" data-e="1506" data-split="1" data-top=".19" data-center=".517" data-v="--img:url(img/hero-3.jpg);--sm:url(img/hero-3-sm.jpg);--m:url(img/hero-3-m.png);--pos:52% 50%">
     <div class="fh__w"><div class="fh__k fh__bg" role="img" aria-label="Roshan Icon by night, concept visual"></div></div>
     <div class="fh__sc"></div><h2 class="fh__t"><span class="m"><span>The next</span></span><span class="m"><span>landmark</span></span></h2>
     <div class="fh__w fh__wf" aria-hidden="true"><div class="fh__k fh__fg"></div></div>
@@ -725,20 +725,24 @@ const scrub=(trigger,opts={})=>({trigger,start:'top top',end:'bottom bottom',scr
  // headline fit: the headline sits just above the description; its size comes from where the building stands in the image (read from the slide's mask), so the last letter tucks behind the tower at any screen shape
  const MW=1376,MH=768,masks=new Map(),vars=s=>(s.getAttribute('style')||'')+';'+(s.dataset.v||'');
  sl.forEach(s=>{const u=(vars(s).match(/--m:url\(([^)]+)\)/)||[])[1];if(!u)return;const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=MW;c.height=MH;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,MW,MH);masks.set(s,x.getImageData(0,0,MW,MH).data);fit()};im.src=u});
- const edge=(md,sc,offX,offY,y0,y1,W)=>{let m=Infinity;const r0=Math.max(0,Math.floor((y0+offY)/sc/2)),r1=Math.min(MH-1,Math.ceil((y1+offY)/sc/2)),xs=Math.floor(MW*.2);
-  for(let r=r0;r<=r1;r+=2){const o=r*MW;for(let c=xs;c<Math.min(MW,m);c++)if(md[(o+c)*4+3]>140){m=c;break}}return m===Infinity?Infinity:m*2*sc-offX};
- const edgeR=(md,sc,offX,offY,y0,y1,W)=>{let m=-1;const r0=Math.max(0,Math.floor((y0+offY)/sc/2)),r1=Math.min(MH-1,Math.ceil((y1+offY)/sc/2)),xe=Math.min(MW-1,Math.ceil((W+offX)/sc/2));
-  for(let r=r0;r<=r1;r+=2){const o=r*MW;for(let c=xe;c>Math.max(m,MW*.2);c--)if(md[(o+c)*4+3]>140){m=c;break}}return m<0?-1:m*2*sc-offX};
+ const rows=(sc,offY,y0,y1)=>[Math.max(0,Math.floor((y0+offY)/sc/2)),Math.min(MH-1,Math.ceil((y1+offY)/sc/2))],med=a=>{if(!a.length)return NaN;a.sort((x,y)=>x-y);return a[a.length>>1]};
+ const edge=(md,sc,offX,offY,y0,y1,W)=>{const[r0,r1]=rows(sc,offY,y0,y1),xs=Math.floor(MW*.2),v=[];for(let r=r0;r<=r1;r+=2){const o=r*MW;for(let c=xs;c<MW;c++)if(md[(o+c)*4+3]>140){v.push(c);break}}const m=med(v);return isNaN(m)?Infinity:m*2*sc-offX};
+ const edgeR=(md,sc,offX,offY,y0,y1,W)=>{const[r0,r1]=rows(sc,offY,y0,y1),xe=Math.min(MW-1,Math.ceil((W+offX)/sc/2)),v=[];for(let r=r0;r<=r1;r+=2){const o=r*MW;for(let c=xe;c>MW*.2;c--)if(md[(o+c)*4+3]>140){v.push(c);break}}const m=med(v);return isNaN(m)?-1:m*2*sc-offX};
+ const cv=document.createElement('canvas').getContext('2d'),glyph=ch=>{cv.font='500 100px Jost';return cv.measureText(ch).width/100};
  const fit=()=>{const W=innerWidth,H=innerHeight,inn=document.querySelector('.fh__in'),g=inn.getBoundingClientRect().left,base=inn.getBoundingClientRect().top-Math.max(26,H*.035);
   sl.forEach(s=>{if(W<=900){s.style.removeProperty('--tf');s.style.removeProperty('--tt');return}
-   const px=parseFloat((vars(s).match(/--pos:\s*([\d.]+)%/)||[0,50])[1])/100,sc=Math.max(W/2752,H/1536),offX=(2752*sc-W)*px,offY=(1536*sc-H)*.5;
+   const sc=Math.max(W/2752,H/1536),rw=2752*sc;let px=parseFloat((vars(s).match(/--pos:\s*([\d.]+)%/)||[0,50])[1])/100,S1=1,cx=W/2;
+   if(s.dataset.center&&W>900){const c=+s.dataset.center;px=rw>W?Math.min(1,Math.max(0,(c*rw-W/2)/(rw-W))):.5;const o=(rw-W)*px;cx=c*rw-o;S1=Math.max(1,W/2/(cx+o),W/2/(rw-o-cx));
+    s.style.setProperty('--bp',(px*100).toFixed(2)+'% 50%');s.style.setProperty('--ws',S1.toFixed(4));s.style.setProperty('--wd',((W/2-cx)*S1).toFixed(1)+'px')}
+   else{s.style.removeProperty('--bp');s.style.removeProperty('--ws');s.style.removeProperty('--wd')}
+   const offX=(rw-W)*px,offY=(1536*sc-H)*.5,toS=x=>W/2+(x-cx)*S1,rowC=y=>H/2+(y-H/2)/S1;
    const h=s.querySelector('.fh__t'),sp=h.querySelectorAll('.m>span');h.style.fontSize='100px';const w=[sp[0].offsetWidth/100,(sp[1].offsetWidth+42)/100];h.style.fontSize='';
    const md=masks.get(s);
-   if(s.dataset.split){const w0=w[0],w1=w[1]-.42,tk=.42,mx=Math.min(H*.2,W*.13),T=Math.max(140,H*(+s.dataset.top||.19));let F=mx,El=W,Er=-1;
-    for(let it=0;it<4;it++){let b=mx;if(md){El=edge(md,sc,offX,offY,T+.12*F,T+.78*F,W);Er=edgeR(md,sc,offX,offY,T+.62*F+.12*F,T+.62*F+.78*F,W);
-      if(Er>0)b=(W-g-Er)/(w1-tk);if(El<W)b=Math.min(b,(El+tk*F-g)/w0)}F=Math.max(52,Math.min(b,mx))}
-    const l1=El<W?Math.max(g,El+tk*F-w0*F):g;
-    s.style.setProperty('--tf',F.toFixed(1)+'px');s.style.setProperty('--tt',T.toFixed(0)+'px');s.style.setProperty('--l2',(.62*F).toFixed(1)+'px');s.style.setProperty('--l1x',l1.toFixed(0)+'px');return}
+   if(s.dataset.split){const hide=+(s.dataset.hide||.35),L0=sp[0].textContent.trim(),L1=sp[1].textContent.trim(),w0=w[0],w1=w[1]-.42,tkL=hide*glyph(L0.slice(-1).toUpperCase()),tkR=hide*glyph(L1[0].toUpperCase()),mx=Math.min(H*.2,W*.13),T=Math.max(140,H*(+s.dataset.top||.19));let F=mx,El=W,Er=-1;
+    for(let it=0;it<5;it++){let b=mx;if(md){El=toS(edge(md,sc,offX,offY,rowC(T+.2*F),rowC(T+.7*F),W));Er=toS(edgeR(md,sc,offX,offY,rowC(T+.62*F+.2*F),rowC(T+.62*F+.7*F),W));if(!isFinite(El))El=W;
+      if(El<W)b=Math.min(b,(El-g)/(w0-tkL));if(Er>0)b=Math.min(b,(W-g-Er)/(w1-tkR))}F=Math.max(52,Math.min(b,mx))}
+    const l1=El<W?Math.max(g,El+tkL*F-w0*F):g,l2=Er>0?Math.min(W-g-w1*F,Er-tkR*F):W-g-w1*F;
+    s.style.setProperty('--tf',F.toFixed(1)+'px');s.style.setProperty('--tt',T.toFixed(0)+'px');s.style.setProperty('--l2',(.62*F).toFixed(1)+'px');s.style.setProperty('--l1x',l1.toFixed(0)+'px');s.style.setProperty('--l2x',l2.toFixed(0)+'px');return}
    if(s.dataset.sky){const F=Math.max(60,Math.min(H*.17,W*.125)),tw=Math.max(w[0],w[1])*F,ys=[];
     if(md){const r0=Math.max(0,Math.floor((offY+H*.2)/sc/2));for(let x=g;x<g+tw;x+=10){const c=Math.round((x+offX)/sc/2);if(c<0||c>=MW)continue;for(let r=r0;r<MH;r++)if(md[(r*MW+c)*4+3]>140){ys.push(r*2*sc-offY);break}}}
     ys.sort((a,b)=>a-b);const S=ys.length?ys[Math.floor(ys.length*.5)]:H*.55,top=Math.max(130,S-1.8*F+.14*F);
