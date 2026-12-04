@@ -26,7 +26,7 @@ html{background:var(--paper)}
 body{background:var(--paper);color:var(--ink);font:400 15px/1.5 Jost,Helvetica,Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}img{display:block;max-width:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
-.caps{font:500 11px/1.45 Jost,sans-serif;letter-spacing:.07em;text-transform:uppercase}
+.caps{font:500 clamp(13px,.9vw,15px)/1.45 Jost,sans-serif;letter-spacing:.07em;text-transform:uppercase}
 .lead{font:400 clamp(26px,3.1vw,46px)/1.18 Jost,sans-serif;letter-spacing:-.005em;text-transform:uppercase}
 .h1{font:400 clamp(46px,7vw,112px)/.86 Jost,sans-serif;letter-spacing:.04em;text-transform:uppercase}
 .h2{font:400 clamp(30px,3.6vw,56px)/.95 Jost,sans-serif;letter-spacing:.05em;text-transform:uppercase}
@@ -41,12 +41,18 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .lam{background-image:repeating-linear-gradient(90deg,#9c7a3c1a 0 1px,transparent 1px calc(100%/12))}
 .dot{width:14px;height:14px;border-radius:50%;background:var(--gold);display:grid;place-items:center;flex:none}
 .dot::after{content:"";width:4px;height:4px;border-right:1px solid var(--white);border-bottom:1px solid var(--white);transform:translateY(-1px) rotate(45deg)}
-.btn{display:inline-flex;align-items:center;gap:14px;height:48px;padding:0 22px;background:var(--ink);color:var(--white);font:500 11px Jost;letter-spacing:.08em;text-transform:uppercase;transition:background .6s var(--ease)}
+.btn{display:inline-flex;align-items:center;gap:14px;height:48px;padding:0 22px;background:var(--ink);color:var(--white);font:500 clamp(13px,.9vw,15px) Jost;letter-spacing:.08em;text-transform:uppercase;transition:background .6s var(--ease)}
 .btn:hover{background:var(--gold2)}.btn--line{background:none;color:var(--ink);border:1px solid var(--ink)}.btn--line:hover{background:var(--ink);color:var(--white)}
 .mask{display:block;overflow:hidden}.mask>span{display:block}
 .scn{position:relative}.stk{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* readable prose: long sentences set as text, not tiny capitals */
+.bd__note,.hm__top p.caps,.am__top p.caps,.vs__f>p.caps,.bp__cap p{font:400 clamp(15px,1.05vw,17px)/1.55 Jost,sans-serif!important;letter-spacing:0!important;text-transform:none!important}
+.bp__cap p b{font:500 clamp(13px,.9vw,15px)/1.45 Jost,sans-serif;letter-spacing:.07em;text-transform:uppercase}
+.bp__tb{font-size:clamp(13px,.88vw,15px)!important}
+.bp text{font-size:11px}
 </style>
 </head>
 <body class="pre-on">
@@ -233,7 +239,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .bp .lit path{stroke:none;fill:#c6a463;fill-opacity:0}
 .bp path.f{fill:var(--paper)}
 .bp text{font:500 9px/1 Jost;fill:#9c7a3c;text-anchor:middle;dominant-baseline:central;letter-spacing:.06em}
-.bp__cap{position:absolute;left:0;top:6px;width:min(360px,46%);color:var(--stone);font-size:11px;line-height:1.6}
+.bp__cap{position:absolute;left:0;top:6px;width:min(420px,50%);color:var(--stone);line-height:1.6}
 .bp__cap p{position:absolute;left:0;top:0;width:max-content;max-width:100%;opacity:0;transform:translateY(10px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
 .bp__cap p.on{opacity:1;transform:none}.bp__cap p b{display:block;color:var(--gold2);font-weight:500;margin-bottom:6px}
 .bp__tb{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;width:max-content;bottom:0;display:grid;grid-template-columns:auto auto auto;border-top:1px solid var(--line);color:var(--stone);font-size:10px}
@@ -527,9 +533,9 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
  <ol>
   <li><b>2003</b><h3>Established in Karachi</h3><p>Amin Tai Builders &amp; Developers is founded to build residential and commercial property for the city.</p></li>
   <li><b>20+</b><h3>Years of development</h3><p>More than two decades of residential and commercial building across Karachi.</p></li>
-  <li><b><span class="caps gold" style="font-size:12px;display:block;margin-bottom:10px">Status</span>Ongoing</b><h3>Roshan Heights</h3><p>4 &amp; 5 bedroom premium apartments. Sales from the Scheme 33 sales centre, Maymar Avenue.</p></li>
-  <li><b><span class="caps gold" style="font-size:12px;display:block;margin-bottom:10px">Status</span>Pre-launch</b><h3>Roshan City</h3><p>Mall &amp; Residency on Tabish Dehlavi Road, Nazimabad No. 5. 3, 4 &amp; 5 room smart apartments.</p></li>
-  <li><b><span class="caps gold" style="font-size:12px;display:block;margin-bottom:10px">Status</span>Upcoming</b><h3>Roshan Icon</h3><p>In development planning. Register early interest for launch updates.</p></li>
+  <li><b><span class="caps gold" style="display:block;margin-bottom:10px">Status</span>Ongoing</b><h3>Roshan Heights</h3><p>4 &amp; 5 bedroom premium apartments. Sales from the Scheme 33 sales centre, Maymar Avenue.</p></li>
+  <li><b><span class="caps gold" style="display:block;margin-bottom:10px">Status</span>Pre-launch</b><h3>Roshan City</h3><p>Mall &amp; Residency on Tabish Dehlavi Road, Nazimabad No. 5. 3, 4 &amp; 5 room smart apartments.</p></li>
+  <li><b><span class="caps gold" style="display:block;margin-bottom:10px">Status</span>Upcoming</b><h3>Roshan Icon</h3><p>In development planning. Register early interest for launch updates.</p></li>
  </ol>
  </div>
 </section>
