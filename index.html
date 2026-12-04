@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Amin Tai Builders &amp; Developers, Karachi</title>
+<link rel="preload" href="fonts/jost-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/jost-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/logo-nav.png" as="image">
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+<link rel="modulepreload" href="lib/three.module.min.js">
+<link rel="modulepreload" href="lib/jsm/RoomEnvironment.js">
 <meta name="description" content="Amin Tai Builders & Developers has built residential and commercial projects in Karachi since 2003. Projects: Roshan City Mall & Residency, Roshan Heights, Roshan Icon.">
 <style>
 /* IDEA: Likova turned its building's one shape into the whole interface. Amin Tai's shape is its mark:
@@ -136,15 +142,15 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
   <div class="mn__f"><p class="mn__c caps">Tabish Dehlavi Road, Nazimabad No. 5<br><a class="ul" href="tel:+923203482411">0320 3482411</a> · <a class="ul" href="mailto:info@amintaidevelopers.com">info@amintaidevelopers.com</a></p><div><a class="btn" href="#visit">Book a model visit</a><a class="btn btn--line" href="https://wa.me/923203482411">WhatsApp</a></div></div>
  </nav>
  <div class="mn__v" data-close>
-  <img src="img/towers-wide.jpg" alt="" data-k="01" class="on" loading="lazy">
-  <img src="img/roshan-wide.jpg" alt="" data-k="02" loading="lazy">
-  <img src="img/ex-retail.jpg" alt="" data-k="03" loading="lazy">
-  <img src="img/interior-2.jpg" alt="" data-k="04" loading="lazy">
-  <img src="img/interior-4.jpg" alt="" data-k="05" loading="lazy">
-  <img src="img/engineer-hd.jpg" alt="" data-k="06" loading="lazy">
-  <img src="img/towers-wide.jpg" alt="" data-k="07" loading="lazy">
-  <img src="img/map-apple.jpg" alt="" data-k="08" loading="lazy">
-  <img src="img/heights-wide.jpg" alt="" data-k="09" loading="lazy">
+  <img data-src="img/towers-wide.jpg" alt="" data-k="01" class="on" decoding="async">
+  <img data-src="img/roshan-wide.jpg" alt="" data-k="02" decoding="async">
+  <img data-src="img/ex-retail.jpg" alt="" data-k="03" decoding="async">
+  <img data-src="img/interior-2.jpg" alt="" data-k="04" decoding="async">
+  <img data-src="img/interior-4.jpg" alt="" data-k="05" decoding="async">
+  <img data-src="img/engineer-hd.jpg" alt="" data-k="06" decoding="async">
+  <img data-src="img/towers-wide.jpg" alt="" data-k="07" decoding="async">
+  <img data-src="img/map-apple.jpg" alt="" data-k="08" decoding="async">
+  <img data-src="img/heights-wide.jpg" alt="" data-k="09" decoding="async">
   <span class="notch caps" id="mnCap">01 · About us</span>
  </div>
 </div>
@@ -191,7 +197,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 <section class="hv scn" id="intro" aria-label="Amin Tai projects">
  <div class="stk">
   <div class="hv__card" id="hvCard">
-   <div class="hv__settle" id="hvSettle"><figure class="hv__sl on"><video id="hvVid" muted loop playsinline preload="none" poster="video/poster.jpg?v=2" aria-label="Film of Roshan City Mall &amp; Residency: the tower, lobby and apartments"><source src="video/roshan-city.webm?v=2" type="video/webm"><source src="video/roshan-city.mp4?v=2" type="video/mp4"></video></figure></div>
+   <div class="hv__settle" id="hvSettle"><figure class="hv__sl on"><video id="hvVid" muted loop playsinline preload="none" poster="video/poster.jpg?v=2" aria-label="Film of Roshan City Mall &amp; Residency: the tower, lobby and apartments"><source src="video/roshan-city.webm?v=3" type="video/webm"><source src="video/roshan-city.mp4?v=2" type="video/mp4"></video></figure></div>
    <div class="hv__shade"></div>
    <div class="hv__tx on">
      <div class="hv__yr"><b class="m"><span>01</span></b><small class="caps m"><span>Nazimabad No. 5, Karachi</span></small></div>
@@ -276,8 +282,8 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 @media(max-width:760px){.tw{grid-template-columns:1fr;height:auto}.tw figure{height:70vh}}
 </style>
 <section class="tw" aria-label="Details">
- <figure><img class="cover" data-par="14" src="img/landmark.jpg" alt="Roshan City Mall &amp; Residency lit at dusk"><figcaption class="notch caps">Roshan City · Nazimabad No. 5</figcaption></figure>
- <figure><img class="cover" data-par="14" src="img/interior-3.jpg" alt="Grand entrance lobby of Roshan City Mall &amp; Residency"><figcaption class="notch caps">Grand entrance · Roshan City</figcaption></figure>
+ <figure><img loading="lazy" decoding="async" class="cover" data-par="14" src="img/landmark.jpg" alt="Roshan City Mall &amp; Residency lit at dusk"><figcaption class="notch caps">Roshan City · Nazimabad No. 5</figcaption></figure>
+ <figure><img loading="lazy" decoding="async" class="cover" data-par="14" src="img/interior-3.jpg" alt="Grand entrance lobby of Roshan City Mall &amp; Residency"><figcaption class="notch caps">Grand entrance · Roshan City</figcaption></figure>
 </section>
 
 <!-- ============ 01 ABOUT (oversized type drifts; image rises bar by bar like the mark) ============ -->
@@ -351,9 +357,9 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 </style>
 <section class="pj scn" id="projects">
  <div class="stk">
-  <div class="pj__sl"><img class="cover" src="img/roshan-wide.jpg" alt="Roshan City Mall &amp; Residency tower at golden hour" style="object-position:62% 50%"></div>
-  <div class="pj__sl"><img class="cover" src="img/heights-wide.jpg" alt="Roshan Heights residential tower at golden hour" style="object-position:62% 50%"></div>
-  <div class="pj__sl"><img class="cover" src="img/icon-concept.jpg" alt="Concept visual of Roshan Icon, a slender residential tower" style="object-position:58% 50%"><span class="pj__cc caps">Concept visual · design in progress</span></div>
+  <div class="pj__sl"><img loading="lazy" decoding="async" class="cover" src="img/roshan-wide.jpg" alt="Roshan City Mall &amp; Residency tower at golden hour" style="object-position:62% 50%"></div>
+  <div class="pj__sl"><img loading="lazy" decoding="async" class="cover" src="img/heights-wide.jpg" alt="Roshan Heights residential tower at golden hour" style="object-position:62% 50%"></div>
+  <div class="pj__sl"><img loading="lazy" decoding="async" class="cover" src="img/icon-concept.jpg" alt="Concept visual of Roshan Icon, a slender residential tower" style="object-position:58% 50%"><span class="pj__cc caps">Concept visual · design in progress</span></div>
   <div class="pj__top caps"><span class="idx"><i>02</i>Projects</span><span class="sw" id="pjCount"><span class="on">01 / 03</span><span>02 / 03</span><span>03 / 03</span></span></div>
   <p class="pj__name h1 sw" id="pjName"><span class="on">Roshan<br>City</span><span>Roshan<br>Heights</span><span>Roshan<br>Icon</span></p>
   <div class="pj__panel notch">
@@ -399,9 +405,9 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
  <div class="stk lam">
   <div class="ex__h"><p class="idx caps"><i>03</i>What we build</p><h2 class="h1" style="margin-top:22px">Three<br>disciplines</h2><p class="caps muted">Homes, retail and the engineering underneath them, delivered by one team under one standard.</p></div>
   <div class="ex__cols">
-   <div class="ex__c"><figure><img class="cover" src="img/ex-res.jpg" alt="Residential tower with lit balconies"><figcaption class="notch"><span class="caps gold">01</span><b>Residential communities</b><span>Smart, spacious apartments for multi-generational families.</span></figcaption></figure></div>
-   <div class="ex__c"><figure><img class="cover" src="img/ex-retail.jpg" alt="Glazed retail podium at street level"><figcaption class="notch"><span class="caps gold">02</span><b>Commercial retail hubs</b><span>Arcades planned for circulation, visibility and long-term business.</span></figcaption></figure></div>
-   <div class="ex__c"><figure><img class="cover" src="img/ex-eng.jpg" alt="Amin Tai engineer on a construction site"><figcaption class="notch"><span class="caps gold">03</span><b>Structural engineering</b><span>Advanced concrete standards, standby infrastructure, building safety.</span></figcaption></figure></div>
+   <div class="ex__c"><figure><img loading="lazy" decoding="async" class="cover" src="img/ex-res.jpg" alt="Residential tower with lit balconies"><figcaption class="notch"><span class="caps gold">01</span><b>Residential communities</b><span>Smart, spacious apartments for multi-generational families.</span></figcaption></figure></div>
+   <div class="ex__c"><figure><img loading="lazy" decoding="async" class="cover" src="img/ex-retail.jpg" alt="Glazed retail podium at street level"><figcaption class="notch"><span class="caps gold">02</span><b>Commercial retail hubs</b><span>Arcades planned for circulation, visibility and long-term business.</span></figcaption></figure></div>
+   <div class="ex__c"><figure><img loading="lazy" decoding="async" class="cover" src="img/ex-eng.jpg" alt="Amin Tai engineer on a construction site"><figcaption class="notch"><span class="caps gold">03</span><b>Structural engineering</b><span>Advanced concrete standards, standby infrastructure, building safety.</span></figcaption></figure></div>
   </div>
  </div>
 </section>
@@ -450,12 +456,12 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
   <div><b>100%</b><span class="caps muted">Standby power coverage</span></div>
  </div>
  <div class="am__grid">
-  <figure class="a1"><img src="img/am-gym.jpg" alt="Gym at Roshan City"><figcaption class="notch caps">Gym</figcaption></figure>
-  <figure class="a2"><img src="img/am-cafe.jpg" alt="Café at Roshan City"><figcaption class="notch caps">Café</figcaption></figure>
-  <figure class="a3"><img src="img/am-prayer.jpg" alt="Prayer hall at Roshan City"><figcaption class="notch caps">Prayer hall</figcaption></figure>
-  <figure class="a4"><img src="img/am-kitchen.jpg" alt="Fitted kitchen in a Roshan City apartment"><figcaption class="notch caps">Kitchens</figcaption></figure>
-  <figure class="a5"><img src="img/interior-4.jpg" alt="Rooftop garden at dusk"><figcaption class="notch caps">Rooftop garden</figcaption></figure>
-  <figure class="a6"><img src="img/interior-3.jpg" alt="Reception lobby"><figcaption class="notch caps">Lobby &amp; lifts</figcaption></figure>
+  <figure class="a1"><img loading="lazy" decoding="async" src="img/am-gym.jpg" alt="Gym at Roshan City"><figcaption class="notch caps">Gym</figcaption></figure>
+  <figure class="a2"><img loading="lazy" decoding="async" src="img/am-cafe.jpg" alt="Café at Roshan City"><figcaption class="notch caps">Café</figcaption></figure>
+  <figure class="a3"><img loading="lazy" decoding="async" src="img/am-prayer.jpg" alt="Prayer hall at Roshan City"><figcaption class="notch caps">Prayer hall</figcaption></figure>
+  <figure class="a4"><img loading="lazy" decoding="async" src="img/am-kitchen.jpg" alt="Fitted kitchen in a Roshan City apartment"><figcaption class="notch caps">Kitchens</figcaption></figure>
+  <figure class="a5"><img loading="lazy" decoding="async" src="img/interior-4.jpg" alt="Rooftop garden at dusk"><figcaption class="notch caps">Rooftop garden</figcaption></figure>
+  <figure class="a6"><img loading="lazy" decoding="async" src="img/interior-3.jpg" alt="Reception lobby"><figcaption class="notch caps">Lobby &amp; lifts</figcaption></figure>
  </div>
 </section>
 
@@ -480,9 +486,9 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 <section class="cn scn" id="construction">
  <div class="stk">
   <div class="cn__img">
-   <figure class="c1"><img class="cover" src="img/engineer-hd.jpg" alt="Amin Tai site engineer facing towers under construction"></figure>
-   <figure class="c2"><img class="cover" src="img/model-hd.jpg" alt="Model of Roshan City on architectural drawings"></figure>
-   <figure class="c3"><img class="cover" src="img/workers-hd.jpg" alt="Amin Tai crew tying reinforcement on site"></figure>
+   <figure class="c1"><img loading="lazy" decoding="async" class="cover" src="img/engineer-hd.jpg" alt="Amin Tai site engineer facing towers under construction"></figure>
+   <figure class="c2"><img loading="lazy" decoding="async" class="cover" src="img/model-hd.jpg" alt="Model of Roshan City on architectural drawings"></figure>
+   <figure class="c3"><img loading="lazy" decoding="async" class="cover" src="img/workers-hd.jpg" alt="Amin Tai crew tying reinforcement on site"></figure>
   </div>
   <div class="cn__state1"><p class="idx caps"><i>06</i>Construction</p><h2 class="lead" id="cnTxt" style="margin-top:22px;max-width:1100px">Our own engineers, on our own sites, every working day. Structure is never subcontracted to chance.</h2></div>
   <ol class="cn__list notch caps" id="cnList">
@@ -540,7 +546,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 <section class="lc scn" id="location">
  <div class="stk">
  <div class="lc__map frame" id="map">
-  <img class="lc__img" id="mapImg" src="img/map-apple.jpg" alt="Map of Nazimabad No. 5, Karachi, with Roshan City Mall &amp; Residency on Tabish Dehlavi Road">
+  <img loading="lazy" decoding="async" class="lc__img" id="mapImg" src="img/map-apple.jpg" alt="Map of Nazimabad No. 5, Karachi, with Roshan City Mall &amp; Residency on Tabish Dehlavi Road">
   <span class="lc__ring" aria-hidden="true"></span>
  </div>
  <div class="lc__side">
@@ -570,7 +576,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 </style>
 <section class="vs scn" id="visit">
  <div class="stk">
- <div class="vs__img" id="vsImg"><img class="cover" src="img/heights-wide.jpg" alt=""></div>
+ <div class="vs__img" id="vsImg"><img loading="lazy" decoding="async" class="cover" src="img/heights-wide.jpg" alt=""></div>
  <div class="vs__t"><p class="idx caps"><i>09</i>Visit</p><h2 class="h1" style="margin-top:20px">See it<br>in person</h2></div>
  <form class="vs__f notch" id="vf" novalidate>
   <p class="caps muted">Book a model apartment visit or a call back from our sales team.</p>
@@ -609,7 +615,6 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 <script src="lib/gsap.min.js"></script>
 <script src="lib/ScrollTrigger.min.js"></script>
 <script src="lib/lenis.min.js"></script>
-<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
 <script type="module">
 import * as THREE from 'three';
 import {RoomEnvironment} from './lib/jsm/RoomEnvironment.js';
@@ -656,15 +661,17 @@ const mPre=mark(document.getElementById('preCv'));
 addEventListener('pointermove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;mPre.mx=x;mPre.my=y});
 
 /* ---------- preloader: the mark builds as assets load ---------- */
+// after the hero is showing, fetch the rest of the page's images one by one, top to bottom, so later folds are ready before you reach them
+function warm(){const q=[...document.querySelectorAll('img[loading="lazy"]')];const next=()=>{const i=q.shift();if(!i){window.mnLoad?.();return}if(i.complete){next();return}i.loading='eager';i.addEventListener('load',next,{once:true});i.addEventListener('error',next,{once:true})};(window.requestIdleCallback||setTimeout)(next,{timeout:1500})}
 const pre=document.getElementById('pre'),pc=document.getElementById('pc'),preSt=document.getElementById('preSt');
 const stageNames=['Planning','Foundation','Structure','Facade','Handover'];
 const imgs=[...document.images].filter(i=>i.loading!=='lazy');let done=0,shown=0;
 imgs.forEach(i=>i.complete?done++:(i.addEventListener('load',()=>done++),i.addEventListener('error',()=>done++)));
 const t0=performance.now();
-(function prog(){const real=(performance.now()-t0>6000)?1:imgs.length?done/imgs.length:1;const timeCap=Math.min(1,(performance.now()-t0)/(reduce?1:2600));
- shown+=(Math.min(real,timeCap)-shown)*.08;if(Math.min(real,timeCap)>=1&&shown>.995)shown=1;
+(function prog(){const real=(performance.now()-t0>6000)?1:imgs.length?done/imgs.length:1;const timeCap=Math.min(1,(performance.now()-t0)/(reduce?1:1900));
+ shown+=(Math.min(real,timeCap)-shown)*.11;if(Math.min(real,timeCap)>=1&&shown>.995)shown=1;
  mPre.p=shown*1.05;mPre.rot=shown;
- if(shown<1)requestAnimationFrame(prog);else{gsap.to(mPre,{fly:1,duration:1.3,ease:'power2.in'});pre.classList.add('is-out');setTimeout(()=>{document.body.classList.add('is-leaving');window.__vid?.()},reduce?0:650);setTimeout(()=>{document.body.classList.add('is-ready');document.body.classList.remove('pre-on')},reduce?0:1500);setTimeout(()=>{pre.classList.add('is-gone');lenis?.start()},reduce?0:2600)}})();
+ if(shown<1)requestAnimationFrame(prog);else{gsap.to(mPre,{fly:1,duration:1.3,ease:'power2.in'});pre.classList.add('is-out');setTimeout(()=>{document.body.classList.add('is-leaving');window.__vid?.()},reduce?0:650);setTimeout(()=>{document.body.classList.add('is-ready');document.body.classList.remove('pre-on')},reduce?0:1500);setTimeout(()=>{pre.classList.add('is-gone');lenis?.start();warm()},reduce?0:2600)}})();
 
 /* ---------- scroll engine ---------- */
 gsap.registerPlugin(ScrollTrigger);
@@ -866,7 +873,9 @@ document.querySelectorAll('[data-par]').forEach(im=>gsap.fromTo(im,{yPercent:-+i
 
 // MENU
 const menuBtn=document.getElementById('menuBtn'),mn=document.getElementById('mn');
-const menu=o=>{document.body.classList.toggle('menu-open',o);menuBtn.setAttribute('aria-expanded',o);mn.setAttribute('aria-hidden',!o);mn.querySelectorAll('li a').forEach((a,i)=>a.style.transitionDelay=o?(.25+i*.05)+'s':'0s');o?lenis?.stop():lenis?.start()};
+window.mnLoad=()=>mn.querySelectorAll('img[data-src]').forEach(i=>{i.src=i.dataset.src;i.removeAttribute('data-src')});
+menuBtn.addEventListener('pointerenter',mnLoad,{once:true});
+const menu=o=>{if(o)mnLoad();document.body.classList.toggle('menu-open',o);menuBtn.setAttribute('aria-expanded',o);mn.setAttribute('aria-hidden',!o);mn.querySelectorAll('li a').forEach((a,i)=>a.style.transitionDelay=o?(.25+i*.05)+'s':'0s');o?lenis?.stop():lenis?.start()};
 menuBtn.addEventListener('click',()=>menu(!document.body.classList.contains('menu-open')));
 mn.querySelector('[data-close]').addEventListener('click',()=>menu(false));
 const mnImgs=[...mn.querySelectorAll('.mn__v img')],mnCap=document.getElementById('mnCap');
