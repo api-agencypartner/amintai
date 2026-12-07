@@ -255,14 +255,6 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .bd__pc b{display:block;font:300 clamp(60px,7vw,110px)/.9 Jost;font-variant-numeric:proportional-nums;margin-left:-.055em}
 .bd__note{position:absolute;left:var(--col);bottom:6vh;width:min(300px,28vw)}
 @media(max-width:760px){.st__txt .ln:first-child>span{padding-left:0}.bp{left:var(--g);right:var(--g);width:auto;top:9vh;height:52vh}.bp__cap{width:80%}.bp__tb{font-size:9px}.bp__tb span{padding:9px 10px}.bp__tb span:first-child{display:none}.bd__l{left:var(--g);right:var(--g);width:auto;top:64vh}.bd__stages{margin-top:14px}.bd__stages li{padding:9px 0}.bd__note{display:none}.bd__pc{display:none}}
-.bd__l{width:auto!important;min-width:0;border:1px solid #17150f2e;background:var(--paper)}
-.bd__l>p.caps{padding:14px 20px;border-bottom:1px solid #17150f2e;margin:0}
-.bd__stages{margin-top:0!important;border-top:0!important}
-.bd__stages li{justify-content:flex-start!important;gap:18px;padding:13px 44px 13px 20px!important;position:relative}
-.bd__stages li:last-child{border-bottom:0}
-.bd__stages li b{font-variant-numeric:tabular-nums;min-width:2ch}
-.bd__stages li::before{content:"";position:absolute;left:-1px;top:-1px;bottom:-1px;width:2px;background:var(--gold);transform:scaleY(0);transform-origin:top;transition:transform .6s var(--ease)}
-.bd__stages li.cur::before{transform:none}
 </style>
 <section class="st" id="statement">
  <div class="st__w"><img class="st__wm" src="img/logo-lockup.png" alt="Amin Tai Builder &amp; Developers" width="644" height="862" loading="lazy"></div>
@@ -278,11 +270,11 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
   <div class="bd__l">
    <p class="caps gold">How we build</p>
    <ol class="bd__stages caps" id="stages">
-    <li><b>01</b><span>Planning</span></li>
-    <li><b>02</b><span>Foundation</span></li>
-    <li><b>03</b><span>Structure</span></li>
-    <li><b>04</b><span>Facade</span></li>
-    <li><b>05</b><span>Handover</span></li>
+    <li><span>Planning</span><b>01</b></li>
+    <li><span>Foundation</span><b>02</b></li>
+    <li><span>Structure</span><b>03</b></li>
+    <li><span>Facade</span><b>04</b></li>
+    <li><span>Handover</span><b>05</b></li>
    </ol>
   </div>
   <div class="bd__pc caps muted">Built<b id="bdPc">0%</b></div>
@@ -876,7 +868,7 @@ const stages=[...document.querySelectorAll('#stages li')],bdPc=document.getEleme
    if(A===B)v=A;else if(B)v=cl((tt0-e.o*.55)/.45);else v=1-cl((tt0-(1-e.o)*.55)/.45);
    if(Math.abs(v-e.v)<.002)return;e.v=v;const off=String(1-v);e.ps.forEach(p=>{p.style.strokeDashoffset=off;if(p.classList.contains('f'))p.style.fillOpacity=v*v});
    if(e.it.cls==='lit')e.ps.forEach(p=>p.style.fillOpacity=v*.38);e.ts.forEach(x=>x.style.opacity=v);e.g.style.visibility=v>0?'visible':'hidden'});
-  const k=Math.max(0,Math.min(4,Math.round(f)));if(k!==shown){shown=k;cps.forEach((p,i)=>p.classList.toggle('on',i===k));no.textContent=String(k+1).padStart(2,'0');tt.textContent=names[k];stages.forEach((li,i)=>{li.classList.toggle('on',i<=k);li.classList.toggle('cur',i===k)})}}
+  const k=Math.max(0,Math.min(4,Math.round(f)));if(k!==shown){shown=k;cps.forEach((p,i)=>p.classList.toggle('on',i===k));no.textContent=String(k+1).padStart(2,'0');tt.textContent=names[k];stages.forEach((li,i)=>li.classList.toggle('on',i<=k))}}
  draw(-1);
  ScrollTrigger.create({...scrub('#build'),onUpdate:s=>{const p=s.progress;draw(Math.min(4,-1+p/.9*5));bdPc.textContent=Math.round(Math.min(1,p/.9)*100)+'%'}});
 }
