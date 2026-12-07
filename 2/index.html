@@ -288,10 +288,41 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .bd__pc b{display:block;font:300 clamp(60px,7vw,110px)/.9 Jost;font-variant-numeric:proportional-nums;margin-left:-.055em}
 .bd__note{position:absolute;left:var(--col);bottom:6vh;width:min(300px,28vw)}
 @media(max-width:760px){.st__txt .ln:first-child>span{padding-left:0}.bp{left:var(--g);right:var(--g);width:auto;top:9vh;height:52vh}.bp__cap{width:80%}.bp__tb{font-size:9px}.bp__tb span{padding:9px 10px}.bp__tb span:first-child{display:none}.bd__l{left:var(--g);right:var(--g);width:auto;top:64vh}.bd__stages{margin-top:14px}.bd__stages li{padding:9px 0}.bd__note{display:none}.bd__pc{display:none}}
+
+/* STATEMENT — editorial grid */
+.st{padding:calc(var(--sp)*2.2) var(--g) calc(var(--sp)*2.4)}
+.st__hd{display:flex;justify-content:space-between;gap:20px;padding-top:16px;border-top:1px solid var(--line);margin-bottom:clamp(56px,7vw,128px)}
+.st__g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g);align-items:start}
+.st .st__w{grid-column:1/span 3;margin:0;display:block}
+.st .st__wm{height:clamp(120px,11vw,190px)}
+.st__txt{grid-column:5/-1;margin:0;font:400 clamp(28px,2.75vw,50px)/1.17 Jost,sans-serif;letter-spacing:-.012em;text-transform:none;text-wrap:pretty;color:var(--ink)}
+.st__txt .w{color:#17150f33}
+.st__a .w{color:var(--ink)}
+.st__ft{grid-column:5/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--g);margin:clamp(56px,6vw,104px) 0 0}
+.st__ft>div{border-top:1px solid var(--line);padding-top:16px}
+.st__ft dt{color:var(--gold2);margin-bottom:10px}
+.st__ft dd{margin:0;font:400 clamp(16px,1.2vw,20px)/1.35 Jost}
+@media(max-width:900px){.st .st__w,.st__txt,.st__ft{grid-column:1/-1}.st .st__wm{height:110px;margin-bottom:40px}.st__ft{grid-template-columns:1fr;row-gap:22px}.st__hd span:last-child{display:none}}
+.bd__l{width:auto!important;min-width:0;border:1px solid #17150f2e;background:var(--paper)}
+.bd__l>p.caps{padding:14px 20px;border-bottom:1px solid #17150f2e;margin:0}
+.bd__stages{margin-top:0!important;border-top:0!important}
+.bd__stages li{justify-content:flex-start!important;gap:18px;padding:13px 44px 13px 20px!important;position:relative}
+.bd__stages li:last-child{border-bottom:0}
+.bd__stages li b{font-variant-numeric:tabular-nums;min-width:2ch}
+.bd__stages li::before{content:"";position:absolute;left:-1px;top:-1px;bottom:-1px;width:2px;background:var(--gold);transform:scaleY(0);transform-origin:top;transition:transform .6s var(--ease)}
+.bd__stages li.cur::before{transform:none}
 </style>
 <section class="st" id="statement">
- <div class="st__w"><img class="st__wm" src="img/logo-lockup.png" alt="Amin Tai Builder &amp; Developers" width="644" height="862" loading="lazy"></div>
- <h2 class="st__txt lead" id="stTxt">Built to stand, planned to be lived in. Since 2003 Amin Tai has delivered residential and commercial buildings across Karachi with rigorous materials, disciplined structure and care that continues after booking.</h2>
+ <div class="st__hd caps"><span>Amin Tai Builders &amp; Developers</span><span class="muted">Karachi · Est. 2003</span></div>
+ <div class="st__g">
+  <div class="st__w"><img class="st__wm" src="img/logo-lockup.png" alt="Amin Tai Builder &amp; Developers" width="644" height="862" loading="lazy"></div>
+  <h2 class="st__txt" id="stTxt"><span class="st__a">Built to stand, planned to be lived in.</span> Since 2003 Amin Tai has delivered residential and commercial buildings across Karachi with rigorous materials, disciplined structure and care that continues after booking.</h2>
+  <dl class="st__ft">
+   <div><dt class="caps">Founded</dt><dd>2003, Karachi</dd></div>
+   <div><dt class="caps">We build</dt><dd>Residential &amp; commercial</dd></div>
+   <div><dt class="caps">Now delivering</dt><dd>Roshan Heights, City &amp; Icon</dd></div>
+  </dl>
+ </div>
 </section>
 <section class="bd scn" id="build" aria-label="How we build, from planning to handover">
  <div class="stk lam">
@@ -303,11 +334,11 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
   <div class="bd__l">
    <p class="caps gold">How we build</p>
    <ol class="bd__stages caps" id="stages">
-    <li><span>Planning</span><b>01</b></li>
-    <li><span>Foundation</span><b>02</b></li>
-    <li><span>Structure</span><b>03</b></li>
-    <li><span>Facade</span><b>04</b></li>
-    <li><span>Handover</span><b>05</b></li>
+    <li><b>01</b><span>Planning</span></li>
+    <li><b>02</b><span>Foundation</span></li>
+    <li><b>03</b><span>Structure</span></li>
+    <li><b>04</b><span>Facade</span></li>
+    <li><b>05</b><span>Handover</span></li>
    </ol>
   </div>
   <div class="bd__pc caps muted">Built<b id="bdPc">0%</b></div>
@@ -844,13 +875,12 @@ if(lenis)lenis.on('scroll',e=>onScroll(e.scroll));else addEventListener('scroll'
 const navLinks=[...document.querySelectorAll('.hd__l a')];
 navLinks.forEach(a=>{const s=document.querySelector(a.getAttribute('href'));if(s)ScrollTrigger.create({trigger:s,start:'top 50%',end:'bottom 50%',onToggle:e=>a.classList.toggle('on',e.isActive)})});
 
-// STATEMENT — line mask reveal, first line indented 50% (Likova)
-function splitLines(el){const words=el.textContent.trim().split(/\s+/);el.innerHTML=words.map(w=>`<span class="w" style="display:inline-block">${w}&nbsp;</span>`).join('');
- el.style.textIndent=mob()?'0':'50%';const ws=[...el.querySelectorAll('.w')];const lines=[];let top=null;
- ws.forEach(w=>{const t=w.offsetTop;if(t!==top){lines.push([]);top=t}lines[lines.length-1].push(w.textContent)});
- el.style.textIndent='';el.innerHTML=lines.map(l=>`<span class="ln"><span>${l.join('')}</span></span>`).join('')}
-document.fonts.ready.then(()=>{const st=document.getElementById('stTxt');splitLines(st);
- gsap.to('#stTxt .ln>span',{y:'0%',duration:1.1,ease:'power3.out',stagger:.08,scrollTrigger:{trigger:'#stTxt',start:'top 80%'}});ScrollTrigger.refresh()});
+// STATEMENT — words fill from muted to ink as the paragraph scrolls through
+function splitWords(el){el.querySelectorAll('*').length;const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(p=>{if(!p)return;if(/^\s+$/.test(p))f.append(p);else{const s=document.createElement('span');s.className='w';s.textContent=p;f.append(s)}});c.replaceWith(f)}else walk(c)})};walk(el)}
+document.fonts.ready.then(()=>{const st=document.getElementById('stTxt');splitWords(st);
+ gsap.from(['.st__hd','.st__wm','.st__a'],{y:24,autoAlpha:0,duration:1.1,ease:'power3.out',stagger:.1,scrollTrigger:{trigger:'#statement',start:'top 78%'}});
+ gsap.to('#stTxt>.w',{color:'#17150f',ease:'none',stagger:.1,scrollTrigger:{trigger:'#stTxt',start:'top 72%',end:'bottom 42%',scrub:.6}});
+ gsap.from('.st__ft>div',{y:20,autoAlpha:0,duration:1,ease:'power3.out',stagger:.08,scrollTrigger:{trigger:'.st__ft',start:'top 88%'}});ScrollTrigger.refresh()});
 
 // BUILD — five blueprint drawings, planning to handover; scroll redraws one into the next
 const stages=[...document.querySelectorAll('#stages li')],bdPc=document.getElementById('bdPc');
@@ -933,7 +963,7 @@ const stages=[...document.querySelectorAll('#stages li')],bdPc=document.getEleme
    if(A===B)v=A;else if(B)v=cl((tt0-e.o*.55)/.45);else v=1-cl((tt0-(1-e.o)*.55)/.45);
    if(Math.abs(v-e.v)<.002)return;e.v=v;const off=String(1-v);e.ps.forEach(p=>{p.style.strokeDashoffset=off;if(p.classList.contains('f'))p.style.fillOpacity=v*v});
    if(e.it.cls==='lit')e.ps.forEach(p=>p.style.fillOpacity=v*.38);e.ts.forEach(x=>x.style.opacity=v);e.g.style.visibility=v>0?'visible':'hidden'});
-  const k=Math.max(0,Math.min(4,Math.round(f)));if(k!==shown){shown=k;cps.forEach((p,i)=>p.classList.toggle('on',i===k));no.textContent=String(k+1).padStart(2,'0');tt.textContent=names[k];stages.forEach((li,i)=>li.classList.toggle('on',i<=k))}}
+  const k=Math.max(0,Math.min(4,Math.round(f)));if(k!==shown){shown=k;cps.forEach((p,i)=>p.classList.toggle('on',i===k));no.textContent=String(k+1).padStart(2,'0');tt.textContent=names[k];stages.forEach((li,i)=>{li.classList.toggle('on',i<=k);li.classList.toggle('cur',i===k)})}}
  draw(-1);
  ScrollTrigger.create({...scrub('#build'),onUpdate:s=>{const p=s.progress;draw(Math.min(4,-1+p/.9*5));bdPc.textContent=Math.round(Math.min(1,p/.9)*100)+'%'}});
 }
